@@ -19,8 +19,8 @@
           keywords: 'Individual Accounts תבנית wwwroot Controllers Models Views Program.cs appsettings תיקיות SSL אישור' },
         { num: '2', slug: '02-visual-studio', section: 'start', title: 'עבודה ב-Visual Studio', desc: 'הכרת המסך, הרצה, קיצורים, NuGet וצפייה במסד הנתונים', ready: true,
           keywords: 'Solution Explorer Error List Output localhost Hot Reload IntelliSense קיצורי מקלדת NuGet חבילה Package Manager Console SQL Server Object Explorer Apply Migrations Register LocalDB דיבאג הרצה עצירה' },
-        { num: '3', slug: '03-git-github', section: 'start', title: 'Git ו-GitHub', desc: 'שמירת גיבוי ב-GitHub בלחיצות כפתור, ומעבר בין מחשבים', ready: true,
-          keywords: 'Commit Push Pull Clone מאגר Repository גיבוי בית בית ספר Update-Database gitignore Conflict' },
+        { num: '3', slug: '03-git-github', section: 'start', title: 'Git ו-GitHub', desc: 'גיבוי ב-GitHub ומעבר בין מחשבים: Commit בכפתורים, Pull ו-Push בטרמינל', ready: true,
+          keywords: 'Commit Push Pull Clone מאגר Repository גיבוי בית בית ספר Update-Database gitignore Conflict terminal טרמינל git pull git push git clone remote origin cmdkey credential התנתקות מחשב בית ספר' },
 
         { num: 'מבוא', slug: 'web-intro', section: 'web', title: 'מה זה HTML, CSS ו-JavaScript?', desc: 'שלוש השפות של כל עמוד אינטרנט: מה כל אחת עושה ואיפה היא בפרויקט', ready: true,
           keywords: 'שפה שפות דפדפן שרת Browser Server שלד עיצוב התנהגות מבוא Java C#' },
