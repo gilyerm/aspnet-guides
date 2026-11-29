@@ -426,6 +426,7 @@ pre.code-block code[class*="language-"] { font-family: var(--mono); font-size: i
 /* טקסט בעברית בתוך קוד: מבודדים אותו, כדי שמספרים וסימנים שאחריו לא "יקפצו" לצד הלא נכון */
 pre.code-block .token.string, pre.code-block .token.comment, .lab-gen .token.string { unicode-bidi: isolate; }
 pre.code-block .change { background: #574800; color: #FFE45C; border-radius: 2px; box-shadow: 0 0 0 2px #574800; }
+code.inline .change { background: var(--flash); color: inherit; border-radius: 2px; padding: 0 1px; }
 
 /* תצוגה מקדימה לבלוק קוד */
 [hidden] { display: none !important; }
@@ -721,6 +722,24 @@ html[data-theme="dark"] .pgl-info { color: #93C5FD; }
 .pg-ctable { border-collapse: collapse; margin: 0.3rem 0; font-size: 0.85rem; }
 .pg-ctable th, .pg-ctable td { border: 1px solid var(--ed-line); padding: 0.15rem 0.6rem; text-align: left; }
 .pg-ctable th { background: var(--br-chrome); color: var(--br-fg); font-weight: 400; }
+
+/* הדגמה של מסכי GitHub (מדריך 3) */
+.ghmock { direction: ltr; text-align: left; font-family: -apple-system, "Segoe UI", system-ui, Arial, sans-serif; font-size: 14px; color: #1F2328; background: #F6F8FA; border: 1px solid #D1D9E0; border-radius: 8px; padding: 12px 14px; margin: 0.5rem 0 1.2rem; max-width: 620px; }
+.ghmock-title { font-weight: 600; margin-bottom: 8px; }
+.ghmock-row { display: flex; align-items: center; gap: 8px; }
+.ghmock-seg, .ghmock-tabs { display: inline-flex; border: 1px solid #D1D9E0; border-radius: 6px; overflow: hidden; background: #fff; flex-shrink: 0; }
+.ghmock-seg span, .ghmock-tabs span { padding: 3px 10px; font-size: 12px; font-weight: 600; color: #59636E; }
+.ghmock-seg .on { background: #0969DA; color: #fff; }
+.ghmock-tabs { border: 0; border-bottom: 1px solid #D1D9E0; border-radius: 0; background: none; margin-bottom: 8px; }
+.ghmock-tabs .on { color: #1F2328; box-shadow: inset 0 -2px 0 #FD8C73; }
+.ghmock-url { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: #fff; border: 1px solid #D1D9E0; border-radius: 6px; padding: 4px 8px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; box-shadow: 0 0 0 2px #FFE45C; }
+.ghmock-copy { flex-shrink: 0; border: 1px solid #D1D9E0; border-radius: 6px; padding: 2px 8px; background: #fff; box-shadow: 0 0 0 2px #FFE45C; }
+.ghmock-top { margin-bottom: 8px; }
+.ghmock-btn { background: #1F883D; color: #fff; font-weight: 600; border-radius: 6px; padding: 4px 12px; font-size: 13px; box-shadow: 0 0 0 2px #FFE45C; }
+.ghmock-pop { background: #fff; border: 1px solid #D1D9E0; border-radius: 8px; padding: 10px 12px; max-width: 420px; box-shadow: 0 8px 24px rgba(140,149,159,0.2); }
+html[data-theme="dark"] .ghmock { background: #151B23; border-color: #3D444D; color: #F0F6FC; }
+html[data-theme="dark"] .ghmock-seg, html[data-theme="dark"] .ghmock-url, html[data-theme="dark"] .ghmock-copy, html[data-theme="dark"] .ghmock-pop { background: #0D1117; border-color: #3D444D; color: #F0F6FC; }
+html[data-theme="dark"] .ghmock-tabs .on { color: #F0F6FC; }
 
 /* הדגמה של לשוניות דפדפן (favicon) */
 .tabmock { border: 1px solid var(--line-strong); border-radius: 10px; overflow: hidden; margin: 1.2rem 0 0.4rem; direction: ltr; background: #DEE1E6; max-width: 620px; }

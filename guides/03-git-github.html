@@ -101,8 +101,29 @@
         <li>ב-<strong>Repository name</strong> כתבו שם למאגר (באנגלית, בלי רווחים), למשל שם הפרויקט.</li>
         <li>בחרו <strong>Private</strong> (רק אתם ומי שתזמינו) או <strong>Public</strong> (כולם). אם אתם לא בטוחים, שאלו את המורה.</li>
         <li><strong>אל תסמנו</strong> אף אחת מהאפשרויות להוספת <code class="inline">README</code>, <code class="inline">.gitignore</code> או <code class="inline">license</code>: המאגר צריך להיות ריק לגמרי. לחצו <strong>Create repository</strong>.</li>
-        <li>בעמוד שנפתח מופיעה כתובת שמתחילה ב-<code class="inline">https://github.com/</code> ונגמרת ב-<code class="inline">.git</code>. העתיקו אותה (יש כפתור העתקה לידה).</li>
+        <li>העתיקו את הכתובת של המאגר (הסבר מיד למטה). תצטרכו אותה בשלב ג.</li>
     </ul>
+
+    <h3 id="repo-url">מאיפה לוקחים את הכתובת של המאגר?</h3>
+    <p>הכתובת נראית כך: <code class="inline">https://github.com/<span class="change">USERNAME</span>/<span class="change">REPOSITORY</span>.git</code>, כש-USERNAME הוא שם המשתמש שלכם ב-GitHub, ו-REPOSITORY הוא שם המאגר. יש שני מקומות למצוא אותה:</p>
+    <p><strong>מיד אחרי שיצרתם את המאגר:</strong> בראש העמוד יש תיבה בשם <strong>Quick setup</strong>. ודאו שנבחר <strong>HTTPS</strong> (ולא SSH), ולחצו על כפתור ההעתקה שבסוף הכתובת:</p>
+    <div class="ghmock" aria-hidden="true">
+        <div class="ghmock-title">Quick setup — if you’ve done this kind of thing before</div>
+        <div class="ghmock-row">
+            <span class="ghmock-seg"><span class="on">HTTPS</span><span>SSH</span></span>
+            <span class="ghmock-url">https://github.com/dana/MyShop.git</span>
+            <span class="ghmock-copy">⧉</span>
+        </div>
+    </div>
+    <p><strong>בכל זמן אחר</strong> (למשל כשמגיעים למחשב חדש): פתחו את המאגר ב-github.com, לחצו על הכפתור הירוק <strong>Code</strong>, בחרו בלשונית <strong>HTTPS</strong>, ולחצו על כפתור ההעתקה:</p>
+    <div class="ghmock" aria-hidden="true">
+        <div class="ghmock-row ghmock-top"><span class="ghmock-btn">&lt;&gt; Code ▾</span></div>
+        <div class="ghmock-pop">
+            <div class="ghmock-tabs"><span class="on">HTTPS</span><span>SSH</span><span>GitHub CLI</span></div>
+            <div class="ghmock-row"><span class="ghmock-url">https://github.com/dana/MyShop.git</span><span class="ghmock-copy">⧉</span></div>
+        </div>
+    </div>
+    <div class="warning"><strong>⚠️ לא כל כתובת מתאימה:</strong> הכתובת מהשורה של הדפדפן (בלי <code class="inline">.git</code> בסוף) תעבוד בדרך כלל, אבל עדיף להעתיק מהמקומות שלמעלה. כתובת שמתחילה ב-<code class="inline">git@github.com:</code> היא SSH, והיא <strong>לא</strong> תעבוד במדריך הזה: חזרו ובחרו HTTPS.</div>
 
     <h3>שלב ב: Git בפרויקט, בכפתורים של Visual Studio</h3>
     <ul class="step-list">
@@ -130,7 +151,7 @@
     </ul>
     <pre class="code-block" data-lang="powershell">git config core.editor notepad</pre>
     <ul class="step-list" style="counter-reset: step 3">
-        <li><strong>החיבור ל-GitHub:</strong> הדביקו את הכתובת שהעתקתם בשלב א. הפקודה נותנת לה את השם origin:</li>
+        <li><strong>החיבור ל-GitHub:</strong> במקום הכתובת שבדוגמה, הדביקו את הכתובת של המאגר שלכם (<a href="#repo-url">מאיפה לוקחים אותה</a>). הפקודה נותנת לה את השם origin:</li>
     </ul>
     <pre class="code-block" data-lang="powershell">git remote add origin <span class="change">https://github.com/dana/MyShop.git</span></pre>
     <ul class="step-list" style="counter-reset: step 4">
@@ -194,7 +215,7 @@
     <p>במחשב שעוד אין בו את הפרויקט (מחשב אחר בכיתה, או בבית), מורידים אותו פעם אחת:</p>
     <ul class="step-list">
         <li>פתחו את Visual Studio, ובמסך הפתיחה בחרו <strong>Continue without code</strong>. אחר כך <strong>View ← Terminal</strong>.</li>
-        <li>עברו לתיקייה שבה Visual Studio שומר פרויקטים, והורידו את הפרויקט (את הכתובת מעתיקים מהכפתור הירוק <strong>Code</strong> בעמוד המאגר):</li>
+        <li>עברו לתיקייה שבה Visual Studio שומר פרויקטים, והורידו את הפרויקט. את הכתובת מעתיקים מהכפתור הירוק <strong>Code</strong> בעמוד המאגר (<a href="#repo-url">הסבר</a>):</li>
     </ul>
     <pre class="code-block" data-lang="powershell">cd $HOME\source\repos
 git clone <span class="change">https://github.com/dana/MyShop.git</span></pre>
