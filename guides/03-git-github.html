@@ -13,12 +13,10 @@
 <body data-guide="03-git-github">
 <main>
     <h1>מדריך 3: Git ו-GitHub</h1>
-    <div class="subtitle">שומרים גיבוי של הפרויקט בענן ועוברים בין מחשבים: Commit בכפתורים של Visual Studio, ו-Pull ו-Push בטרמינל</div>
+    <div class="subtitle">שומרים גיבוי של הפרויקט ב-GitHub ועוברים בין מחשבים, הכול בכפתורים של Visual Studio</div>
 
     <div class="explanation">
         <strong>💡 למה צריך את זה?</strong> פרויקט שנמצא רק על מחשב אחד יכול להיעלם: המחשב מתקלקל, מישהו מוחק תיקייה, או שאתם פשוט רוצים להמשיך לעבוד בבית על מה שהתחלתם בבית הספר. GitHub שומר עותק של הפרויקט באינטרנט, וגם זוכר כל גרסה ששמרתם, כך שתמיד אפשר לחזור אחורה.
-        <br><br>
-        <strong>למה גם טרמינל?</strong> כדי לעשות Push ו-Pull בכפתורים, Visual Studio צריך להיות מחובר לחשבון GitHub הפרטי שלכם. במחשב של בית הספר זה לא מתאים: המחשב משותף, ומי שיישב אחריכם יעבוד בשם שלכם. לכן נעשה את ה-Commit בכפתורים של Visual Studio (זה לא דורש חשבון), ואת ה-Pull, ה-Push והחיבור ל-GitHub בכמה פקודות קצרות בטרמינל.
         <br><br>
         <strong>מה צריך לפני:</strong> פרויקט שיצרתם במדריך 1, וחשבון ב-<a href="https://github.com/signup" target="_blank">GitHub</a> (ההרשמה בחינם).
     </div>
@@ -54,152 +52,61 @@
         הורדת פרויקט מ-GitHub למחשב שעוד אין בו את הפרויקט. עושים את זה פעם אחת בכל מחשב חדש.
     </div>
 
-    <div class="concept">
-        <span class="concept-title">📖 טרמינל</span>
-        חלון שבו כותבים פקודות במקלדת במקום ללחוץ על כפתורים. כותבים פקודה, לוחצים <span class="keyboard">Enter</span>, והמחשב מבצע ומציג תשובה. ב-Visual Studio יש טרמינל מובנה, שכבר נפתח בתיקייה של הפרויקט.
-        <span class="example">דוגמה: הפקודה <code class="inline">git push</code> עושה בדיוק מה שעושה כפתור ה-Push.</span>
-    </div>
-
-    <div class="concept">
-        <span class="concept-title">📖 origin</span>
-        השם שנותנים לכתובת של המאגר ב-GitHub, כדי לא לכתוב את כל הכתובת בכל פקודה. מגדירים אותו פעם אחת, ומאז Git יודע לאן לדחוף ומאיפה למשוך.
-        <span class="example">דוגמה: <code class="inline">git push</code> = "דחוף ל-origin", כלומר למאגר שלכם ב-GitHub.</span>
-    </div>
-
     <div class="warning">
         <strong>⚠️ הכי חשוב לזכור:</strong> Commit שומר רק על המחשב שלכם! הגיבוי ב-GitHub מתעדכן רק אחרי <strong>Push</strong>.
     </div>
 
     <!-- ===================== 1 ===================== -->
-    <h2 id="terminal">1. הטרמינל של Visual Studio</h2>
+    <h2 id="account">1. מחברים את חשבון GitHub ל-Visual Studio</h2>
+    <p>עושים את זה פעם אחת בכל מחשב שעובדים עליו:</p>
     <ul class="step-list">
-        <li>פתחו את הפרויקט ב-Visual Studio.</li>
-        <li>בתפריט העליון בחרו <strong>View ← Terminal</strong> (או <span class="keyboard">Ctrl</span> + <span class="keyboard">`</span>, המקש שמעל Tab). בתחתית המסך נפתח חלון בשם <strong>Developer PowerShell</strong>.</li>
-        <li>בדקו שהכול מוכן: כתבו את הפקודה הבאה ולחצו <span class="keyboard">Enter</span>:</li>
+        <li>בתפריט העליון בחרו <strong>File ← Account Settings</strong>.</li>
+        <li>תחת <strong>All Accounts</strong> לחצו <strong>+ Add</strong> ובחרו <strong>GitHub</strong>.</li>
+        <li>נפתח דפדפן. התחברו לחשבון GitHub שלכם ולחצו <strong>Authorize</strong>. חזרו ל-Visual Studio.</li>
     </ul>
-    <pre class="code-block" data-lang="powershell">git --version</pre>
-    <div class="checkpoint">מופיעה שורה כמו <code class="inline">git version 2.47.1.windows.1</code>? מעולה, Git מותקן (הוא מגיע עם Visual Studio).</div>
-    <div class="warning" id="install-git">
-        <strong>⚠️ מופיע "git is not recognized" (או "git: The term 'git' is not recognized")?</strong> Git לא מותקן במחשב. מתקינים אותו פעם אחת:
-        <ul class="step-list" style="margin-top:0.6rem">
-            <li>היכנסו לעמוד ההורדה הרשמי: <a href="https://git-scm.com/install/windows" target="_blank">git-scm.com/install/windows</a>, ולחצו <strong>Click here to download</strong>.</li>
-            <li>הריצו את הקובץ שירד, ולחצו <strong>Next</strong> בכל המסכים (ההגדרות הרגילות מתאימות), ובסוף <strong>Install</strong>.</li>
-            <li>סגרו את Visual Studio ופתחו אותו מחדש, ונסו שוב את <code class="inline">git --version</code>.</li>
-        </ul>
-        במחשב של בית הספר ייתכן שאין לכם הרשאה להתקין תוכנות. במקרה כזה, פנו למורה.
-    </div>
+    <div class="checkpoint">החשבון שלכם מופיע ברשימה תחת All Accounts? מעולה.</div>
     <div class="explanation">
-        <strong>💡 כמה דברים על הטרמינל:</strong> לפני הסמן כתובה התיקייה שבה אתם נמצאים (למשל <code class="inline">PS C:\Users\dana\source\repos\MyShop&gt;</code>). הפקודות של Git עובדות על הפרויקט שבתיקייה הזו, ולכן פותחים את הטרמינל מתוך Visual Studio כשהפרויקט פתוח. אפשר להעתיק פקודה מהמדריך ולהדביק בטרמינל עם קליק ימני או <span class="keyboard">Ctrl</span> + <span class="keyboard">V</span>.
+        <strong>💡 כמה חשבונות על אותו מחשב:</strong> במחשב של בית הספר יכולים להיות מחוברים כמה חשבונות GitHub של תלמידים שונים, וזה בסדר. בכל פרויקט Visual Studio זוכר לאיזה חשבון הוא שייך, כך שכל אחד דוחף ל-GitHub שלו. רק שימו לב לבחור את <strong>החשבון שלכם</strong> כשמחברים פרויקט (סעיף 2), ואל תיגעו בחשבונות של אחרים.
     </div>
-
-    <h3 id="home-setup">🏠 רק במחשב בבית: הגדרה של פעם אחת</h3>
-    <div class="warning">
-        <strong>⚠️ בבית הספר מדלגים על החלק הזה!</strong> במחשבים של בית הספר השם, המייל וההגדרות כבר מוגדרים, ואסור לשנות אותם. מריצים את ארבע הפקודות האלה <strong>רק במחשב שלכם בבית</strong>, ורק פעם אחת בכל מחשב (לא בכל פרויקט).
-    </div>
-    <p>פתחו את הטרמינל, והריצו אחת-אחת. בפקודות 1 ו-2 שימו את הפרטים <strong>שלכם</strong> במקום מה שמסומן בצהוב:</p>
-    <ul class="step-list">
-        <li><strong>השם שלכם</strong>, כפי שיופיע על ה-Commits ב-GitHub:</li>
-    </ul>
-    <p class="home-only">🏠 רק במחשב בבית, לא בבית ספר!</p>
-    <pre class="code-block" data-lang="powershell">git config --global user.name "<span class="change">Dana Cohen</span>"</pre>
-    <ul class="step-list" style="counter-reset: step 1">
-        <li><strong>המייל של חשבון GitHub</strong>:</li>
-    </ul>
-    <p class="home-only">🏠 רק במחשב בבית, לא בבית ספר!</p>
-    <pre class="code-block" data-lang="powershell">git config --global user.email "<span class="change">dana@example.com</span>"</pre>
-    <ul class="step-list" style="counter-reset: step 2">
-        <li><strong>Notepad כעורך:</strong> אם Git יצטרך פעם לשאול אתכם משהו בטקסט, הוא יפתח את פנקס הרשימות ולא עורך מסובך בתוך הטרמינל:</li>
-    </ul>
-    <p class="home-only">🏠 רק במחשב בבית, לא בבית ספר!</p>
-    <pre class="code-block" data-lang="powershell">git config --global core.editor notepad</pre>
-    <ul class="step-list" style="counter-reset: step 3">
-        <li><strong>Push פשוט:</strong> בזכות ההגדרה הזו, גם ה-Push הראשון של פרויקט חדש הוא סתם <code class="inline">git push</code>:</li>
-    </ul>
-    <p class="home-only">🏠 רק במחשב בבית, לא בבית ספר!</p>
-    <pre class="code-block" data-lang="powershell">git config --global push.autoSetupRemote true</pre>
-    <p class="change-note">הפקודות לא מדפיסות כלום כשהן מצליחות, וזה תקין. ה-<code class="inline">--global</code> אומר "לכל הפרויקטים במחשב הזה", ולכן לא צריך להריץ אותן שוב.</p>
 
     <!-- ===================== 2 ===================== -->
-    <h2 id="connect">2. חיבור הפרויקט ל-GitHub (פעם אחת לכל פרויקט)</h2>
-
-    <h3>שלב א: יוצרים מאגר ריק ב-GitHub</h3>
-    <ul class="step-list">
-        <li>היכנסו ל-<a href="https://github.com" target="_blank">github.com</a> והתחברו. למעלה מימין לחצו על <strong>+</strong> ובחרו <strong>New repository</strong>.</li>
-        <li>ב-<strong>Repository name</strong> כתבו שם למאגר (באנגלית, בלי רווחים), למשל שם הפרויקט.</li>
-        <li>בחרו <strong>Private</strong> (רק אתם ומי שתזמינו) או <strong>Public</strong> (כולם). אם אתם לא בטוחים, שאלו את המורה.</li>
-        <li><strong>אל תסמנו</strong> אף אחת מהאפשרויות להוספת <code class="inline">README</code>, <code class="inline">.gitignore</code> או <code class="inline">license</code>: המאגר צריך להיות ריק לגמרי. לחצו <strong>Create repository</strong>.</li>
-        <li>העתיקו את הכתובת של המאגר (הסבר מיד למטה). תצטרכו אותה בשלב ג.</li>
-    </ul>
-
-    <h3 id="repo-url">מאיפה לוקחים את הכתובת של המאגר?</h3>
-    <p>הכתובת נראית כך: <code class="inline">https://github.com/<span class="change">USERNAME</span>/<span class="change">REPOSITORY</span>.git</code>, כש-USERNAME הוא שם המשתמש שלכם ב-GitHub, ו-REPOSITORY הוא שם המאגר. יש שני מקומות למצוא אותה:</p>
-    <p><strong>מיד אחרי שיצרתם את המאגר:</strong> בראש העמוד יש תיבה בשם <strong>Quick setup</strong>. ודאו שנבחר <strong>HTTPS</strong> (ולא SSH), ולחצו על כפתור ההעתקה שבסוף הכתובת:</p>
-    <div class="ghmock" aria-hidden="true">
-        <div class="ghmock-title">Quick setup — if you’ve done this kind of thing before</div>
-        <div class="ghmock-row">
-            <span class="ghmock-seg"><span class="on">HTTPS</span><span>SSH</span></span>
-            <span class="ghmock-url">https://github.com/dana/MyShop.git</span>
-            <span class="ghmock-copy">⧉</span>
-        </div>
+    <h2 id="connect">2. מחברים את הפרויקט ל-GitHub (פעם אחת לכל פרויקט)</h2>
+    <div class="warning">
+        <strong>⚠️ שם הפרויקט כולל את השם שלכם.</strong> כמה תלמידים עובדים על אותו מחשב, ואם לשניים יש פרויקט בשם <code class="inline">MyShop</code>, הם יתנגשו. לכן קוראים לפרויקט ולמאגר למשל <code class="inline">MyShop-Dana</code>.
     </div>
-    <p><strong>בכל זמן אחר</strong> (למשל כשמגיעים למחשב חדש): פתחו את המאגר ב-github.com, לחצו על הכפתור הירוק <strong>Code</strong>, בחרו בלשונית <strong>HTTPS</strong>, ולחצו על כפתור ההעתקה:</p>
-    <div class="ghmock" aria-hidden="true">
-        <div class="ghmock-row ghmock-top"><span class="ghmock-btn">&lt;&gt; Code ▾</span></div>
-        <div class="ghmock-pop">
-            <div class="ghmock-tabs"><span class="on">HTTPS</span><span>SSH</span><span>GitHub CLI</span></div>
-            <div class="ghmock-row"><span class="ghmock-url">https://github.com/dana/MyShop.git</span><span class="ghmock-copy">⧉</span></div>
-        </div>
-    </div>
-    <div class="warning"><strong>⚠️ לא כל כתובת מתאימה:</strong> הכתובת מהשורה של הדפדפן (בלי <code class="inline">.git</code> בסוף) תעבוד בדרך כלל, אבל עדיף להעתיק מהמקומות שלמעלה. כתובת שמתחילה ב-<code class="inline">git@github.com:</code> היא SSH, והיא <strong>לא</strong> תעבוד במדריך הזה: חזרו ובחרו HTTPS.</div>
-
-    <h3>שלב ב: Git בפרויקט, בכפתורים של Visual Studio</h3>
     <ul class="step-list">
-        <li>ב-Visual Studio, בתפריט העליון בחרו <strong>Git ← Create Git Repository</strong>.</li>
-        <li>בצד של החלון, תחת Other, בחרו <strong>Local only</strong> (רק במחשב, בלי חשבון).</li>
-        <li>לחצו <strong>Create</strong>. Visual Studio יוצר את המאגר המקומי, את קובץ ה-<code class="inline">.gitignore</code>, ואת ה-Commit הראשון.</li>
+        <li>פתחו את הפרויקט ב-Visual Studio. בתפריט העליון בחרו <strong>Git ← Create Git Repository</strong>.</li>
+        <li>בצד של החלון, תחת <strong>Push to a new remote</strong>, בחרו <strong>GitHub</strong>.</li>
+        <li>ב-<strong>Account</strong> בחרו את <strong>החשבון שלכם</strong>.</li>
+        <li>ב-<strong>Repository name</strong> השאירו את השם שמוצע (שם הפרויקט), או כתבו שם באנגלית בלי רווחים.</li>
+        <li>ב-<strong>Visibility</strong> בחרו <strong>Public</strong>.</li>
+        <li>לחצו <strong>Create and Push</strong>. Visual Studio יוצר את המאגר ב-GitHub, את קובץ ה-<code class="inline">.gitignore</code>, עושה את ה-Commit הראשון ומעלה אותו.</li>
     </ul>
     <div class="vsmock" aria-hidden="true">
         <div class="vsmock-bar">Create a Git repository</div>
         <div class="vsmock-body vsmock-split">
             <div class="vsmock-nav">
                 <div class="vsmock-cap">Push to a new remote</div>
-                <div>GitHub</div>
+                <div class="vsmock-hl">GitHub</div>
                 <div>Azure DevOps</div>
                 <div class="vsmock-cap">Other</div>
                 <div>Existing remote</div>
-                <div class="vsmock-hl">Local only</div>
+                <div>Local only</div>
             </div>
             <div class="vsmock-main">
-                <div class="vsmock-h">Initialize a local Git repository</div>
-                <label>Local path</label><div class="vsmock-field">C:\Users\dana\source\repos\MyShop</div>
+                <div class="vsmock-h">Create a new GitHub repository</div>
+                <label>Account</label><div class="vsmock-field vsmock-hl">dana-cohen ▾</div>
+                <label>Repository name</label><div class="vsmock-field">MyShop-Dana</div>
+                <label>Visibility</label><div class="vsmock-field vsmock-hl">Public ▾</div>
+                <div class="vsmock-h" style="margin-top:8px">Initialize a local Git repository</div>
+                <label>Local path</label><div class="vsmock-field">C:\Users\dana\source\repos\MyShop-Dana</div>
                 <label>.gitignore template</label><div class="vsmock-field">Default (VisualStudio) ▾</div>
-                <label>License template</label><div class="vsmock-field">None ▾</div>
             </div>
         </div>
-        <div class="vsmock-foot"><span class="vsmock-btn vsmock-primary">Create</span><span class="vsmock-btn">Cancel</span></div>
+        <div class="vsmock-foot"><span class="vsmock-btn vsmock-primary vsmock-hl">Create and Push</span><span class="vsmock-btn">Cancel</span></div>
     </div>
-
-    <h3>שלב ג: מחברים ל-GitHub ודוחפים, בטרמינל</h3>
-    <p>פתחו את הטרמינל (<strong>View ← Terminal</strong>). יש רק שתי פקודות. במחשב בבית, ודאו קודם שעשיתם את <a href="#home-setup">ההגדרה של פעם אחת</a> (בבית הספר מדלגים עליה).</p>
-    <div class="warning">
-        <strong>⚠️ הריצו את הפקודות אחת-אחת!</strong> מעתיקים פקודה אחת, מדביקים בטרמינל, לוחצים <span class="keyboard">Enter</span>, ומחכים שהיא תסתיים (שוב מופיעה שורת <code class="inline">PS ...&gt;</code>). רק אז עוברים לפקודה הבאה. אם מופיעה הודעה באדום, עצרו ובדקו ב"אם זה לא עובד" בסוף המדריך.
-    </div>
-    <ul class="step-list">
-        <li><strong>החיבור ל-GitHub:</strong> במקום הכתובת שמסומנת בצהוב, הדביקו את הכתובת של המאגר שלכם (<a href="#repo-url">מאיפה לוקחים אותה</a>). הפקודה לא מדפיסה כלום, וזה תקין:</li>
-    </ul>
-    <pre class="code-block" data-lang="powershell">git remote add origin <span class="change">https://github.com/dana/MyShop.git</span></pre>
-    <ul class="step-list" style="counter-reset: step 1">
-        <li><strong>ה-Push הראשון.</strong> מדפיס כמה שורות של העלאה. מעכשיו, בכל פעם, רק <code class="inline">git push</code> ו-<code class="inline">git pull</code>:</li>
-    </ul>
-    <pre class="code-block" data-lang="powershell">git push</pre>
-
-    <h3>בפעם הראשונה: התחברות ל-GitHub</h3>
-    <ul class="step-list">
-        <li>ב-Push הראשון במחשב נפתח חלון <strong>Connect to GitHub</strong>. בחרו <strong>Sign in with your browser</strong>.</li>
-        <li>בדפדפן, התחברו לחשבון GitHub שלכם ולחצו <strong>Authorize</strong>.</li>
-        <li>חזרו לטרמינל: ה-Push ממשיך לבד ומסתיים.</li>
-    </ul>
-    <div class="checkpoint">רעננו את עמוד המאגר ב-github.com. רואים את התיקיות של הפרויקט (Controllers, Views ועוד)? הפרויקט מחובר.</div>
+    <div class="checkpoint">היכנסו ל-github.com, לחצו על תמונת הפרופיל ← <strong>Your repositories</strong>. רואים את המאגר החדש, ובתוכו את התיקיות של הפרויקט (Controllers, Views ועוד)? הפרויקט מחובר.</div>
+    <div class="warning"><strong>⚠️ Public = כל אחד בעולם יכול לקרוא את הקוד.</strong> לכן לא כותבים בפרויקט סיסמאות אמיתיות או פרטים אישיים (<a href="#gitignore">סעיף 6</a>).</div>
 
     <div class="concept">
         <span class="concept-title">📖 קובץ ‎.gitignore</span>
@@ -208,27 +115,17 @@
 
     <!-- ===================== 3 ===================== -->
     <h2 id="daily">3. העבודה היומיומית: Pull, Commit, Push</h2>
+    <p>הכול קורה בחלון <strong>Git Changes</strong>: בתפריט <strong>View ← Git Changes</strong> (או <span class="keyboard">Ctrl</span>+<span class="keyboard">0</span> ואז <span class="keyboard">Ctrl</span>+<span class="keyboard">G</span>).</p>
     <table class="simple">
-        <tr><th>מתי</th><th>מה</th><th>איפה</th></tr>
-        <tr><td><strong>מתחילים לעבוד</strong></td><td>Pull: מורידים את מה שעשיתם במחשב אחר</td><td>טרמינל: <code class="inline">git pull</code></td></tr>
-        <tr><td><strong>משהו עובד</strong></td><td>Commit: נקודת שמירה במחשב</td><td>Visual Studio: Git Changes</td></tr>
-        <tr><td><strong>מסיימים לעבוד</strong></td><td>Push: מעלים ל-GitHub</td><td>טרמינל: <code class="inline">git push</code></td></tr>
+        <tr><th>מתי</th><th>מה</th><th>איפה בחלון Git Changes</th></tr>
+        <tr><td><strong>מתחילים לעבוד</strong></td><td>Pull: מורידים את מה שעשיתם במחשב אחר</td><td>החץ למטה ↓</td></tr>
+        <tr><td><strong>משהו עובד</strong></td><td>Commit: נקודת שמירה במחשב</td><td>הודעה + Commit All</td></tr>
+        <tr><td><strong>מסיימים לעבוד</strong></td><td>Push: מעלים ל-GitHub</td><td>החץ למעלה ↑</td></tr>
     </table>
-
-    <h3>מתחילים לעבוד: Pull</h3>
-    <pre class="code-block" data-lang="powershell">git pull</pre>
-    <p class="change-note">אם כתוב <code class="inline">Already up to date</code>, אין שום דבר חדש, והכול בסדר.</p>
-
-    <h3>שומרים: Commit בכפתורים</h3>
-    <ul class="step-list">
-        <li>פתחו את החלון <strong>Git Changes</strong>: בתפריט <strong>View ← Git Changes</strong> (או <span class="keyboard">Ctrl</span>+<span class="keyboard">0</span> ואז <span class="keyboard">Ctrl</span>+<span class="keyboard">G</span>). בחלון מופיעה רשימת הקבצים ששיניתם.</li>
-        <li>בתיבה שבראש החלון כתבו משפט קצר שמתאר מה עשיתם.</li>
-        <li>לחצו <strong>Commit All</strong>. (לא את האפשרות Commit All and Push: את ה-Push נעשה בטרמינל.)</li>
-    </ul>
     <div class="vsmock vsmock-narrow" aria-hidden="true">
-        <div class="vsmock-bar">Git Changes - MyShop</div>
+        <div class="vsmock-bar">Git Changes - MyShop-Dana</div>
         <div class="vsmock-body">
-            <div class="vsmock-tools"><span class="vsmock-field">main ▾</span><span class="vsmock-icon">↓</span><span class="vsmock-icon">↑</span></div>
+            <div class="vsmock-tools"><span class="vsmock-field">main ▾</span><span class="vsmock-icon" title="Fetch">⇣</span><span class="vsmock-icon vsmock-hl" title="Pull">↓</span><span class="vsmock-icon vsmock-hl" title="Push">↑</span><span class="vsmock-icon" title="Sync">⇅</span></div>
             <div class="vsmock-field vsmock-msg vsmock-hl" dir="rtl">הוספתי עמוד "אודות" לתפריט</div>
             <div class="vsmock-tools"><span class="vsmock-btn vsmock-primary vsmock-hl">Commit All ▾</span></div>
             <div class="vsmock-cap">▾ Changes (2)</div>
@@ -236,6 +133,15 @@
             <div class="vsmock-file"><span>HomeController.cs <small>Controllers</small></span><b>M</b></div>
         </div>
     </div>
+
+    <h3>מתחילים לעבוד: Pull</h3>
+    <p>לחצו על החץ למטה <strong>↓</strong> בראש החלון. כדי לא להתבלבל עם החץ שלידו, עמדו עליו עם העכבר: צריך להופיע <strong>Pull</strong> (ולא Fetch).</p>
+
+    <h3>שומרים: Commit</h3>
+    <ul class="step-list">
+        <li>בתיבה שבראש החלון כתבו משפט קצר שמתאר מה עשיתם.</li>
+        <li>לחצו <strong>Commit All</strong>.</li>
+    </ul>
     <table class="simple">
         <tr><th>הודעת Commit טובה ✅</th><th>הודעת Commit לא טובה ❌</th></tr>
         <tr><td>הוספתי עמוד "אודות" לתפריט</td><td>שינויים</td></tr>
@@ -244,76 +150,77 @@
     </table>
 
     <h3>מסיימים לעבוד: Push</h3>
-    <pre class="code-block" data-lang="powershell">git push</pre>
-    <div class="checkpoint">כדי לוודא שהכול עלה, רעננו את המאגר ב-github.com: ליד הקבצים מופיעה הודעת ה-Commit האחרונה שכתבתם.</div>
-    <div class="success-msg">🔁 תזכורת קבועה: מתחילים ב-<code class="inline">git pull</code>, שומרים ב-Commit All, ומסיימים ב-<code class="inline">git push</code>, לפני שסוגרים את Visual Studio.</div>
+    <p>לחצו על החץ למעלה <strong>↑</strong> (Push). בסוף מופיעה הודעה ירוקה שה-Push הצליח.</p>
+    <div class="explanation"><strong>💡 קיצור:</strong> בחץ הקטן שליד Commit All אפשר לבחור <strong>Commit All and Push</strong>, ואז ה-Commit וה-Push קורים בלחיצה אחת.</div>
+    <div class="checkpoint">רעננו את המאגר ב-github.com: ליד הקבצים מופיעה הודעת ה-Commit האחרונה שכתבתם.</div>
+    <div class="success-msg">🔁 תזכורת קבועה: מתחילים ב-Pull ↓, שומרים ב-Commit All, ומסיימים ב-Push ↑, לפני שסוגרים את Visual Studio.</div>
 
     <!-- ===================== 4 ===================== -->
     <h2 id="other-computer">4. מעבר בין מחשבים: Clone</h2>
-    <p>במחשב שעוד אין בו את הפרויקט (מחשב אחר בכיתה, או בבית), מורידים אותו פעם אחת, בכפתורים של Visual Studio:</p>
+    <p>במחשב שעוד אין בו את הפרויקט (מחשב אחר בכיתה, או בבית), מורידים אותו פעם אחת. ודאו קודם שהחשבון שלכם מחובר במחשב הזה (<a href="#account">סעיף 1</a>).</p>
     <ul class="step-list">
         <li>פתחו את Visual Studio, ובמסך הפתיחה בחרו <strong>Clone a repository</strong>. (אם Visual Studio כבר פתוח: <strong>Git ← Clone Repository</strong>.)</li>
-        <li>ב-<strong>Repository location</strong> הדביקו את הכתובת של המאגר. מעתיקים אותה מהכפתור הירוק <strong>Code</strong> בעמוד המאגר (<a href="#repo-url">הסבר</a>).</li>
-        <li>ב-<strong>Path</strong> אפשר להשאיר את התיקייה שמוצעת. לחצו <strong>Clone</strong>. אם נפתח חלון התחברות ל-GitHub, התחברו בדפדפן.</li>
+        <li>ב-<strong>Repository location</strong> הדביקו את הכתובת של המאגר (הסבר מיד למטה).</li>
+        <li>ב-<strong>Path</strong> אפשר להשאיר את התיקייה שמוצעת. לחצו <strong>Clone</strong>.</li>
         <li>אם ב-Solution Explorer רואים רק רשימת תיקיות, לחצו פעמיים על קובץ ה-<code class="inline">.sln</code> כדי לפתוח את הפרויקט.</li>
-        <li>במחשב בבית: אם עוד לא עשיתם במחשב הזה את <a href="#home-setup">ההגדרה של פעם אחת</a>, עשו אותה עכשיו. בבית הספר מדלגים.</li>
     </ul>
+
+    <h3 id="repo-url">מאיפה לוקחים את הכתובת של המאגר?</h3>
+    <p>פתחו את המאגר ב-github.com, לחצו על הכפתור הירוק <strong>Code</strong>, בחרו בלשונית <strong>HTTPS</strong>, ולחצו על כפתור ההעתקה. הכתובת נראית כך: <code class="inline">https://github.com/<span class="change">USERNAME</span>/<span class="change">REPOSITORY</span>.git</code></p>
+    <div class="ghmock" aria-hidden="true">
+        <div class="ghmock-row ghmock-top"><span class="ghmock-btn">&lt;&gt; Code ▾</span></div>
+        <div class="ghmock-pop">
+            <div class="ghmock-tabs"><span class="on">HTTPS</span><span>SSH</span><span>GitHub CLI</span></div>
+            <div class="ghmock-row"><span class="ghmock-url">https://github.com/dana-cohen/MyShop-Dana.git</span><span class="ghmock-copy">⧉</span></div>
+        </div>
+    </div>
+
     <div class="warning">
         <strong>⚠️ מסד הנתונים לא עובר עם הפרויקט!</strong> הוא שמור ב-LocalDB על המחשב הקודם (ראו <a href="02-visual-studio.html#view-database">מדריך 2, סעיף 7</a>). במחשב החדש צריך ליצור אותו מחדש: פתחו <strong>Tools ← NuGet Package Manager ← Package Manager Console</strong>, הקלידו את הפקודה הבאה ולחצו Enter:
     </div>
     <pre class="code-block" data-lang="powershell">Update-Database</pre>
     <p class="change-note">מסד הנתונים ייווצר עם כל הטבלאות, אבל ריק. המשתמשים והנתונים שהזנתם במחשב הקודם נשארים שם.</p>
     <div class="warning"><strong>⚠️ אותה גרסת .NET בכל מחשב:</strong> אם יצרתם את הפרויקט ב-.NET 10 בבית הספר, גם במחשב בבית צריך להיות מותקן .NET 10 (הוא מגיע עם Visual Studio מעודכנת). אחרת הפרויקט לא ייפתח או לא ירוץ.</div>
-    <p>במחשב שכבר יש בו את הפרויקט לא צריך Clone שוב: פותחים את הפרויקט ומתחילים ב-<code class="inline">git pull</code>.</p>
+    <p>במחשב שכבר יש בו את הפרויקט לא צריך Clone שוב: פותחים את הפרויקט ומתחילים ב-Pull ↓.</p>
 
     <!-- ===================== 5 ===================== -->
-    <h2 id="sign-out">5. לפני שקמים ממחשב של בית הספר</h2>
+    <h2 id="end-of-lesson">5. לפני שקמים ממחשב של בית הספר</h2>
     <p>בסוף כל שיעור, לפני שסוגרים את Visual Studio:</p>
     <ul class="step-list">
-        <li>עשו <strong>Commit All</strong> בחלון Git Changes, על כל מה שעשיתם בשיעור.</li>
-        <li>עשו <code class="inline">git push</code> בטרמינל.</li>
+        <li>עשו <strong>Commit All</strong> על כל מה שעשיתם בשיעור.</li>
+        <li>עשו <strong>Push ↑</strong>.</li>
     </ul>
     <div class="checkpoint">רעננו את המאגר ב-github.com. ההודעה של ה-Commit האחרון שלכם מופיעה שם? הכול שמור, ואפשר להמשיך מכל מחשב.</div>
     <div class="warning"><strong>⚠️ מה שלא עשיתם לו Push נשאר רק במחשב הזה.</strong> בשיעור הבא אולי תשבו במחשב אחר, ושם השינויים האלה לא יהיו.</div>
 
     <!-- ===================== 6 ===================== -->
-    <h2 id="home-buttons">6. במחשב הפרטי בבית: אפשר גם בכפתורים</h2>
-    <p>במחשב שרק אתם משתמשים בו, אפשר לחבר את Visual Studio לחשבון GitHub ולעשות גם Pull ו-Push בכפתורים. הפקודות בטרמינל ממשיכות לעבוד גם שם, אז זו רק אפשרות נוספת:</p>
-    <ul class="step-list">
-        <li>בתפריט העליון בחרו <strong>File ← Account Settings</strong>. תחת All Accounts לחצו <strong>Add</strong> ובחרו <strong>GitHub</strong>, והתחברו בדפדפן.</li>
-        <li>בחלון Git Changes: החץ למטה (↓) בראש החלון הוא <strong>Pull</strong>, והחץ למעלה (↑) הוא <strong>Push</strong>.</li>
-        <li>ובמקום Commit All אפשר לבחור, בחץ הקטן שלידו, <strong>Commit All and Push</strong>: הכול בלחיצה אחת.</li>
-    </ul>
-
-    <h2 id="gitignore">7. מה לא מעלים ל-GitHub</h2>
-    <p>אם המאגר ציבורי, כל אחד בעולם יכול לקרוא את הקוד. לכן <strong>לעולם</strong> לא כותבים בקוד סיסמאות אמיתיות, מפתחות של שירותים (API Keys) או פרטים אישיים. גם במאגר פרטי זה הרגל טוב.</p>
+    <h2 id="gitignore">6. מה לא מעלים ל-GitHub</h2>
+    <p>המאגר ציבורי (Public), אז כל אחד בעולם יכול לקרוא את הקוד. לכן <strong>לעולם</strong> לא כותבים בקוד סיסמאות אמיתיות, מפתחות של שירותים (API Keys) או פרטים אישיים.</p>
 
     <!-- ===================== troubleshooting ===================== -->
     <div class="troubleshoot">
         <h3>🔧 אם זה לא עובד</h3>
         <ul>
-            <li><strong>"git is not recognized":</strong> פתחו את הטרמינל מתוך Visual Studio (View ← Terminal), ולא טרמינל רגיל של Windows. אם גם שם הוא לא מוכר, Git לא מותקן: <a href="#install-git">כך מתקינים אותו</a>.</li>
-            <li><strong>"not a git repository":</strong> הטרמינל לא בתיקיית הפרויקט, או שעוד לא עשיתם Create Git Repository (סעיף 2, שלב ב). פתחו את הפרויקט ב-Visual Studio ואז את הטרמינל.</li>
-            <li><strong>"Please tell me who you are":</strong> חסרים השם והמייל במחשב הזה. בבית: עשו את <a href="#home-setup">ההגדרה של פעם אחת</a>. בבית הספר: קראו למורה.</li>
-            <li><strong>"remote origin already exists":</strong> הפרויקט כבר מחובר. כדי לשנות את הכתובת: <code class="inline">git remote set-url origin הכתובת-החדשה</code>.</li>
-            <li><strong>"src refspec main does not match any":</strong> עוד אין אף Commit. עשו Commit All ב-Visual Studio, ואז שוב <code class="inline">git push</code>. אם זה עדיין לא עובד, קראו למורה.</li>
-            <li><strong>"has no upstream branch" או "There is no tracking information":</strong> חסרה ההגדרה של ה-Push הפשוט. בבית: הריצו את <a href="#home-setup">פקודה 4 של ההגדרה בבית</a>, ואז שוב <code class="inline">git push</code>. בבית הספר: קראו למורה.</li>
-            <li><strong>Push נכשל עם rejected:</strong> ב-GitHub יש שינויים שאין אצלכם (עבדתם במחשב אחר ולא עשיתם Pull). הריצו <code class="inline">git pull</code>, ואחר כך שוב <code class="inline">git push</code>.</li>
-            <li><strong>אחרי git pull נפתח Notepad:</strong> Git מבקש הודעה לאיחוד של שני השינויים. אל תשנו כלום: שמרו (<span class="keyboard">Ctrl</span>+<span class="keyboard">S</span>) וסגרו את Notepad, והטרמינל ימשיך.</li>
-            <li><strong>הודעה על Conflict (התנגשות):</strong> אותו קובץ שונה בשני מחשבים, ו-Git לא יודע איזו גרסה לשמור. אל תריצו פקודות באקראי, וקראו למורה.</li>
-            <li><strong>"Authentication failed" או "Permission denied" עם שם של מישהו אחר:</strong> במחשב נשארה התחברות של מישהו אחר. אל תנסו לתקן לבד: קראו למורה.</li>
-            <li><strong>אחרי Clone, האתר נותן שגיאה של מסד נתונים:</strong> שכחתם להריץ <code class="inline">Update-Database</code> (סעיף 4).</li>
+            <li><strong>בחלון Create Git Repository אין Account או Visibility:</strong> הגרסה של Visual Studio ישנה. עדכנו אותה (<strong>Help ← Check for Updates</strong>), או קראו למורה.</li>
+            <li><strong>החשבון שלכם לא מופיע ב-Account:</strong> עוד לא חיברתם אותו במחשב הזה. עשו את <a href="#account">סעיף 1</a> ונסו שוב.</li>
+            <li><strong>"Repository already exists" או שם תפוס:</strong> כבר יש לכם ב-GitHub מאגר בשם הזה. בחרו שם אחר.</li>
+            <li><strong>אין בתפריט Create Git Repository:</strong> הפרויקט כבר מחובר ל-Git. פתחו את Git Changes ובדקו.</li>
+            <li><strong>ה-Commit או ה-Push נעשו עם חשבון של מישהו אחר:</strong> אל תנסו לתקן לבד: קראו למורה.</li>
+            <li><strong>Visual Studio מבקש שם ומייל לפני ה-Commit (קורה בבית):</strong> מלאו את השם שלכם ואת המייל של חשבון GitHub. אם לא נפתח חלון, הם נמצאים ב-<strong>Tools ← Options ← Source Control ← Git Global Settings</strong>.</li>
+            <li><strong>Push נכשל עם rejected:</strong> ב-GitHub יש שינויים שאין אצלכם (עבדתם במחשב אחר ולא עשיתם Pull). עשו Pull ↓, ואחר כך שוב Push ↑.</li>
+            <li><strong>הודעה על Conflict (התנגשות):</strong> אותו קובץ שונה בשני מחשבים, ו-Git לא יודע איזו גרסה לשמור. אל תלחצו על כפתורים באקראי, וקראו למורה.</li>
+            <li><strong>אחרי Clone, האתר נותן שגיאה של מסד נתונים:</strong> שכחתם להריץ <code class="inline">Update-Database</code> (<a href="#other-computer">סעיף 4</a>).</li>
         </ul>
     </div>
 
     <div class="exercise">
         <h3>✏️ תרגיל</h3>
         <ol>
-            <li>חברו את הפרויקט שלכם ל-GitHub (סעיף 2).</li>
+            <li>חברו את הפרויקט שלכם ל-GitHub כ-Public (סעיף 2).</li>
             <li>שנו את הכותרת בדף הבית של האתר (בקובץ <code class="inline">Views/Home/Index.cshtml</code>) למשהו משלכם.</li>
-            <li>עשו Commit All ב-Visual Studio עם הודעה שמתארת את השינוי, ואז <code class="inline">git push</code> בטרמינל.</li>
+            <li>עשו Commit All עם הודעה שמתארת את השינוי, ואז Push ↑.</li>
             <li>היכנסו למאגר ב-github.com, לחצו על הקישור <strong>Commits</strong> (מעל רשימת הקבצים), ומצאו את ההודעה שכתבתם.</li>
-            <li>בבית: עשו Clone לפרויקט בכפתורים של Visual Studio (סעיף 4), הריצו אותו, ובדקו שהשינוי מבית הספר נמצא שם.</li>
+            <li>בבית: חברו את החשבון (סעיף 1), עשו Clone לפרויקט (סעיף 4), הריצו אותו, ובדקו שהשינוי מבית הספר נמצא שם.</li>
         </ol>
     </div>
 
@@ -321,14 +228,13 @@
         <h3>📌 מה למדנו</h3>
         <ul>
             <li>Commit שומר נקודת שמירה במחשב, Push מעלה אותה ל-GitHub, Pull מוריד מ-GitHub.</li>
-            <li>חיבור פעם אחת לכל פרויקט: מאגר ריק ב-GitHub, Create Git Repository ← Local only, ואז <code class="inline">git remote add origin</code> ו-<code class="inline">git push</code>.</li>
-            <li>כל יום: <code class="inline">git pull</code> בטרמינל, Commit All ב-Visual Studio, <code class="inline">git push</code> בטרמינל.</li>
-            <li>מחשב חדש: Clone a repository ב-Visual Studio, ואחר כך <code class="inline">Update-Database</code> כדי ליצור את מסד הנתונים.</li>
-            <li>רק במחשב בבית, פעם אחת: ארבע פקודות <code class="inline">git config --global</code> (שם, מייל, Notepad, Push פשוט).</li>
-            <li>בסוף כל שיעור: Commit All ו-<code class="inline">git push</code>, ובודקים ב-github.com שהכול עלה.</li>
+            <li>פעם אחת בכל מחשב: File ← Account Settings ← Add ← GitHub.</li>
+            <li>פעם אחת לכל פרויקט: Git ← Create Git Repository ← GitHub, בוחרים את החשבון שלכם ו-Public, ו-Create and Push.</li>
+            <li>כל יום, בחלון Git Changes: Pull ↓, ‏Commit All, ‏Push ↑.</li>
+            <li>מחשב חדש: Clone a repository, ואחר כך <code class="inline">Update-Database</code> כדי ליצור את מסד הנתונים.</li>
         </ul>
     </div>
 </main>
-<script src="../assets/site.js?v=062a2ac5"></script>
+<script src="../assets/site.js?v=42d02da7"></script>
 </body>
 </html>
