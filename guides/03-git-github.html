@@ -113,21 +113,35 @@
     <div class="screenshot">כאן תבוא תמונה של חלון Create Git Repository עם Local only מסומן</div>
 
     <h3>שלב ג: מחברים ל-GitHub ודוחפים, בטרמינל</h3>
-    <p>פתחו את הטרמינל (View ← Terminal), והריצו את הפקודות אחת-אחת. בשורות שמסומנות בצהוב, שימו את הפרטים <strong>שלכם</strong>:</p>
-    <pre class="code-block" data-lang="powershell">git config user.name "<span class="change">Dana Cohen</span>"
-git config user.email "<span class="change">dana@example.com</span>"
-git config core.editor notepad
-git remote add origin <span class="change">https://github.com/dana/MyShop.git</span>
-git branch -M main
-git push -u origin main</pre>
-    <table class="simple">
-        <tr><th>הפקודה</th><th>מה היא עושה</th></tr>
-        <tr><td><code class="inline">git config user.name / user.email</code></td><td>השם והמייל שיופיעו על ה-Commits שלכם ב-GitHub. כתבו את המייל של חשבון GitHub. ההגדרה נשמרת רק בפרויקט הזה, לא במחשב כולו.</td></tr>
-        <tr><td><code class="inline">git config core.editor notepad</code></td><td>אם Git יצטרך פעם לשאול אתכם משהו בטקסט, הוא יפתח את פנקס הרשימות (Notepad) ולא עורך מסובך בתוך הטרמינל.</td></tr>
-        <tr><td><code class="inline">git remote add origin ...</code></td><td>מחבר את הפרויקט למאגר שיצרתם ב-GitHub, ונותן לו את השם origin.</td></tr>
-        <tr><td><code class="inline">git branch -M main</code></td><td>קורא לענף הראשי main, כמו ב-GitHub.</td></tr>
-        <tr><td><code class="inline">git push -u origin main</code></td><td>Push ראשון. ה-<code class="inline">-u</code> זוכר את החיבור, ומעכשיו מספיק לכתוב <code class="inline">git push</code> ו-<code class="inline">git pull</code>.</td></tr>
-    </table>
+    <p>פתחו את הטרמינל (<strong>View ← Terminal</strong>). יש שש פקודות, ובפקודות 1, 2 ו-4 שימו את הפרטים <strong>שלכם</strong> במקום מה שמסומן בצהוב.</p>
+    <div class="warning">
+        <strong>⚠️ הריצו את הפקודות אחת-אחת!</strong> מעתיקים פקודה אחת, מדביקים בטרמינל, לוחצים <span class="keyboard">Enter</span>, ומחכים שהיא תסתיים (שוב מופיעה שורת <code class="inline">PS ...&gt;</code>). רק אז עוברים לפקודה הבאה. אם מופיעה הודעה באדום, עצרו ובדקו ב"אם זה לא עובד" בסוף המדריך.
+    </div>
+    <ul class="step-list">
+        <li><strong>השם שלכם</strong>, כפי שיופיע על ה-Commits ב-GitHub:</li>
+    </ul>
+    <pre class="code-block" data-lang="powershell">git config user.name "<span class="change">Dana Cohen</span>"</pre>
+    <ul class="step-list" style="counter-reset: step 1">
+        <li><strong>המייל של חשבון GitHub</strong>. שתי ההגדרות האלה נשמרות רק בפרויקט הזה, לא במחשב כולו:</li>
+    </ul>
+    <pre class="code-block" data-lang="powershell">git config user.email "<span class="change">dana@example.com</span>"</pre>
+    <ul class="step-list" style="counter-reset: step 2">
+        <li><strong>Notepad כעורך:</strong> אם Git יצטרך פעם לשאול אתכם משהו בטקסט, הוא יפתח את פנקס הרשימות ולא עורך מסובך בתוך הטרמינל:</li>
+    </ul>
+    <pre class="code-block" data-lang="powershell">git config core.editor notepad</pre>
+    <ul class="step-list" style="counter-reset: step 3">
+        <li><strong>החיבור ל-GitHub:</strong> הדביקו את הכתובת שהעתקתם בשלב א. הפקודה נותנת לה את השם origin:</li>
+    </ul>
+    <pre class="code-block" data-lang="powershell">git remote add origin <span class="change">https://github.com/dana/MyShop.git</span></pre>
+    <ul class="step-list" style="counter-reset: step 4">
+        <li><strong>שם הענף:</strong> קורא לענף הראשי main, כמו ב-GitHub:</li>
+    </ul>
+    <pre class="code-block" data-lang="powershell">git branch -M main</pre>
+    <ul class="step-list" style="counter-reset: step 5">
+        <li><strong>ה-Push הראשון.</strong> ה-<code class="inline">-u</code> זוכר את החיבור, ומעכשיו מספיק לכתוב <code class="inline">git push</code> ו-<code class="inline">git pull</code>:</li>
+    </ul>
+    <pre class="code-block" data-lang="powershell">git push -u origin main</pre>
+    <p class="change-note">פקודות 1 עד 3 לא מדפיסות כלום כשהן מצליחות, וזה תקין. פקודה 6 מדפיסה כמה שורות של העלאה.</p>
 
     <h3>בפעם הראשונה: התחברות ל-GitHub</h3>
     <ul class="step-list">
