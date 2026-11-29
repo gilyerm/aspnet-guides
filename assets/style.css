@@ -423,6 +423,8 @@ pre.code-block code[class*="language-"] { font-family: var(--mono); font-size: i
     padding: 0.1rem 0.65rem; cursor: pointer;
 }
 .copy-btn:hover { background: #3E3E42; color: #fff; }
+/* טקסט בעברית בתוך קוד: מבודדים אותו, כדי שמספרים וסימנים שאחריו לא "יקפצו" לצד הלא נכון */
+pre.code-block .token.string, pre.code-block .token.comment, .lab-gen .token.string { unicode-bidi: isolate; }
 pre.code-block .change { background: #574800; color: #FFE45C; border-radius: 2px; box-shadow: 0 0 0 2px #574800; }
 
 /* תצוגה מקדימה לבלוק קוד */
@@ -609,13 +611,13 @@ main summary { font-weight: 700; cursor: pointer; }
    נסו בעצמכם
    ===================================================================== */
 /* צבעי העורך והדפדפן: בהיר כמו Visual Studio Light, כהה כמו Visual Studio Dark */
-.playground {
+.playground, .lab {
     --ed-bg: #FFFFFF; --ed-fg: #1F1F1F; --ed-tabs: #F3F3F3; --ed-tab-fg: #6F6F6F; --ed-line: #E5E5E5;
     --ed-caret: #000000; --ed-sel: #ADD6FF;
     --br-chrome: #E9E9EE; --br-url: #FFFFFF; --br-fg: #5E5A72;
     --con-bg: #FFFFFF; --con-fg: #1F1F1F; --con-line: #EEEEEE;
 }
-html[data-theme="dark"] .playground {
+html[data-theme="dark"] .playground, html[data-theme="dark"] .lab {
     --ed-bg: #1E1E1E; --ed-fg: #D4D4D4; --ed-tabs: #252526; --ed-tab-fg: #969696; --ed-line: #2D2D30;
     --ed-caret: #FFFFFF; --ed-sel: rgba(38, 79, 120, 0.85);
     --br-chrome: #2D2D30; --br-url: #1E1E1E; --br-fg: #A0A0A0;
@@ -673,27 +675,27 @@ html[data-theme="dark"] .pg-tabs button.active { box-shadow: inset 0 2px 0 #C586
 .pg-code:focus-within { box-shadow: inset 0 0 0 2px var(--blue); }
 
 /* צבעי קוד במצב בהיר (Visual Studio Light) */
-html:not([data-theme="dark"]) .pg-hl .token.tag,
-html:not([data-theme="dark"]) .pg-hl .token.tag .token.punctuation,
-html:not([data-theme="dark"]) .pg-hl .token.selector { color: #800000; }
-html:not([data-theme="dark"]) .pg-hl .token.attr-name,
-html:not([data-theme="dark"]) .pg-hl .token.property { color: #E50000; }
-html:not([data-theme="dark"]) .pg-hl .token.attr-value,
-html:not([data-theme="dark"]) .pg-hl .token.attr-value .token.punctuation,
-html:not([data-theme="dark"]) .pg-hl .token.keyword,
-html:not([data-theme="dark"]) .pg-hl .token.boolean,
-html:not([data-theme="dark"]) .pg-hl .token.doctype { color: #0000FF; }
-html:not([data-theme="dark"]) .pg-hl .token.string { color: #A31515; }
-html:not([data-theme="dark"]) .pg-hl .token.comment { color: #008000; font-style: normal; }
-html:not([data-theme="dark"]) .pg-hl .token.number,
-html:not([data-theme="dark"]) .pg-hl .token.unit { color: #098658; }
-html:not([data-theme="dark"]) .pg-hl .token.function { color: #795E26; }
-html:not([data-theme="dark"]) .pg-hl .token.class-name { color: #267F99; }
-html:not([data-theme="dark"]) .pg-hl .token.punctuation,
-html:not([data-theme="dark"]) .pg-hl .token.operator { color: #1F1F1F; }
-html:not([data-theme="dark"]) .pg-hl .token.entity,
-html:not([data-theme="dark"]) .pg-hl .token.atrule .token.rule,
-html:not([data-theme="dark"]) .pg-hl .token.important { color: #AF00DB; }
+html:not([data-theme="dark"]) :is(.pg-hl, .lab-gen) .token.tag,
+html:not([data-theme="dark"]) :is(.pg-hl, .lab-gen) .token.tag .token.punctuation,
+html:not([data-theme="dark"]) :is(.pg-hl, .lab-gen) .token.selector { color: #800000; }
+html:not([data-theme="dark"]) :is(.pg-hl, .lab-gen) .token.attr-name,
+html:not([data-theme="dark"]) :is(.pg-hl, .lab-gen) .token.property { color: #E50000; }
+html:not([data-theme="dark"]) :is(.pg-hl, .lab-gen) .token.attr-value,
+html:not([data-theme="dark"]) :is(.pg-hl, .lab-gen) .token.attr-value .token.punctuation,
+html:not([data-theme="dark"]) :is(.pg-hl, .lab-gen) .token.keyword,
+html:not([data-theme="dark"]) :is(.pg-hl, .lab-gen) .token.boolean,
+html:not([data-theme="dark"]) :is(.pg-hl, .lab-gen) .token.doctype { color: #0000FF; }
+html:not([data-theme="dark"]) :is(.pg-hl, .lab-gen) .token.string { color: #A31515; }
+html:not([data-theme="dark"]) :is(.pg-hl, .lab-gen) .token.comment { color: #008000; font-style: normal; }
+html:not([data-theme="dark"]) :is(.pg-hl, .lab-gen) .token.number,
+html:not([data-theme="dark"]) :is(.pg-hl, .lab-gen) .token.unit { color: #098658; }
+html:not([data-theme="dark"]) :is(.pg-hl, .lab-gen) .token.function { color: #795E26; }
+html:not([data-theme="dark"]) :is(.pg-hl, .lab-gen) .token.class-name { color: #267F99; }
+html:not([data-theme="dark"]) :is(.pg-hl, .lab-gen) .token.punctuation,
+html:not([data-theme="dark"]) :is(.pg-hl, .lab-gen) .token.operator { color: #1F1F1F; }
+html:not([data-theme="dark"]) :is(.pg-hl, .lab-gen) .token.entity,
+html:not([data-theme="dark"]) :is(.pg-hl, .lab-gen) .token.atrule .token.rule,
+html:not([data-theme="dark"]) :is(.pg-hl, .lab-gen) .token.important { color: #AF00DB; }
 
 /* חלון הדפדפן */
 .pg-result { display: flex; flex-direction: column; min-width: 0; background: #fff; }
@@ -736,6 +738,50 @@ html[data-theme="dark"] .tabmock-tab { color: #BDC1C6; }
 html[data-theme="dark"] .tabmock-tab.active, html[data-theme="dark"] .tabmock-bar { background: #35363A; color: #E8EAED; }
 html[data-theme="dark"] .tabmock-url { background: #202124; color: #BDC1C6; }
 .tabmock-caption { font-size: 0.9rem; color: var(--muted); margin-top: 0; }
+
+/* עורכי SQL ו-LINQ */
+.lab { border: 1px solid var(--line-strong); border-radius: 10px; margin: 0 0 1.8rem; overflow: hidden; background: var(--ed-bg); box-shadow: var(--shadow); }
+.lab .pg-tabs button { cursor: default; }
+.pg-file-sql { background: #E38C00; } .pg-file-cs { background: #68217A; }
+.lab-run { color: var(--ed-fg) !important; font-weight: 500 !important; border: 1px solid var(--ed-line) !important; padding: 0.3rem 0.7rem !important; }
+.lab-run:hover { background: #68217A !important; color: #fff !important; border-color: #68217A !important; }
+.lab-out { background: var(--page); color: var(--ink); border-top: 1px solid var(--ed-line); padding: 0.7rem 0.9rem; direction: rtl; min-height: 3rem; }
+.lab-msg { margin: 0.2rem 0; color: var(--muted); font-size: 0.95rem; }
+.lab-ok { margin: 0.4rem 0 0; color: var(--ok); font-weight: 500; }
+.lab-warn { margin: 0.5rem 0 0; background: var(--warn-soft); border-right: 3px solid var(--warn-line); padding: 0.5rem 0.8rem; border-radius: 6px; font-size: 0.95rem; }
+.lab-error { margin: 0.2rem 0; background: var(--err-soft); color: var(--err); border-right: 3px solid var(--err); padding: 0.5rem 0.8rem; border-radius: 6px; font-size: 0.95rem; }
+.lab-note { margin: 0.25rem 0; font-size: 0.88rem; color: var(--muted); }
+.lab-null { color: var(--muted); font-style: italic; font-size: 0.85em; }
+.lab-scalar { font-family: var(--mono); font-size: 1.3rem; margin: 0.2rem 0; direction: ltr; text-align: right; }
+.lab-count { margin: 0.3rem 0 0; font-size: 0.82rem; color: var(--muted); }
+.lab-table-wrap { overflow-x: auto; max-height: 340px; overflow-y: auto; border: 1px solid var(--line); border-radius: 6px; }
+.lab-table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+.lab-table th, .lab-table td { padding: 0.35rem 0.6rem; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.lab-table th { position: sticky; top: 0; background: var(--page-2); font-family: var(--mono); font-weight: 500; font-size: 0.82rem; }
+.lab-table tbody tr:nth-child(even) td { background: var(--page-2); }
+.lab-sqllog { margin-bottom: 0.7rem; }
+.lab-sqllog-title, .lab-result-title { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.25rem; }
+.lab-gen-pre { line-height: 1.5; margin: 0.25rem 0; background: var(--ed-bg); border: 1px solid var(--ed-line); border-radius: 6px; padding: 0.45rem 0.7rem; direction: ltr; text-align: left; overflow-x: auto; }
+.lab-gen-pre code { display: block; line-height: 1.5; font-family: var(--mono); font-size: 0.85rem; color: var(--ed-fg); white-space: pre; background: none; }
+.db-panel { border: 1px solid var(--line-strong); border-radius: 10px; margin: 1rem 0 1.6rem; background: var(--page); overflow: hidden; }
+.db-panel-head { display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; padding: 0.55rem 0.9rem; background: var(--chrome); border-bottom: 1px solid var(--line); }
+.db-panel-note { color: var(--muted); font-size: 0.88rem; }
+.db-reset { margin-right: auto; font-family: inherit; font-size: 0.85rem; border: 1px solid var(--line-strong); background: var(--page); color: var(--ink); border-radius: 6px; padding: 0.2rem 0.7rem; cursor: pointer; }
+.db-reset:hover { border-color: var(--err); color: var(--err); }
+.db-panel-body { padding: 0.3rem 0.9rem 0.6rem; }
+main .db-panel details.db-table { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 0.45rem 0; margin: 0; background: none; }
+main .db-panel details.db-table:last-child { border-bottom: 0; }
+.db-table summary { font-weight: 500; }
+.db-table summary code { font-family: var(--mono); color: var(--purple); }
+.db-cols { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); font-weight: 400; direction: ltr; unicode-bidi: isolate; }
+.db-rows { font-size: 0.82rem; color: var(--muted); font-weight: 400; }
+.db-table .lab-table-wrap { margin-top: 0.4rem; }
+/* SQL מול LINQ, זה ליד זה */
+.vs-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 0.8rem 0 1.2rem; }
+.vs-pair > div { min-width: 0; }
+.vs-pair .vs-label { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.2rem; }
+.vs-pair .code-wrap { margin: 0; }
+@media (max-width: 760px) { .vs-pair { grid-template-columns: 1fr; } }
 
 /* מבוא: אותו כרטיס בשלושה שלבים */
 .layers { border: 1px solid var(--line-strong); border-radius: 10px; overflow: hidden; margin: 1.2rem 0 1.8rem; background: var(--page); box-shadow: var(--shadow); }

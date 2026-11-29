@@ -19,7 +19,7 @@ If you changed the material, say so.
 
 - **Code** (the site's code, the build scripts and the code samples in the guides)
   is under the MIT license: see [LICENSE](LICENSE).
-- **`assets/vendor/`**: Prism and prism-themes, under their own MIT licenses.
+- **`assets/vendor/`**: Prism, prism-themes and sql.js, under their own MIT licenses.
 - **`assets/images/install/`**: screenshots by Hila Kadman
   ([kadman11.wordpress.com](https://kadman11.wordpress.com)), used with credit.
   They remain hers and are not licensed under CC BY 4.0.

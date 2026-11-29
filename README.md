@@ -34,7 +34,7 @@ guides/               One HTML file per guide
 assets/style.css      Shared styles
 assets/theme-init.js  Applies the saved light/dark theme before the page renders
 assets/site.js        Guide list, navigation, table of contents, search, copy buttons, highlighting
-assets/vendor/        Prism.js (syntax highlighting) and the VS Code Dark+ theme
+assets/vendor/        Prism.js (syntax highlighting), the VS Code Dark+ theme, and sql.js (SQLite in the browser)
 tools/build_snippets.py  Generates guides/snippets.html (edit the snippet list there, then run it)
 tools/build_web.py       Generates the web basics pages (web-intro, web-html, web-css, web-js, ...)
 tools/check_links.py     Checks every internal link and #section anchor (run after editing pages)
@@ -50,7 +50,7 @@ tools/check_links.py     Checks every internal link and #section anchor (run aft
 
 - **Code** (site code, build scripts, and all code samples in the guides): [MIT](LICENSE). Students can copy the samples into their projects freely.
 - **Written content** (guides, explanations, exercises, diagrams): [CC BY 4.0](LICENSE-CONTENT.md). Share and adapt with credit.
-- **Not covered:** Prism and prism-themes in `assets/vendor/` (their own MIT licenses), and the screenshots in `assets/images/install/` by Hila Kadman, which remain hers.
+- **Not covered:** Prism, prism-themes and sql.js in `assets/vendor/` (their own MIT licenses), and the screenshots in `assets/images/install/` by Hila Kadman, which remain hers.
 
 ## Credits
 
@@ -58,3 +58,5 @@ The Visual Studio installation guide (guide 0) is based on the guide and screens
 
 
 Syntax highlighting by [Prism](https://prismjs.com/) (MIT) with the VS Code Dark+ theme from [prism-themes](https://github.com/PrismJS/prism-themes) (MIT).
+
+The live SQL and LINQ editors run on [sql.js](https://github.com/sql-js/sql.js) (MIT), SQLite compiled to WebAssembly: every student gets their own database in their browser (`assets/datalab.js`).

@@ -32,7 +32,7 @@ This MIT license covers the code in this repository:
 The written guides are licensed separately under CC BY 4.0: see LICENSE-CONTENT.md.
 
 Not covered by either license:
-  - assets/vendor/: Prism and prism-themes, each under its own MIT license
-    (PRISM-LICENSE, PRISM-THEMES-LICENSE in that folder)
+  - assets/vendor/: Prism, prism-themes and sql.js, each under its own MIT license
+    (PRISM-LICENSE, PRISM-THEMES-LICENSE, sqljs/LICENSE in that folder)
   - assets/images/install/: screenshots by Hila Kadman, used with credit;
     they remain hers and are not licensed under this repository's licenses

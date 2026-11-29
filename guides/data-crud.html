@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מה זה CRUD?</title>
+    <script src="../assets/theme-init.js"></script>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-guide="data-crud">
+<main>
+    <h1>מה זה CRUD?</h1>
+    <div class="subtitle">ארבע הפעולות שכמעט כל אתר עושה על נתונים, ואיך כל אחת נראית ב-SQL, ב-C# ובאתר</div>
+
+    <div class="explanation"><strong>💡 על מה העמוד הזה?</strong> חנות, ספרייה, מערכת ציונים, רשת חברתית: מאחורי כמעט כל אתר יש מסד נתונים, ואותן ארבע פעולות חוזרות שוב ושוב. נכיר אותן כאן, לפני שבונים את המסד בפרויקט (<a href="13-database.html">מדריך 13</a>).
+        <br><br>
+        <strong>✏️ איך עובדים עם העמוד:</strong> בעמוד יש <strong>מסד נתונים אמיתי שרץ בדפדפן שלכם</strong>, עם טבלת מוצרים וטבלת קטגוריות. כתבו פקודה בעורך ולחצו <strong>▶ הרצה</strong> (או <span class="keyboard">Ctrl</span>+<span class="keyboard">Enter</span>). כל השינויים נשמרים רק אצלכם, ואפשר למחוק הכול בלי לחשוש: <strong>↺ איפוס המסד</strong> מחזיר את נתוני ההתחלה.
+    </div>
+
+    <h2 id="four">1. ארבע פעולות</h2>
+<div class="concept"><span class="concept-title">📖 CRUD</span>ראשי תיבות של ארבע הפעולות על נתונים: <strong>C</strong>reate (יצירה), <strong>R</strong>ead (קריאה), <strong>U</strong>pdate (עדכון), <strong>D</strong>elete (מחיקה). מבטאים "קְרַאד".<span class="example">דוגמה: "צריך לבנות CRUD למוצרים" פירושו: עמודים להוספת מוצר, להצגת המוצרים, לעריכה ולמחיקה.</span></div>
+<table class="simple"><tr><th>אות</th><th>הפעולה</th><th>מה זה אומר</th><th>בחנות שלנו</th></tr><tr><td><strong>C</strong></td><td>Create</td><td>יצירת שורה חדשה</td><td>המנהל מוסיף מוצר חדש</td></tr><tr><td><strong>R</strong></td><td>Read</td><td>קריאה והצגה של נתונים</td><td>רשימת המוצרים, עמוד הפרטים של מוצר</td></tr><tr><td><strong>U</strong></td><td>Update</td><td>שינוי שורה קיימת</td><td>המנהל משנה מחיר</td></tr><tr><td><strong>D</strong></td><td>Delete</td><td>מחיקת שורה</td><td>המנהל מוחק מוצר שכבר לא נמכר</td></tr></table>
+<p>שימו לב: <strong>Read</strong> הוא הכי נפוץ. כל מי שנכנס לאתר קורא נתונים, אבל רק מעטים (בדרך כלל מנהלים) יוצרים, משנים ומוחקים.</p>
+    <h2 id="layers">2. אותה פעולה בכל שכבה של האתר</h2>
+<p>כל פעולה עוברת דרך כמה "שכבות". המשתמש לוחץ על כפתור בעמוד, ה-Controller מקבל את הבקשה, Entity Framework מתרגם אותה ל-SQL, והמסד מבצע. זו אותה פעולה בדיוק, בארבע שפות:</p>
+<table class="simple"><tr><th>פעולה</th><th>SQL (המסד)</th><th>Entity Framework (C#)</th><th>Action ב-Controller</th><th>העמוד שהמשתמש רואה</th></tr><tr><td><strong>Create</strong></td><td><code class="inline">INSERT INTO</code></td><td><code class="inline">Add</code> ואז <code class="inline">SaveChanges</code></td><td><code class="inline">Create</code></td><td>טופס ריק, וכפתור "שמירה"</td></tr><tr><td><strong>Read</strong></td><td><code class="inline">SELECT</code></td><td><code class="inline">ToList</code>, <code class="inline">Find</code></td><td><code class="inline">Index</code>, <code class="inline">Details</code></td><td>טבלה של מוצרים, עמוד של מוצר אחד</td></tr><tr><td><strong>Update</strong></td><td><code class="inline">UPDATE ... SET</code></td><td>משנים שדה, ואז <code class="inline">SaveChanges</code></td><td><code class="inline">Edit</code></td><td>טופס עם הנתונים הקיימים</td></tr><tr><td><strong>Delete</strong></td><td><code class="inline">DELETE FROM</code></td><td><code class="inline">Remove</code> ואז <code class="inline">SaveChanges</code></td><td><code class="inline">Delete</code></td><td>"בטוחים שרוצים למחוק?"</td></tr></table>
+<div class="explanation"><strong>💡 GET ו-POST:</strong> קריאה (Read) נעשית ב-GET: רק מבקשים עמוד. פעולות שמשנות נתונים (Create, Update, Delete) נשלחות ב-POST, מטופס, ולכן ל-Create, Edit ו-Delete יש בדרך כלל <strong>שני</strong> Actions: אחד שמציג את הטופס (GET), ואחד שמקבל אותו ושומר (POST). הסבר מלא: <a href="11-forms.html">מדריך 11</a>.</div>
+    <h2 id="journey">3. המסע של לחיצה אחת על "שמירה"</h2>
+<p>מה קורה מהרגע שהמנהל ממלא את טופס "מוצר חדש" ולוחץ "שמירה", ועד שהמוצר מופיע ברשימה?</p>
+<ul class="step-list"><li><strong>הדפדפן</strong> שולח את הטופס (POST) לכתובת <code class="inline">/Products/Create</code>.</li><li><strong>ה-Controller:</strong> ה-Action <code class="inline">Create</code> מקבל אובייקט <code class="inline">Product</code> מלא בנתונים מהטופס, ובודק שהם תקינים.</li><li><strong>Entity Framework (C#):</strong> <code class="inline">_context.Products.Add(product);</code> ואז <code class="inline">_context.SaveChanges();</code></li><li><strong>SQL:</strong> Entity Framework כותב בשבילכם <code class="inline">INSERT INTO Products (Name, Price) VALUES (N&#x27;סרגל&#x27;, 4)</code> ושולח למסד.</li><li><strong>המסד</strong> (SQL Server ב-LocalDB, על המחשב שלכם) שומר שורה חדשה, ונותן לה Id.</li><li><strong>ה-Controller</strong> מפנה את הדפדפן לרשימה (<code class="inline">RedirectToAction(&quot;Index&quot;)</code>).</li><li><strong>Read:</strong> ה-Action <code class="inline">Index</code> קורא את כל המוצרים (<code class="inline">SELECT</code>) ומציג אותם, כולל החדש.</li></ul>
+<div class="explanation"><strong>💡 למה זה חשוב לדעת?</strong> כשמשהו לא עובד, יודעים איפה לחפש: הטופס לא נשלח? הבעיה בעמוד. הגיע ל-Controller אבל לא נשמר? אולי שכחתם <code class="inline">SaveChanges</code>. נשמר אבל לא מופיע? הבעיה ב-Index או ב-View.</div>
+    <h2 id="try">4. נסו בעצמכם: CRUD ב-SQL ובקוד</h2>
+<p>הנה המסד שלכם. פתחו את הטבלה Products כדי לראות מה יש בה:</p>
+<div class="db-panel"></div>
+<div class="sql-lab" data-title="נסו: הריצו, וראו שהמספריים הופיעו גם בטבלה למעלה. אחר כך שנו את השם או המחיר והריצו שוב">-- C: יוצרים מוצר חדש
+INSERT INTO Products (CategoryId, Price, Name)
+VALUES (1, 15, N&#x27;מספריים&#x27;);
+
+-- R: קוראים את המוצרים הזולים
+SELECT Name, Price FROM Products WHERE Price &lt; 20;</div>
+<p>ואותו דבר ב-C#, כמו שכותבים בפרויקט (כאן <code class="inline">db</code> הוא המסד; בפרויקט הוא נקרא <code class="inline">_context</code>):</p>
+<div class="linq-lab" data-title="נסו: הריצו, ושימו לב ל-SQL ש-Entity Framework כתב בשבילכם. ואז מחקו את השורה `db.SaveChanges();` והריצו שוב">// U: מעדכנים את המחיר של המחברת (Id = 2)
+var notebook = db.Products.Find(2);
+notebook.Price = 10;
+db.SaveChanges();</div>
+<p>את כל הפקודות נלמד לעומק בשני העמודים הבאים: <a href="data-sql.html">SQL</a> ו-<a href="data-linq.html">LINQ</a>.</p>
+    <h2 id="scaffolding">5. ובפרויקט: הכול בלחיצת כפתור</h2>
+<p>ב-Visual Studio יש כלי שיוצר את כל ה-CRUD בבת אחת: Controller עם כל ה-Actions, וחמישה Views (Index, Details, Create, Edit, Delete). זה נקרא Scaffolding: <a href="15-scaffolding.html">מדריך 15</a>. אחרי העמוד הזה תזהו בקוד שהוא יוצר את ארבע הפעולות.</p>
+<div class="exercise"><h3>✏️ תרגיל</h3><ol><li>חשבו על אתר אחר: ספרייה. מה יהיו ה-C, R, U ו-D של ספרים? ושל השאלות של ספרים?</li><li>באיזו פעולה צריך הכי הרבה זהירות, ולמה? (רמז: אין "בטל".)</li><li>איזו פעולה צריכה להיות פתוחה לכל אחד, ואילו רק למנהל? (קשור ל<a href="17-users.html#admin-role">מדריך 17</a>.)</li></ol></div>
+
+    <div class="summary">
+        <h3>📌 מה למדנו</h3>
+        <ul><li>CRUD = Create, Read, Update, Delete: ארבע הפעולות על נתונים.</li>
+<li>כל פעולה קיימת בכל שכבה: עמוד, Action ב-Controller, Entity Framework, SQL.</li>
+<li>Read ב-GET. שינויים (Create, Update, Delete) ב-POST, ולכן יש להם שני Actions.</li>
+<li>Entity Framework כותב את ה-SQL בשבילנו, אבל רק כשקוראים ל-<code class="inline">SaveChanges</code>.</li></ul>
+    </div>
+    <p style="margin-top:1.5rem">🔎 <strong>רוצים עוד?</strong> ממשיכים ל<a href="data-sql.html">SQL: עבודה עם טבלאות</a>.</p>
+</main>
+<script src="../assets/site.js"></script>
+<script src="../assets/datalab.js"></script>
+</body>
+</html>

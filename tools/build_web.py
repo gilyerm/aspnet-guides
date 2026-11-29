@@ -34,7 +34,10 @@ def c(x):
     return f'<code class="inline">{html.escape(x)}</code>'
 
 
-def page(slug, title, subtitle, intro, sections, summary, more):
+HOWTO_WEB = 'בכל עורך קוד אפשר <strong>לשנות את הקוד</strong>, והתוצאה מתעדכנת מיד בחלון הדפדפן שלידו. אם יש כמה קבצים (index.html, style.css, script.js), לחצו על השם שלהם כדי לעבור ביניהם. ↺ איפוס מחזיר את הדוגמה למצב ההתחלתי, ושני הכפתורים הקטנים לידו מסדרים את העורך והתוצאה זה ליד זה או אחד מעל השני. אי אפשר לשבור כלום, אז תתפרעו!'
+
+
+def page(slug, title, subtitle, intro, sections, summary, more, howto=None, scripts=''):
     body = []
     for h2, items in sections:
         m = re.match(r'(.*?)\s*\{#([\w-]+)\}$', h2)  # "כותרת {#id}" = כתובת קבועה לסעיף, לקישורים ממדריכים אחרים
@@ -61,7 +64,7 @@ def page(slug, title, subtitle, intro, sections, summary, more):
 
     <div class="explanation">{intro}
         <br><br>
-        <strong>✏️ איך עובדים עם העמוד:</strong> בכל עורך קוד אפשר <strong>לשנות את הקוד</strong>, והתוצאה מתעדכנת מיד בחלון הדפדפן שלידו. אם יש כמה קבצים (index.html, style.css, script.js), לחצו על השם שלהם כדי לעבור ביניהם. ↺ איפוס מחזיר את הדוגמה למצב ההתחלתי, ושני הכפתורים הקטנים לידו מסדרים את העורך והתוצאה זה ליד זה או אחד מעל השני. אי אפשר לשבור כלום, אז תתפרעו!
+        <strong>✏️ איך עובדים עם העמוד:</strong> {howto or HOWTO_WEB}
     </div>
 
 {chr(10).join(body)}
@@ -72,7 +75,7 @@ def page(slug, title, subtitle, intro, sections, summary, more):
     </div>
     <p style="margin-top:1.5rem">🔎 <strong>רוצים עוד?</strong> {more}</p>
 </main>
-<script src="../assets/site.js"></script>
+<script src="../assets/site.js"></script>{scripts}
 </body>
 </html>
 '''
@@ -1095,6 +1098,7 @@ def box(kind, title, text):
 
 exec(open(os.path.join(os.path.dirname(__file__), 'web_intro.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(__file__), 'bootstrap2.py'), encoding='utf-8').read())
+exec(open(os.path.join(os.path.dirname(__file__), 'data_pages.py'), encoding='utf-8').read())
 exec(open(os.path.join(os.path.dirname(__file__), 'web_part2.py'), encoding='utf-8').read())
 
 print('built web basics pages')

@@ -58,6 +58,12 @@
           keywords: 'form POST GET HttpPost asp-for ValidateAntiForgeryToken' },
         { num: '12', slug: '12-validation', section: 'data', title: 'בדיקת קלט', desc: '"שדה חובה", "אימייל לא תקין" ועוד', ready: true,
           keywords: 'Validation Required ModelState ErrorMessage' },
+        { num: 'CRUD', slug: 'data-crud', section: 'data', title: 'מה זה CRUD?', desc: 'ארבע הפעולות על נתונים: יצירה, קריאה, עדכון ומחיקה, בכל שכבה של האתר', ready: true,
+          keywords: 'crud create read update delete יצירה קריאה עדכון מחיקה פעולות' },
+        { num: 'SQL', slug: 'data-sql', section: 'data', title: 'SQL: עבודה עם טבלאות', desc: 'SELECT, WHERE, ORDER BY, JOIN, INSERT, UPDATE ו-DELETE, עם מסד חי בדפדפן', ready: true,
+          keywords: 'sql select where order by join insert update delete count שאילתה טבלה מסד נתונים new query' },
+        { num: 'LINQ', slug: 'data-linq', section: 'data', title: 'LINQ ו-SQL: אותה שאלה בשתי שפות', desc: 'Where, OrderBy, Select, Find ו-SaveChanges, ורואים את ה-SQL שנוצר', ready: true,
+          keywords: 'linq lambda למדה where orderby select find firstordefault include savechanges add remove tolist entity framework' },
         { num: '13', slug: '13-database', section: 'data', title: 'מסד נתונים', desc: 'טבלה משלכם, DbContext ו-Migrations', ready: true,
           keywords: 'DbContext DbSet Migration Add-Migration Update-Database LocalDB טבלה' },
         { num: '14', slug: '14-relationships', section: 'data', title: 'קשרים בין טבלאות', desc: 'קטגוריה עם הרבה מוצרים, משתמש עם הרבה הזמנות', ready: true,
@@ -307,6 +313,8 @@
         ps.onload = function () { prismWaiting.forEach(function (f) { f(); }); };
         document.head.appendChild(ps);
     }
+
+    window.siteWithPrism = withPrism;  // משמש גם את העורכים של SQL ו-LINQ (datalab.js)
 
     var blocks = document.querySelectorAll('pre.code-block');
     if (blocks.length) {

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LINQ ו-SQL: אותה שאלה בשתי שפות</title>
+    <script src="../assets/theme-init.js"></script>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-guide="data-linq">
+<main>
+    <h1>LINQ ו-SQL: אותה שאלה בשתי שפות</h1>
+    <div class="subtitle">כותבים שאילתות ב-C#, ורואים את ה-SQL ש-Entity Framework יוצר מהן</div>
+
+    <div class="explanation"><strong>💡 על מה העמוד הזה?</strong> בפרויקט לא כותבים SQL. כותבים <strong>LINQ</strong>, שאילתות ב-C#, ו-Entity Framework מתרגם אותן ל-SQL ושולח למסד. כאן תראו את שתי השפות זו ליד זו. מומלץ לעבור קודם על <a href="data-sql.html">עמוד ה-SQL</a>.
+        <br><br>
+        <strong>✏️ איך עובדים עם העמוד:</strong> בעמוד יש <strong>מסד נתונים אמיתי שרץ בדפדפן שלכם</strong>, עם טבלת מוצרים וטבלת קטגוריות. כתבו פקודה בעורך ולחצו <strong>▶ הרצה</strong> (או <span class="keyboard">Ctrl</span>+<span class="keyboard">Enter</span>). כל השינויים נשמרים רק אצלכם, ואפשר למחוק הכול בלי לחשוש: <strong>↺ איפוס המסד</strong> מחזיר את נתוני ההתחלה.
+    </div>
+
+    <h2 id="what">1. מה זה LINQ?</h2>
+<div class="concept"><span class="concept-title">📖 LINQ</span>דרך לכתוב שאילתות על נתונים בתוך C#. במקום לכתוב SQL כטקסט, כותבים קוד רגיל עם נקודות: <code class="inline">db.Products.Where(...).OrderBy(...)</code>. Visual Studio מכיר את השמות, משלים אותם ומסמן שגיאות כבר בזמן הכתיבה.<span class="example">דוגמה: <code class="inline">db.Products.Where(p =&gt; p.Price &gt; 50).ToList()</code> = "תביא את רשימת המוצרים שהמחיר שלהם גדול מ-50".</span></div>
+<div class="concept"><span class="concept-title">📖 למדה (Lambda): p => ...</span>פונקציה קטנה שכותבים במקום. <code class="inline">p =&gt; p.Price &gt; 50</code> קוראים: "בשביל כל מוצר p, בדוק אם המחיר שלו גדול מ-50". את השם <code class="inline">p</code> בוחרים בעצמכם (מקובל: האות הראשונה של הטבלה).<span class="example">דוגמה: <code class="inline">Where(p =&gt; p.Price &gt; 50)</code> ו-<code class="inline">Where(product =&gt; product.Price &gt; 50)</code> עושים בדיוק אותו דבר.</span></div>
+<div class="explanation"><strong>💡 <code class="inline">db</code> בעמוד הזה = <code class="inline">_context</code> בפרויקט.</strong> בעורך כאן, <code class="inline">db</code> הוא המסד. בפרויקט שלכם, ב-Controller, המסד נקרא בדרך כלל <code class="inline">_context</code> (ה-ApplicationDbContext מ<a href="13-database.html#dbset">מדריך 13</a>). כל השאר זהה.</div>
+<div class="db-panel"></div>
+    <h2 id="compare">2. טבלת השוואה: SQL מול LINQ</h2>
+<table class="simple"><tr><th>מה רוצים</th><th>SQL</th><th>LINQ (C#)</th></tr><tr><td>את כל המוצרים</td><td><code class="inline">SELECT * FROM Products</code></td><td><code class="inline">db.Products.ToList()</code></td></tr><tr><td>רק חלק מהשורות</td><td><code class="inline">WHERE Price &gt; 50</code></td><td><code class="inline">.Where(p =&gt; p.Price &gt; 50)</code></td></tr><tr><td>שווה, שונה</td><td><code class="inline">=</code>, <code class="inline">&lt;&gt;</code></td><td><code class="inline">==</code>, <code class="inline">!=</code></td></tr><tr><td>גם, או, לא</td><td><code class="inline">AND</code>, <code class="inline">OR</code>, <code class="inline">NOT</code></td><td><code class="inline">&amp;&amp;</code>, <code class="inline">||</code>, <code class="inline">!</code></td></tr><tr><td>טקסט</td><td><code class="inline">N&#x27;עט&#x27;</code> (גרשיים)</td><td><code class="inline">&quot;עט&quot;</code> (מירכאות)</td></tr><tr><td>טקסט שמכיל</td><td><code class="inline">LIKE N&#x27;%מח%&#x27;</code></td><td><code class="inline">.Contains(&quot;מח&quot;)</code></td></tr><tr><td>ריק</td><td><code class="inline">IS NULL</code></td><td><code class="inline">== null</code></td></tr><tr><td>מיון</td><td><code class="inline">ORDER BY Price</code> / <code class="inline">DESC</code></td><td><code class="inline">.OrderBy(p =&gt; p.Price)</code> / <code class="inline">.OrderByDescending(...)</code></td></tr><tr><td>רק 3 הראשונים</td><td><code class="inline">TOP 3</code></td><td><code class="inline">.Take(3)</code></td></tr><tr><td>רק עמודות מסוימות</td><td><code class="inline">SELECT Name, Price</code></td><td><code class="inline">.Select(p =&gt; new { p.Name, p.Price })</code></td></tr><tr><td>כמה יש</td><td><code class="inline">COUNT(*)</code></td><td><code class="inline">.Count()</code></td></tr><tr><td>סכום, ממוצע, מקסימום</td><td><code class="inline">SUM</code>, <code class="inline">AVG</code>, <code class="inline">MAX</code></td><td><code class="inline">.Sum(...)</code>, <code class="inline">.Average(...)</code>, <code class="inline">.Max(...)</code></td></tr><tr><td>שורה אחת לפי Id</td><td><code class="inline">WHERE Id = 3</code></td><td><code class="inline">.Find(3)</code></td></tr><tr><td>השורה הראשונה שמתאימה</td><td><code class="inline">SELECT TOP 1 ... WHERE ...</code></td><td><code class="inline">.FirstOrDefault(p =&gt; ...)</code></td></tr><tr><td>יחד עם הקטגוריה</td><td><code class="inline">JOIN Categories ...</code></td><td><code class="inline">.Include(p =&gt; p.Category)</code></td></tr><tr><td>הוספה</td><td><code class="inline">INSERT INTO ...</code></td><td><code class="inline">.Add(...)</code> + <code class="inline">SaveChanges()</code></td></tr><tr><td>שינוי</td><td><code class="inline">UPDATE ... SET ...</code></td><td>משנים שדה + <code class="inline">SaveChanges()</code></td></tr><tr><td>מחיקה</td><td><code class="inline">DELETE FROM ...</code></td><td><code class="inline">.Remove(...)</code> + <code class="inline">SaveChanges()</code></td></tr></table>
+<div class="warning"><strong>⚠️ ההבדלים שמפילים הכי הרבה:</strong> ב-C# כותבים <code class="inline">==</code> (שני סימני שוויון) ולא <code class="inline">=</code>, טקסט במירכאות <code class="inline">&quot;...&quot;</code> ולא בגרשיים, ו-C# <strong>רגישה לאותיות גדולות וקטנות</strong>: <code class="inline">p.Price</code> עובד, <code class="inline">p.price</code> לא.</div>
+    <h2 id="editor">3. העורך החי: כותבים LINQ ורואים SQL</h2>
+<p>בכל הרצה תראו שלושה דברים: את ה-LINQ שכתבתם, את ה-SQL ש-Entity Framework יוצר ממנו, ואת התוצאה מהמסד.</p>
+<div class="vs-pair"><div><div class="vs-label">SQL</div><pre class="code-block" data-lang="sql">SELECT * FROM Products
+WHERE Price &gt; 50
+ORDER BY Price DESC</pre></div><div><div class="vs-label">LINQ (C#)</div><pre class="code-block" data-lang="csharp">db.Products
+    .Where(p =&gt; p.Price &gt; 50)
+    .OrderByDescending(p =&gt; p.Price)
+    .ToList()</pre></div></div>
+<div class="linq-lab" data-title="נסו: שנו את 50 ל-10. הוסיפו לתנאי `&amp;&amp; p.CategoryId == 1`. מה קרה ל-SQL?">db.Products
+    .Where(p =&gt; p.Price &gt; 50)
+    .OrderByDescending(p =&gt; p.Price)
+    .ToList()</div>
+<h3 id="select">Select: רק חלק מהעמודות</h3>
+<div class="linq-lab" data-title="נסו: החליפו את `&quot;מח&quot;` ב-`&quot;ת&quot;`. ואז הוסיפו לתוך ה-`new { }` גם את `p.Description`">db.Products
+    .Where(p =&gt; p.Name.Contains(&quot;מח&quot;))
+    .Select(p =&gt; new { p.Name, p.Price })
+    .ToList()</div>
+<h3 id="count">ספירה וחישובים</h3>
+<div class="linq-lab" data-title="נסו: `Average(p =&gt; p.Price)`, `Max(p =&gt; p.Price)`, ו-`Any(p =&gt; p.Price &gt; 100)`">db.Products.Count(p =&gt; p.Price &lt; 20)</div>
+<h3 id="first">First, FirstOrDefault ו-Find</h3>
+<p>כשרוצים <strong>שורה אחת</strong> ולא רשימה:</p>
+<table class="simple"><tr><th>כותבים</th><th>אם נמצא</th><th>אם לא נמצא</th></tr><tr><td><code class="inline">Find(3)</code></td><td>השורה שה-Id שלה 3</td><td><code class="inline">null</code></td></tr><tr><td><code class="inline">FirstOrDefault(p =&gt; ...)</code></td><td>השורה הראשונה שמתאימה</td><td><code class="inline">null</code></td></tr><tr><td><code class="inline">First(p =&gt; ...)</code></td><td>השורה הראשונה שמתאימה</td><td>שגיאה! (InvalidOperationException)</td></tr></table>
+<div class="linq-lab" data-title="נסו: החליפו `FirstOrDefault` ב-`First`, וקראו את השגיאה. ואז נסו `db.Products.Find(3)`">db.Products.FirstOrDefault(p =&gt; p.Price &gt; 1000)</div>
+<p class="change-note">בגלל זה בפרויקט כמעט תמיד משתמשים ב-<code class="inline">Find</code> או ב-<code class="inline">FirstOrDefault</code>, ואז בודקים: <code class="inline">if (product == null) return NotFound();</code></p>
+<h3 id="include">Include: יחד עם הקטגוריה</h3>
+<div class="vs-pair"><div><div class="vs-label">SQL</div><pre class="code-block" data-lang="sql">SELECT p.*, c.Name
+FROM Products AS p
+LEFT JOIN Categories AS c
+    ON p.CategoryId = c.Id</pre></div><div><div class="vs-label">LINQ (C#)</div><pre class="code-block" data-lang="csharp">db.Products
+    .Include(p =&gt; p.Category)
+    .ToList()</pre></div></div>
+<div class="linq-lab" data-title="נסו: הוסיפו `.Where(p =&gt; p.Category.Name == &quot;תיקים&quot;)` לפני ה-`Select`. איפה מופיע ה-JOIN ב-SQL?">db.Products
+    .Select(p =&gt; new { p.Name, Category = p.Category.Name })
+    .ToList()</div>
+    <h2 id="savechanges">4. שינוי נתונים: Add, שינוי, Remove ו-SaveChanges</h2>
+<div class="concept"><span class="concept-title">📖 SaveChanges</span>Entity Framework "זוכר" כל שינוי שעשיתם (הוספה, שינוי שדה, מחיקה), אבל <strong>לא שולח כלום למסד</strong> עד שקוראים ל-<code class="inline">SaveChanges()</code>. רק אז הוא כותב את ה-INSERT, UPDATE או DELETE ושולח.<span class="example">דוגמה: אם שכחתם <code class="inline">SaveChanges</code>, הקוד רץ בלי שגיאה, אבל כלום לא נשמר. זו אחת הטעויות הנפוצות!</span></div>
+<h3 id="add">Create: הוספה</h3>
+<div class="vs-pair"><div><div class="vs-label">SQL</div><pre class="code-block" data-lang="sql">INSERT INTO Products (Name, Price, CategoryId)
+VALUES (N&#x27;סרגל משולש&#x27;, 9, 1)</pre></div><div><div class="vs-label">LINQ (C#)</div><pre class="code-block" data-lang="csharp">db.Products.Add(new Product
+{
+    Name = &quot;סרגל משולש&quot;,
+    Price = 9,
+    CategoryId = 1
+});
+db.SaveChanges();</pre></div></div>
+<div class="linq-lab" data-title="נסו: הריצו, וחפשו את המוצר בטבלה למעלה. ואז מחקו את `db.SaveChanges();` והריצו שוב">db.Products.Add(new Product { Name = &quot;סרגל משולש&quot;, Price = 9, CategoryId = 1 });
+db.SaveChanges();</div>
+<h3 id="update">Update: שינוי</h3>
+<p>טוענים את השורה, משנים שדה כמו במשתנה רגיל, ושומרים. Entity Framework בודק מה השתנה, ושולח <code class="inline">UPDATE</code> רק על השדה הזה:</p>
+<div class="linq-lab" data-title="נסו: שנו את המחיר של המחשבון (`Id = 5`). מה יקרה אם תכתבו `Find(99)`?">var bag = db.Products.Find(3);
+bag.Price = 79;
+bag.Description = &quot;מבצע!&quot;;
+db.SaveChanges();</div>
+<h3 id="remove">Delete: מחיקה</h3>
+<div class="linq-lab" data-title="נסו: מחקו מוצר אחר. ואז נסו למחוק קטגוריה: `var cat = db.Categories.Find(1);` ...">var item = db.Products.Find(8);
+db.Products.Remove(item);
+db.SaveChanges();</div>
+    <h2 id="in-project">5. בפרויקט האמיתי</h2>
+<p>ב-Controller זה נראה כך. שימו לב לשני הבדלים מהעורך: <code class="inline">_context</code> במקום <code class="inline">db</code>, ו-<code class="inline">Async</code> עם <code class="inline">await</code>:</p>
+<pre class="code-block" data-lang="csharp">public async Task&lt;IActionResult&gt; Index()
+{
+    var products = await _context.Products
+        .Where(p =&gt; p.Price &gt; 50)
+        .OrderBy(p =&gt; p.Name)
+        .ToListAsync();
+
+    return View(products);
+}</pre>
+<div class="concept"><span class="concept-title">📖 ToListAsync, FindAsync, SaveChangesAsync</span>אותן פעולות בדיוק, בגרסה ש"לא תוקעת" את השרת בזמן שמחכים למסד. כותבים <code class="inline">await</code> לפניהן, ו-<code class="inline">async Task</code> בכותרת של ה-Action. כך הקוד ש-Scaffolding יוצר נראה (<a href="15-scaffolding.html">מדריך 15</a>).<span class="example">דוגמה: <code class="inline">db.Products.Find(3)</code> בעורך = <code class="inline">await _context.Products.FindAsync(3)</code> בפרויקט.</span></div>
+<div class="explanation"><strong>💡 רוצים לראות את ה-SQL גם בפרויקט?</strong> כשהאתר רץ, פתחו את חלון <strong>Output</strong> (View ← Output) ובחרו ב-"Show output from" את שם הפרויקט (ASP.NET Core Web Server). כל שאילתה מופיעה שם בשורה שמתחילה ב-<code class="inline">Executed DbCommand</code>, עם ה-SQL שנשלח.</div>
+<p>חיפוש, סינון ומיון בעמוד אמיתי: <a href="adv-b-search.html">מתקדם ב</a>.</p>
+<div class="explanation"><strong>ℹ️ על העורך באתר:</strong> הוא לא מריץ C# אמיתי. הוא מבין את החלק של LINQ שבעמוד הזה (Where, OrderBy, Select, Include, Take, Skip, Count, Sum, Average, Max, Min, Any, First, FirstOrDefault, Find, ToList, Add, Remove, SaveChanges) ומתרגם אותו ל-SQL בדיוק כמו Entity Framework. פעולות אחרות (למשל GroupBy) עובדות בפרויקט, אבל לא בעורך.</div>
+<div class="troubleshoot">
+        <h3>🔧 אם זה לא עובד</h3>
+        <ul>
+            <li><strong>הקוד רץ, אבל כלום לא נשמר:</strong> שכחתם <code class="inline">SaveChanges()</code> (בפרויקט: <code class="inline">await _context.SaveChangesAsync();</code>).</li>
+            <li><strong>"does not contain a definition for 'price'":</strong> אותיות גדולות וקטנות. <code class="inline">Price</code>, לא <code class="inline">price</code>.</li>
+            <li><strong>NullReferenceException אחרי Find או FirstOrDefault:</strong> לא נמצאה שורה, והמשתנה הוא null. בדקו <code class="inline">if (x == null)</code> לפני שמשתמשים בו.</li>
+            <li><strong>InvalidOperationException: Sequence contains no elements:</strong> השתמשתם ב-<code class="inline">First</code> ואין תוצאה. החליפו ב-<code class="inline">FirstOrDefault</code>.</li>
+            <li><strong>p.Category הוא null, למרות שיש CategoryId:</strong> שכחתם <code class="inline">.Include(p =&gt; p.Category)</code>.</li>
+            <li><strong>Where או ToListAsync לא מוכרים בפרויקט:</strong> חסרה שורה בראש הקובץ: <code class="inline">using Microsoft.EntityFrameworkCore;</code>.</li>
+        </ul>
+    </div>
+<div class="exercise"><h3>✏️ תרגיל</h3><p>כתבו כל שאילתה פעם ב-SQL (בעורך של <a href="data-sql.html">עמוד ה-SQL</a>) ופעם ב-LINQ (כאן), והשוו את ה-SQL שיצא:</p><ol><li>שמות ומחירים של המוצרים שעולים פחות מ-30 ₪, מהזול ליקר.</li><li>כמה מוצרים יש בקטגוריה 3?</li><li>המוצר היקר ביותר (רמז: <code class="inline">OrderByDescending</code> ואז <code class="inline">FirstOrDefault()</code>).</li><li>כל המוצרים עם שם הקטגוריה שלהם.</li><li>הוסיפו מוצר, שנו את המחיר שלו, ומחקו אותו: שלוש פעולות, עם <code class="inline">SaveChanges</code> אחרי כל אחת.</li></ol></div>
+
+    <div class="summary">
+        <h3>📌 מה למדנו</h3>
+        <ul><li>LINQ = שאילתות ב-C#. Entity Framework מתרגם אותן ל-SQL.</li>
+<li><code class="inline">Where</code> = WHERE, <code class="inline">OrderBy</code> = ORDER BY, <code class="inline">Select</code> = אילו עמודות, <code class="inline">Take</code> = TOP.</li>
+<li>ב-C#: <code class="inline">==</code>, <code class="inline">&amp;&amp;</code>, טקסט ב-<code class="inline">&quot;...&quot;</code>, ואותיות גדולות וקטנות חשובות.</li>
+<li><code class="inline">Find</code> ו-<code class="inline">FirstOrDefault</code> מחזירים null כשאין תוצאה, <code class="inline">First</code> זורק שגיאה.</li>
+<li><code class="inline">Add</code>, שינוי שדה ו-<code class="inline">Remove</code> נשמרים רק ב-<code class="inline">SaveChanges()</code>.</li>
+<li>בפרויקט: <code class="inline">_context</code> במקום <code class="inline">db</code>, ו-<code class="inline">await ... Async</code>.</li></ul>
+    </div>
+    <p style="margin-top:1.5rem">🔎 <strong>רוצים עוד?</strong> ממשיכים לבנות את המסד בפרויקט: <a href="13-database.html">מדריך 13</a>.</p>
+</main>
+<script src="../assets/site.js"></script>
+<script src="../assets/datalab.js"></script>
+</body>
+</html>
