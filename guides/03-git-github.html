@@ -8,7 +8,7 @@
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="../assets/style.css?v=2419f06c">
+    <link rel="stylesheet" href="../assets/style.css?v=57cc1e1c">
 </head>
 <body data-guide="03-git-github">
 <main>
@@ -94,21 +94,29 @@
 
     <h3 id="home-setup">🏠 רק במחשב בבית: הגדרה של פעם אחת</h3>
     <div class="warning">
-        <strong>⚠️ בבית הספר מדלגים על החלק הזה!</strong> במחשבים של בית הספר השם, המייל וההגדרות כבר מוגדרים, ואסור לשנות אותם. מריצים את שלוש הפקודות האלה <strong>רק במחשב שלכם בבית</strong>, ורק פעם אחת בכל מחשב (לא בכל פרויקט).
+        <strong>⚠️ בבית הספר מדלגים על החלק הזה!</strong> במחשבים של בית הספר השם, המייל וההגדרות כבר מוגדרים, ואסור לשנות אותם. מריצים את ארבע הפקודות האלה <strong>רק במחשב שלכם בבית</strong>, ורק פעם אחת בכל מחשב (לא בכל פרויקט).
     </div>
     <p>פתחו את הטרמינל, והריצו אחת-אחת. בפקודות 1 ו-2 שימו את הפרטים <strong>שלכם</strong> במקום מה שמסומן בצהוב:</p>
     <ul class="step-list">
         <li><strong>השם שלכם</strong>, כפי שיופיע על ה-Commits ב-GitHub:</li>
     </ul>
+    <p class="home-only">🏠 רק במחשב בבית, לא בבית ספר!</p>
     <pre class="code-block" data-lang="powershell">git config --global user.name "<span class="change">Dana Cohen</span>"</pre>
     <ul class="step-list" style="counter-reset: step 1">
         <li><strong>המייל של חשבון GitHub</strong>:</li>
     </ul>
+    <p class="home-only">🏠 רק במחשב בבית, לא בבית ספר!</p>
     <pre class="code-block" data-lang="powershell">git config --global user.email "<span class="change">dana@example.com</span>"</pre>
     <ul class="step-list" style="counter-reset: step 2">
         <li><strong>Notepad כעורך:</strong> אם Git יצטרך פעם לשאול אתכם משהו בטקסט, הוא יפתח את פנקס הרשימות ולא עורך מסובך בתוך הטרמינל:</li>
     </ul>
+    <p class="home-only">🏠 רק במחשב בבית, לא בבית ספר!</p>
     <pre class="code-block" data-lang="powershell">git config --global core.editor notepad</pre>
+    <ul class="step-list" style="counter-reset: step 3">
+        <li><strong>Push פשוט:</strong> בזכות ההגדרה הזו, גם ה-Push הראשון של פרויקט חדש הוא סתם <code class="inline">git push</code>:</li>
+    </ul>
+    <p class="home-only">🏠 רק במחשב בבית, לא בבית ספר!</p>
+    <pre class="code-block" data-lang="powershell">git config --global push.autoSetupRemote true</pre>
     <p class="change-note">הפקודות לא מדפיסות כלום כשהן מצליחות, וזה תקין. ה-<code class="inline">--global</code> אומר "לכל הפרויקטים במחשב הזה", ולכן לא צריך להריץ אותן שוב.</p>
 
     <!-- ===================== 2 ===================== -->
@@ -150,7 +158,26 @@
         <li>בצד של החלון, תחת Other, בחרו <strong>Local only</strong> (רק במחשב, בלי חשבון).</li>
         <li>לחצו <strong>Create</strong>. Visual Studio יוצר את המאגר המקומי, את קובץ ה-<code class="inline">.gitignore</code>, ואת ה-Commit הראשון.</li>
     </ul>
-    <div class="screenshot">כאן תבוא תמונה של חלון Create Git Repository עם Local only מסומן</div>
+    <div class="vsmock" aria-hidden="true">
+        <div class="vsmock-bar">Create a Git repository</div>
+        <div class="vsmock-body vsmock-split">
+            <div class="vsmock-nav">
+                <div class="vsmock-cap">Push to a new remote</div>
+                <div>GitHub</div>
+                <div>Azure DevOps</div>
+                <div class="vsmock-cap">Other</div>
+                <div>Existing remote</div>
+                <div class="vsmock-hl">Local only</div>
+            </div>
+            <div class="vsmock-main">
+                <div class="vsmock-h">Initialize a local Git repository</div>
+                <label>Local path</label><div class="vsmock-field">C:\Users\dana\source\repos\MyShop</div>
+                <label>.gitignore template</label><div class="vsmock-field">Default (VisualStudio) ▾</div>
+                <label>License template</label><div class="vsmock-field">None ▾</div>
+            </div>
+        </div>
+        <div class="vsmock-foot"><span class="vsmock-btn vsmock-primary">Create</span><span class="vsmock-btn">Cancel</span></div>
+    </div>
 
     <h3>שלב ג: מחברים ל-GitHub ודוחפים, בטרמינל</h3>
     <p>פתחו את הטרמינל (<strong>View ← Terminal</strong>). יש רק שתי פקודות. במחשב בבית, ודאו קודם שעשיתם את <a href="#home-setup">ההגדרה של פעם אחת</a> (בבית הספר מדלגים עליה).</p>
@@ -162,9 +189,9 @@
     </ul>
     <pre class="code-block" data-lang="powershell">git remote add origin <span class="change">https://github.com/dana/MyShop.git</span></pre>
     <ul class="step-list" style="counter-reset: step 1">
-        <li><strong>ה-Push הראשון.</strong> מעתיקים אותה בדיוק כמו שהיא. היא מדפיסה כמה שורות של העלאה, ומעכשיו מספיק לכתוב <code class="inline">git push</code> ו-<code class="inline">git pull</code>:</li>
+        <li><strong>ה-Push הראשון.</strong> מדפיס כמה שורות של העלאה. מעכשיו, בכל פעם, רק <code class="inline">git push</code> ו-<code class="inline">git pull</code>:</li>
     </ul>
-    <pre class="code-block" data-lang="powershell">git push -u origin main</pre>
+    <pre class="code-block" data-lang="powershell">git push</pre>
 
     <h3>בפעם הראשונה: התחברות ל-GitHub</h3>
     <ul class="step-list">
@@ -198,7 +225,17 @@
         <li>בתיבה שבראש החלון כתבו משפט קצר שמתאר מה עשיתם.</li>
         <li>לחצו <strong>Commit All</strong>. (לא את האפשרות Commit All and Push: את ה-Push נעשה בטרמינל.)</li>
     </ul>
-    <div class="screenshot">כאן תבוא תמונה של חלון Git Changes: תיבת ההודעה והכפתור Commit All</div>
+    <div class="vsmock vsmock-narrow" aria-hidden="true">
+        <div class="vsmock-bar">Git Changes - MyShop</div>
+        <div class="vsmock-body">
+            <div class="vsmock-tools"><span class="vsmock-field">main ▾</span><span class="vsmock-icon">↓</span><span class="vsmock-icon">↑</span></div>
+            <div class="vsmock-field vsmock-msg vsmock-hl" dir="rtl">הוספתי עמוד "אודות" לתפריט</div>
+            <div class="vsmock-tools"><span class="vsmock-btn vsmock-primary vsmock-hl">Commit All ▾</span></div>
+            <div class="vsmock-cap">▾ Changes (2)</div>
+            <div class="vsmock-file"><span>Index.cshtml <small>Views\Home</small></span><b>M</b></div>
+            <div class="vsmock-file"><span>HomeController.cs <small>Controllers</small></span><b>M</b></div>
+        </div>
+    </div>
     <table class="simple">
         <tr><th>הודעת Commit טובה ✅</th><th>הודעת Commit לא טובה ❌</th></tr>
         <tr><td>הוספתי עמוד "אודות" לתפריט</td><td>שינויים</td></tr>
@@ -259,7 +296,8 @@
             <li><strong>"not a git repository":</strong> הטרמינל לא בתיקיית הפרויקט, או שעוד לא עשיתם Create Git Repository (סעיף 2, שלב ב). פתחו את הפרויקט ב-Visual Studio ואז את הטרמינל.</li>
             <li><strong>"Please tell me who you are":</strong> חסרים השם והמייל במחשב הזה. בבית: עשו את <a href="#home-setup">ההגדרה של פעם אחת</a>. בבית הספר: קראו למורה.</li>
             <li><strong>"remote origin already exists":</strong> הפרויקט כבר מחובר. כדי לשנות את הכתובת: <code class="inline">git remote set-url origin הכתובת-החדשה</code>.</li>
-            <li><strong>"src refspec main does not match any":</strong> עוד אין אף Commit. עשו Commit All ב-Visual Studio, ואז שוב <code class="inline">git push -u origin main</code>. אם זה עדיין לא עובד, קראו למורה.</li>
+            <li><strong>"src refspec main does not match any":</strong> עוד אין אף Commit. עשו Commit All ב-Visual Studio, ואז שוב <code class="inline">git push</code>. אם זה עדיין לא עובד, קראו למורה.</li>
+            <li><strong>"has no upstream branch" או "There is no tracking information":</strong> חסרה ההגדרה של ה-Push הפשוט. בבית: הריצו את <a href="#home-setup">פקודה 4 של ההגדרה בבית</a>, ואז שוב <code class="inline">git push</code>. בבית הספר: קראו למורה.</li>
             <li><strong>Push נכשל עם rejected:</strong> ב-GitHub יש שינויים שאין אצלכם (עבדתם במחשב אחר ולא עשיתם Pull). הריצו <code class="inline">git pull</code>, ואחר כך שוב <code class="inline">git push</code>.</li>
             <li><strong>אחרי git pull נפתח Notepad:</strong> Git מבקש הודעה לאיחוד של שני השינויים. אל תשנו כלום: שמרו (<span class="keyboard">Ctrl</span>+<span class="keyboard">S</span>) וסגרו את Notepad, והטרמינל ימשיך.</li>
             <li><strong>הודעה על Conflict (התנגשות):</strong> אותו קובץ שונה בשני מחשבים, ו-Git לא יודע איזו גרסה לשמור. אל תריצו פקודות באקראי, וקראו למורה.</li>
@@ -283,10 +321,10 @@
         <h3>📌 מה למדנו</h3>
         <ul>
             <li>Commit שומר נקודת שמירה במחשב, Push מעלה אותה ל-GitHub, Pull מוריד מ-GitHub.</li>
-            <li>חיבור פעם אחת לכל פרויקט: מאגר ריק ב-GitHub, Create Git Repository ← Local only, ואז <code class="inline">git remote add origin</code> ו-<code class="inline">git push -u origin main</code>.</li>
+            <li>חיבור פעם אחת לכל פרויקט: מאגר ריק ב-GitHub, Create Git Repository ← Local only, ואז <code class="inline">git remote add origin</code> ו-<code class="inline">git push</code>.</li>
             <li>כל יום: <code class="inline">git pull</code> בטרמינל, Commit All ב-Visual Studio, <code class="inline">git push</code> בטרמינל.</li>
             <li>מחשב חדש: Clone a repository ב-Visual Studio, ואחר כך <code class="inline">Update-Database</code> כדי ליצור את מסד הנתונים.</li>
-            <li>רק במחשב בבית, פעם אחת: שלוש פקודות <code class="inline">git config --global</code> (שם, מייל, Notepad).</li>
+            <li>רק במחשב בבית, פעם אחת: ארבע פקודות <code class="inline">git config --global</code> (שם, מייל, Notepad, Push פשוט).</li>
             <li>בסוף כל שיעור: Commit All ו-<code class="inline">git push</code>, ובודקים ב-github.com שהכול עלה.</li>
         </ul>
     </div>
