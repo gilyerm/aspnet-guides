@@ -63,7 +63,7 @@
     <div class="concept">
         <span class="concept-title">📖 origin</span>
         השם שנותנים לכתובת של המאגר ב-GitHub, כדי לא לכתוב את כל הכתובת בכל פקודה. מגדירים אותו פעם אחת, ומאז Git יודע לאן לדחוף ומאיפה למשוך.
-        <span class="example">דוגמה: <code class="inline">git push origin main</code> = "דחוף את הענף main למאגר origin ב-GitHub".</span>
+        <span class="example">דוגמה: <code class="inline">git push</code> = "דחוף ל-origin", כלומר למאגר שלכם ב-GitHub.</span>
     </div>
 
     <div class="warning">
@@ -91,6 +91,25 @@
     <div class="explanation">
         <strong>💡 כמה דברים על הטרמינל:</strong> לפני הסמן כתובה התיקייה שבה אתם נמצאים (למשל <code class="inline">PS C:\Users\dana\source\repos\MyShop&gt;</code>). הפקודות של Git עובדות על הפרויקט שבתיקייה הזו, ולכן פותחים את הטרמינל מתוך Visual Studio כשהפרויקט פתוח. אפשר להעתיק פקודה מהמדריך ולהדביק בטרמינל עם קליק ימני או <span class="keyboard">Ctrl</span> + <span class="keyboard">V</span>.
     </div>
+
+    <h3 id="home-setup">🏠 רק במחשב בבית: הגדרה של פעם אחת</h3>
+    <div class="warning">
+        <strong>⚠️ בבית הספר מדלגים על החלק הזה!</strong> במחשבים של בית הספר השם, המייל וההגדרות כבר מוגדרים, ואסור לשנות אותם. מריצים את שלוש הפקודות האלה <strong>רק במחשב שלכם בבית</strong>, ורק פעם אחת בכל מחשב (לא בכל פרויקט).
+    </div>
+    <p>פתחו את הטרמינל, והריצו אחת-אחת. בפקודות 1 ו-2 שימו את הפרטים <strong>שלכם</strong> במקום מה שמסומן בצהוב:</p>
+    <ul class="step-list">
+        <li><strong>השם שלכם</strong>, כפי שיופיע על ה-Commits ב-GitHub:</li>
+    </ul>
+    <pre class="code-block" data-lang="powershell">git config --global user.name "<span class="change">Dana Cohen</span>"</pre>
+    <ul class="step-list" style="counter-reset: step 1">
+        <li><strong>המייל של חשבון GitHub</strong>:</li>
+    </ul>
+    <pre class="code-block" data-lang="powershell">git config --global user.email "<span class="change">dana@example.com</span>"</pre>
+    <ul class="step-list" style="counter-reset: step 2">
+        <li><strong>Notepad כעורך:</strong> אם Git יצטרך פעם לשאול אתכם משהו בטקסט, הוא יפתח את פנקס הרשימות ולא עורך מסובך בתוך הטרמינל:</li>
+    </ul>
+    <pre class="code-block" data-lang="powershell">git config --global core.editor notepad</pre>
+    <p class="change-note">הפקודות לא מדפיסות כלום כשהן מצליחות, וזה תקין. ה-<code class="inline">--global</code> אומר "לכל הפרויקטים במחשב הזה", ולכן לא צריך להריץ אותן שוב.</p>
 
     <!-- ===================== 2 ===================== -->
     <h2 id="connect">2. חיבור הפרויקט ל-GitHub (פעם אחת לכל פרויקט)</h2>
@@ -134,35 +153,18 @@
     <div class="screenshot">כאן תבוא תמונה של חלון Create Git Repository עם Local only מסומן</div>
 
     <h3>שלב ג: מחברים ל-GitHub ודוחפים, בטרמינל</h3>
-    <p>פתחו את הטרמינל (<strong>View ← Terminal</strong>). יש שש פקודות, ובפקודות 1, 2 ו-4 שימו את הפרטים <strong>שלכם</strong> במקום מה שמסומן בצהוב.</p>
+    <p>פתחו את הטרמינל (<strong>View ← Terminal</strong>). יש רק שתי פקודות. במחשב בבית, ודאו קודם שעשיתם את <a href="#home-setup">ההגדרה של פעם אחת</a> (בבית הספר מדלגים עליה).</p>
     <div class="warning">
         <strong>⚠️ הריצו את הפקודות אחת-אחת!</strong> מעתיקים פקודה אחת, מדביקים בטרמינל, לוחצים <span class="keyboard">Enter</span>, ומחכים שהיא תסתיים (שוב מופיעה שורת <code class="inline">PS ...&gt;</code>). רק אז עוברים לפקודה הבאה. אם מופיעה הודעה באדום, עצרו ובדקו ב"אם זה לא עובד" בסוף המדריך.
     </div>
     <ul class="step-list">
-        <li><strong>השם שלכם</strong>, כפי שיופיע על ה-Commits ב-GitHub:</li>
-    </ul>
-    <pre class="code-block" data-lang="powershell">git config user.name "<span class="change">Dana Cohen</span>"</pre>
-    <ul class="step-list" style="counter-reset: step 1">
-        <li><strong>המייל של חשבון GitHub</strong>. שתי ההגדרות האלה נשמרות רק בפרויקט הזה, לא במחשב כולו:</li>
-    </ul>
-    <pre class="code-block" data-lang="powershell">git config user.email "<span class="change">dana@example.com</span>"</pre>
-    <ul class="step-list" style="counter-reset: step 2">
-        <li><strong>Notepad כעורך:</strong> אם Git יצטרך פעם לשאול אתכם משהו בטקסט, הוא יפתח את פנקס הרשימות ולא עורך מסובך בתוך הטרמינל:</li>
-    </ul>
-    <pre class="code-block" data-lang="powershell">git config core.editor notepad</pre>
-    <ul class="step-list" style="counter-reset: step 3">
-        <li><strong>החיבור ל-GitHub:</strong> במקום הכתובת שבדוגמה, הדביקו את הכתובת של המאגר שלכם (<a href="#repo-url">מאיפה לוקחים אותה</a>). הפקודה נותנת לה את השם origin:</li>
+        <li><strong>החיבור ל-GitHub:</strong> במקום הכתובת שמסומנת בצהוב, הדביקו את הכתובת של המאגר שלכם (<a href="#repo-url">מאיפה לוקחים אותה</a>). הפקודה לא מדפיסה כלום, וזה תקין:</li>
     </ul>
     <pre class="code-block" data-lang="powershell">git remote add origin <span class="change">https://github.com/dana/MyShop.git</span></pre>
-    <ul class="step-list" style="counter-reset: step 4">
-        <li><strong>שם הענף:</strong> קורא לענף הראשי main, כמו ב-GitHub:</li>
-    </ul>
-    <pre class="code-block" data-lang="powershell">git branch -M main</pre>
-    <ul class="step-list" style="counter-reset: step 5">
-        <li><strong>ה-Push הראשון.</strong> ה-<code class="inline">-u</code> זוכר את החיבור, ומעכשיו מספיק לכתוב <code class="inline">git push</code> ו-<code class="inline">git pull</code>:</li>
+    <ul class="step-list" style="counter-reset: step 1">
+        <li><strong>ה-Push הראשון.</strong> מעתיקים אותה בדיוק כמו שהיא. היא מדפיסה כמה שורות של העלאה, ומעכשיו מספיק לכתוב <code class="inline">git push</code> ו-<code class="inline">git pull</code>:</li>
     </ul>
     <pre class="code-block" data-lang="powershell">git push -u origin main</pre>
-    <p class="change-note">פקודות 1 עד 3 לא מדפיסות כלום כשהן מצליחות, וזה תקין. פקודה 6 מדפיסה כמה שורות של העלאה.</p>
 
     <h3>בפעם הראשונה: התחברות ל-GitHub</h3>
     <ul class="step-list">
@@ -171,7 +173,6 @@
         <li>חזרו לטרמינל: ה-Push ממשיך לבד ומסתיים.</li>
     </ul>
     <div class="checkpoint">רעננו את עמוד המאגר ב-github.com. רואים את התיקיות של הפרויקט (Controllers, Views ועוד)? הפרויקט מחובר.</div>
-    <div class="warning"><strong>⚠️ במחשב של בית הספר:</strong> Windows זוכר את ההתחברות הזו. לפני שקמים מהמחשב, מוחקים אותה: <a href="#sign-out">סעיף 5</a>.</div>
 
     <div class="concept">
         <span class="concept-title">📖 קובץ ‎.gitignore</span>
@@ -207,25 +208,19 @@
 
     <h3>מסיימים לעבוד: Push</h3>
     <pre class="code-block" data-lang="powershell">git push</pre>
-    <div class="checkpoint">כדי לוודא שהכול עלה, הריצו <code class="inline">git status</code>. אם כתוב <code class="inline">Your branch is up to date with 'origin/main'</code>, כל ה-Commits נמצאים ב-GitHub.</div>
+    <div class="checkpoint">כדי לוודא שהכול עלה, רעננו את המאגר ב-github.com: ליד הקבצים מופיעה הודעת ה-Commit האחרונה שכתבתם.</div>
     <div class="success-msg">🔁 תזכורת קבועה: מתחילים ב-<code class="inline">git pull</code>, שומרים ב-Commit All, ומסיימים ב-<code class="inline">git push</code>, לפני שסוגרים את Visual Studio.</div>
 
     <!-- ===================== 4 ===================== -->
     <h2 id="other-computer">4. מעבר בין מחשבים: Clone</h2>
-    <p>במחשב שעוד אין בו את הפרויקט (מחשב אחר בכיתה, או בבית), מורידים אותו פעם אחת:</p>
+    <p>במחשב שעוד אין בו את הפרויקט (מחשב אחר בכיתה, או בבית), מורידים אותו פעם אחת, בכפתורים של Visual Studio:</p>
     <ul class="step-list">
-        <li>פתחו את Visual Studio, ובמסך הפתיחה בחרו <strong>Continue without code</strong>. אחר כך <strong>View ← Terminal</strong>.</li>
-        <li>עברו לתיקייה שבה Visual Studio שומר פרויקטים, והורידו את הפרויקט. את הכתובת מעתיקים מהכפתור הירוק <strong>Code</strong> בעמוד המאגר (<a href="#repo-url">הסבר</a>):</li>
+        <li>פתחו את Visual Studio, ובמסך הפתיחה בחרו <strong>Clone a repository</strong>. (אם Visual Studio כבר פתוח: <strong>Git ← Clone Repository</strong>.)</li>
+        <li>ב-<strong>Repository location</strong> הדביקו את הכתובת של המאגר. מעתיקים אותה מהכפתור הירוק <strong>Code</strong> בעמוד המאגר (<a href="#repo-url">הסבר</a>).</li>
+        <li>ב-<strong>Path</strong> אפשר להשאיר את התיקייה שמוצעת. לחצו <strong>Clone</strong>. אם נפתח חלון התחברות ל-GitHub, התחברו בדפדפן.</li>
+        <li>אם ב-Solution Explorer רואים רק רשימת תיקיות, לחצו פעמיים על קובץ ה-<code class="inline">.sln</code> כדי לפתוח את הפרויקט.</li>
+        <li>במחשב בבית: אם עוד לא עשיתם במחשב הזה את <a href="#home-setup">ההגדרה של פעם אחת</a>, עשו אותה עכשיו. בבית הספר מדלגים.</li>
     </ul>
-    <pre class="code-block" data-lang="powershell">cd $HOME\source\repos
-git clone <span class="change">https://github.com/dana/MyShop.git</span></pre>
-    <ul class="step-list" style="counter-reset: step 2">
-        <li>פתחו את הפרויקט: <strong>File ← Open ← Project/Solution</strong>, ובחרו את קובץ ה-<code class="inline">.sln</code> שבתיקייה החדשה.</li>
-        <li>פתחו שוב את הטרמינל (עכשיו הוא בתיקיית הפרויקט), והגדירו את השם והמייל במחשב הזה:</li>
-    </ul>
-    <pre class="code-block" data-lang="powershell">git config user.name "<span class="change">Dana Cohen</span>"
-git config user.email "<span class="change">dana@example.com</span>"
-git config core.editor notepad</pre>
     <div class="warning">
         <strong>⚠️ מסד הנתונים לא עובר עם הפרויקט!</strong> הוא שמור ב-LocalDB על המחשב הקודם (ראו <a href="02-visual-studio.html#view-database">מדריך 2, סעיף 7</a>). במחשב החדש צריך ליצור אותו מחדש: פתחו <strong>Tools ← NuGet Package Manager ← Package Manager Console</strong>, הקלידו את הפקודה הבאה ולחצו Enter:
     </div>
@@ -236,19 +231,13 @@ git config core.editor notepad</pre>
 
     <!-- ===================== 5 ===================== -->
     <h2 id="sign-out">5. לפני שקמים ממחשב של בית הספר</h2>
-    <p>ב-Push הראשון, Windows שמר את ההתחברות שלכם ל-GitHub. אם לא תמחקו אותה, מי שיישב במחשב אחריכם יוכל לדחוף קוד לחשבון שלכם. לכן בסוף כל שיעור:</p>
+    <p>בסוף כל שיעור, לפני שסוגרים את Visual Studio:</p>
     <ul class="step-list">
-        <li>עשו <code class="inline">git push</code> (כרגיל).</li>
-        <li>מחקו את ההתחברות השמורה, בטרמינל:</li>
+        <li>עשו <strong>Commit All</strong> בחלון Git Changes, על כל מה שעשיתם בשיעור.</li>
+        <li>עשו <code class="inline">git push</code> בטרמינל.</li>
     </ul>
-    <pre class="code-block" data-lang="powershell">cmdkey /list | findstr github
-cmdkey /delete:git:https://github.com</pre>
-    <p class="change-note">הפקודה הראשונה מציגה את ההתחברויות של GitHub שנשמרו. אם מופיעה עוד שורה כמו <code class="inline">git:https://dana@github.com</code>, מחקו גם אותה: <code class="inline">cmdkey /delete:git:https://<span class="change">dana</span>@github.com</code>. בסוף, הפקודה הראשונה לא אמורה להציג כלום.</p>
-    <ul class="step-list" style="counter-reset: step 2">
-        <li>בדפדפן, ב-github.com: לחצו על תמונת הפרופיל ← <strong>Sign out</strong>.</li>
-    </ul>
-    <div class="explanation"><strong>💡 בלי טרמינל:</strong> אפשר למחוק את ההתחברות גם מ-Windows: חפשו בתפריט התחל <strong>Credential Manager</strong> ← <strong>Windows Credentials</strong>, ותחת Generic Credentials מחקו (Remove) כל שורה שמתחילה ב-<code class="inline">git:https://</code> ומכילה github.</div>
-    <p>בפעם הבאה, ה-Push הראשון ישאל שוב להתחבר, וזה בדיוק מה שרוצים.</p>
+    <div class="checkpoint">רעננו את המאגר ב-github.com. ההודעה של ה-Commit האחרון שלכם מופיעה שם? הכול שמור, ואפשר להמשיך מכל מחשב.</div>
+    <div class="warning"><strong>⚠️ מה שלא עשיתם לו Push נשאר רק במחשב הזה.</strong> בשיעור הבא אולי תשבו במחשב אחר, ושם השינויים האלה לא יהיו.</div>
 
     <!-- ===================== 6 ===================== -->
     <h2 id="home-buttons">6. במחשב הפרטי בבית: אפשר גם בכפתורים</h2>
@@ -268,13 +257,13 @@ cmdkey /delete:git:https://github.com</pre>
         <ul>
             <li><strong>"git is not recognized":</strong> פתחו את הטרמינל מתוך Visual Studio (View ← Terminal), ולא טרמינל רגיל של Windows. אם גם שם הוא לא מוכר, Git לא מותקן: <a href="#install-git">כך מתקינים אותו</a>.</li>
             <li><strong>"not a git repository":</strong> הטרמינל לא בתיקיית הפרויקט, או שעוד לא עשיתם Create Git Repository (סעיף 2, שלב ב). פתחו את הפרויקט ב-Visual Studio ואז את הטרמינל.</li>
-            <li><strong>"Please tell me who you are":</strong> חסרים השם והמייל במחשב הזה. הריצו את שתי פקודות ה-<code class="inline">git config</code> מסעיף 2.</li>
+            <li><strong>"Please tell me who you are":</strong> חסרים השם והמייל במחשב הזה. בבית: עשו את <a href="#home-setup">ההגדרה של פעם אחת</a>. בבית הספר: קראו למורה.</li>
             <li><strong>"remote origin already exists":</strong> הפרויקט כבר מחובר. כדי לשנות את הכתובת: <code class="inline">git remote set-url origin הכתובת-החדשה</code>.</li>
-            <li><strong>"src refspec main does not match any":</strong> עוד אין אף Commit. עשו Commit All ב-Visual Studio, ואז שוב <code class="inline">git push -u origin main</code>.</li>
+            <li><strong>"src refspec main does not match any":</strong> עוד אין אף Commit. עשו Commit All ב-Visual Studio, ואז שוב <code class="inline">git push -u origin main</code>. אם זה עדיין לא עובד, קראו למורה.</li>
             <li><strong>Push נכשל עם rejected:</strong> ב-GitHub יש שינויים שאין אצלכם (עבדתם במחשב אחר ולא עשיתם Pull). הריצו <code class="inline">git pull</code>, ואחר כך שוב <code class="inline">git push</code>.</li>
             <li><strong>אחרי git pull נפתח Notepad:</strong> Git מבקש הודעה לאיחוד של שני השינויים. אל תשנו כלום: שמרו (<span class="keyboard">Ctrl</span>+<span class="keyboard">S</span>) וסגרו את Notepad, והטרמינל ימשיך.</li>
             <li><strong>הודעה על Conflict (התנגשות):</strong> אותו קובץ שונה בשני מחשבים, ו-Git לא יודע איזו גרסה לשמור. אל תריצו פקודות באקראי, וקראו למורה.</li>
-            <li><strong>"Authentication failed" או "Permission denied" עם שם של מישהו אחר:</strong> במחשב נשארה התחברות של תלמיד אחר. מחקו אותה (סעיף 5) ונסו שוב.</li>
+            <li><strong>"Authentication failed" או "Permission denied" עם שם של מישהו אחר:</strong> במחשב נשארה התחברות של מישהו אחר. אל תנסו לתקן לבד: קראו למורה.</li>
             <li><strong>אחרי Clone, האתר נותן שגיאה של מסד נתונים:</strong> שכחתם להריץ <code class="inline">Update-Database</code> (סעיף 4).</li>
         </ul>
     </div>
@@ -286,7 +275,7 @@ cmdkey /delete:git:https://github.com</pre>
             <li>שנו את הכותרת בדף הבית של האתר (בקובץ <code class="inline">Views/Home/Index.cshtml</code>) למשהו משלכם.</li>
             <li>עשו Commit All ב-Visual Studio עם הודעה שמתארת את השינוי, ואז <code class="inline">git push</code> בטרמינל.</li>
             <li>היכנסו למאגר ב-github.com, לחצו על הקישור <strong>Commits</strong> (מעל רשימת הקבצים), ומצאו את ההודעה שכתבתם.</li>
-            <li>במחשב של בית הספר: מחקו את ההתחברות (סעיף 5), ובדקו עם <code class="inline">cmdkey /list | findstr github</code> שלא נשאר כלום.</li>
+            <li>בבית: עשו Clone לפרויקט בכפתורים של Visual Studio (סעיף 4), הריצו אותו, ובדקו שהשינוי מבית הספר נמצא שם.</li>
         </ol>
     </div>
 
@@ -296,11 +285,12 @@ cmdkey /delete:git:https://github.com</pre>
             <li>Commit שומר נקודת שמירה במחשב, Push מעלה אותה ל-GitHub, Pull מוריד מ-GitHub.</li>
             <li>חיבור פעם אחת לכל פרויקט: מאגר ריק ב-GitHub, Create Git Repository ← Local only, ואז <code class="inline">git remote add origin</code> ו-<code class="inline">git push -u origin main</code>.</li>
             <li>כל יום: <code class="inline">git pull</code> בטרמינל, Commit All ב-Visual Studio, <code class="inline">git push</code> בטרמינל.</li>
-            <li>מחשב חדש: <code class="inline">git clone</code>, ואחר כך <code class="inline">Update-Database</code> כדי ליצור את מסד הנתונים.</li>
-            <li>במחשב של בית הספר: בסוף השיעור מוחקים את ההתחברות (<code class="inline">cmdkey /delete</code>) ומתנתקים מ-GitHub בדפדפן.</li>
+            <li>מחשב חדש: Clone a repository ב-Visual Studio, ואחר כך <code class="inline">Update-Database</code> כדי ליצור את מסד הנתונים.</li>
+            <li>רק במחשב בבית, פעם אחת: שלוש פקודות <code class="inline">git config --global</code> (שם, מייל, Notepad).</li>
+            <li>בסוף כל שיעור: Commit All ו-<code class="inline">git push</code>, ובודקים ב-github.com שהכול עלה.</li>
         </ul>
     </div>
 </main>
-<script src="../assets/site.js?v=5e249209"></script>
+<script src="../assets/site.js?v=062a2ac5"></script>
 </body>
 </html>
