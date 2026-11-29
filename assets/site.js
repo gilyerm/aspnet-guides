@@ -203,6 +203,23 @@
         }
     }
 
+    // ---------- חצים בנתיבי תפריט ("View ← Output") ----------
+    // בתוך טקסט בעברית, רצף של מילים באנגלית מוצג משמאל לימין, ואז "View ← Output" נראה הפוך
+    // (החץ מצביע אחורה). סימן RLM בלתי נראה משני צידי החץ שובר את הרצף, כך שכל פריט נשאר
+    // במקומו מימין לשמאל, והחץ מצביע תמיד לשלב הבא.
+    if (main) {
+        var walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, {
+            acceptNode: function (n) {
+                if (n.nodeValue.indexOf('\u2190') < 0) return NodeFilter.FILTER_REJECT;
+                return n.parentNode.closest('pre, code, textarea, script, style, .flow, .lab, .playground')
+                    ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+            }
+        });
+        var arrowNodes = [];
+        while (walker.nextNode()) arrowNodes.push(walker.currentNode);
+        arrowNodes.forEach(function (n) { n.nodeValue = n.nodeValue.replace(/\u200F?\u2190\u200F?/g, '\u200F\u2190\u200F'); });
+    }
+
     // ---------- שביל ניווט מעל הכותרת ----------
     if (currentGuide && main) {
         var sec = SECTIONS.filter(function (x) { return x.id === currentGuide.section; })[0];
