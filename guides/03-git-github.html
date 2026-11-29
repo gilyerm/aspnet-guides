@@ -79,6 +79,15 @@
     </ul>
     <pre class="code-block" data-lang="powershell">git --version</pre>
     <div class="checkpoint">מופיעה שורה כמו <code class="inline">git version 2.47.1.windows.1</code>? מעולה, Git מותקן (הוא מגיע עם Visual Studio).</div>
+    <div class="warning" id="install-git">
+        <strong>⚠️ מופיע "git is not recognized" (או "git: The term 'git' is not recognized")?</strong> Git לא מותקן במחשב. מתקינים אותו פעם אחת:
+        <ul class="step-list" style="margin-top:0.6rem">
+            <li>היכנסו לעמוד ההורדה הרשמי: <a href="https://git-scm.com/install/windows" target="_blank">git-scm.com/install/windows</a>, ולחצו <strong>Click here to download</strong>.</li>
+            <li>הריצו את הקובץ שירד, ולחצו <strong>Next</strong> בכל המסכים (ההגדרות הרגילות מתאימות), ובסוף <strong>Install</strong>.</li>
+            <li>סגרו את Visual Studio ופתחו אותו מחדש, ונסו שוב את <code class="inline">git --version</code>.</li>
+        </ul>
+        במחשב של בית הספר ייתכן שאין לכם הרשאה להתקין תוכנות. במקרה כזה, פנו למורה.
+    </div>
     <div class="explanation">
         <strong>💡 כמה דברים על הטרמינל:</strong> לפני הסמן כתובה התיקייה שבה אתם נמצאים (למשל <code class="inline">PS C:\Users\dana\source\repos\MyShop&gt;</code>). הפקודות של Git עובדות על הפרויקט שבתיקייה הזו, ולכן פותחים את הטרמינל מתוך Visual Studio כשהפרויקט פתוח. אפשר להעתיק פקודה מהמדריך ולהדביק בטרמינל עם קליק ימני או <span class="keyboard">Ctrl</span> + <span class="keyboard">V</span>.
     </div>
@@ -222,7 +231,7 @@ cmdkey /delete:git:https://github.com</pre>
     <div class="troubleshoot">
         <h3>🔧 אם זה לא עובד</h3>
         <ul>
-            <li><strong>"git is not recognized":</strong> פתחתם טרמינל רגיל של Windows. פתחו את הטרמינל מתוך Visual Studio (View ← Terminal): שם Git מוכר.</li>
+            <li><strong>"git is not recognized":</strong> פתחו את הטרמינל מתוך Visual Studio (View ← Terminal), ולא טרמינל רגיל של Windows. אם גם שם הוא לא מוכר, Git לא מותקן: <a href="#install-git">כך מתקינים אותו</a>.</li>
             <li><strong>"not a git repository":</strong> הטרמינל לא בתיקיית הפרויקט, או שעוד לא עשיתם Create Git Repository (סעיף 2, שלב ב). פתחו את הפרויקט ב-Visual Studio ואז את הטרמינל.</li>
             <li><strong>"Please tell me who you are":</strong> חסרים השם והמייל במחשב הזה. הריצו את שתי פקודות ה-<code class="inline">git config</code> מסעיף 2.</li>
             <li><strong>"remote origin already exists":</strong> הפרויקט כבר מחובר. כדי לשנות את הכתובת: <code class="inline">git remote set-url origin הכתובת-החדשה</code>.</li>
