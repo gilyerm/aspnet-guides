@@ -425,7 +425,7 @@ pre.code-block code[class*="language-"] { font-family: var(--mono); font-size: i
 .copy-btn:hover { background: #3E3E42; color: #fff; }
 /* טקסט בעברית בתוך קוד: מבודדים אותו, כדי שמספרים וסימנים שאחריו לא "יקפצו" לצד הלא נכון */
 pre.code-block .token.string, pre.code-block .token.comment, .lab-gen .token.string { unicode-bidi: isolate; }
-pre.code-block .change { background: #574800; color: #FFE45C; border-radius: 2px; box-shadow: 0 0 0 2px #574800; }
+pre.code-block .change { background: #FFE45C; color: #1F1F1F !important; border-radius: 1px; box-shadow: 0 1px 0 1px #FFE45C, 0 -1px 0 1px #FFE45C; }
 code.inline .change { background: var(--flash); color: inherit; border-radius: 2px; padding: 0 1px; }
 
 /* תצוגה מקדימה לבלוק קוד */

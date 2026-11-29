@@ -298,22 +298,44 @@
         return 'csharp';
     }
 
+    // אחרי הצביעה, Prism מפרק את הקוד להרבה חלקים קטנים (למשל כתובת: https, /, github, .).
+    // לכן מחפשים את הטקסט "מה לשנות" על פני כל הקוד, ומסמנים כל חלק שנופל בתוכו.
     function wrapChanges(root, words) {
         if (!words.length) return;
         var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-        var nodes = [];
-        while (walker.nextNode()) nodes.push(walker.currentNode);
-        nodes.forEach(function (node) {
-            words.forEach(function (w) {
-                var i = node.nodeValue.indexOf(w);
-                if (i === -1 || !node.parentNode) return;
-                var after = node.splitText(i);
-                after.splitText(w.length);
-                var span = document.createElement('span');
-                span.className = 'change';
-                after.parentNode.replaceChild(span, after);
-                span.appendChild(after);
+        var nodes = [], full = '';
+        while (walker.nextNode()) {
+            nodes.push({ node: walker.currentNode, start: full.length });
+            full += walker.currentNode.nodeValue;
+        }
+        var ranges = [];
+        words.forEach(function (w) {
+            if (!w) return;
+            var from = 0, at;
+            while ((at = full.indexOf(w, from)) !== -1) {
+                var overlap = ranges.some(function (r) { return at < r[1] && at + w.length > r[0]; });
+                if (!overlap) ranges.push([at, at + w.length]);
+                from = at + w.length;
+            }
+        });
+        // חלקים לסימון בכל צומת טקסט, מהסוף להתחלה כדי שהמיקומים לא יזוזו
+        var cuts = [];
+        nodes.forEach(function (n) {
+            var len = n.node.nodeValue.length;
+            ranges.forEach(function (r) {
+                var a = Math.max(r[0], n.start), b = Math.min(r[1], n.start + len);
+                if (a < b) cuts.push({ node: n.node, a: a - n.start, b: b - n.start });
             });
+        });
+        cuts.sort(function (x, y) { return x.node === y.node ? y.a - x.a : 0; });
+        cuts.forEach(function (c) {
+            var node = c.node;
+            if (c.b < node.nodeValue.length) node.splitText(c.b);
+            var mid = c.a > 0 ? node.splitText(c.a) : node;
+            var span = document.createElement('span');
+            span.className = 'change';
+            mid.parentNode.replaceChild(span, mid);
+            span.appendChild(mid);
         });
     }
 
