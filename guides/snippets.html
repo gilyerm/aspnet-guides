@@ -275,6 +275,24 @@ public IActionResult Delete(int id)
 <p class="change-note">זו הגרסה הפשוטה, עם חלון של הדפדפן. גרסה יפה יותר, עם חלון של Bootstrap: <a href="09b-bootstrap-components.html#delete-modal">Bootstrap חלק ב', סעיף 3</a>.</p>
 </div>
 <div class="snippet">
+<h3 id="redirect">מעבר לעמוד אחר (Redirect)</h3>
+<p>אחרי פעולה ב-Controller, שולחים את המשתמש לעמוד אחר. ב-MVC לא כותבים Response.Redirect אלא return RedirectToAction.</p>
+<p class="where">ב-Controller, בתוך Action</p>
+<pre class="code-block">// לעמוד אחר באותו Controller
+return RedirectToAction(&quot;Index&quot;);
+
+// לעמוד ב-Controller אחר
+return RedirectToAction(&quot;Index&quot;, &quot;Home&quot;);
+
+// עם פרמטר: /Products/Details/5
+return RedirectToAction(&quot;Details&quot;, new { id = product.Id });
+
+// לפי כתובת (למשל לעמוד ההתחברות)
+return Redirect(&quot;/Identity/Account/Login&quot;);</pre>
+<p class="change-note">בוחרים שורה אחת. שנו את <code class="inline">Index</code>, <code class="inline">Home</code> ו-<code class="inline">Details</code> לשמות של ה-Action וה-Controller שלכם.</p>
+<p class="guide-link">הסבר מלא: <a href="07-new-pages.html#redirect">מדריך 7, סעיף 5</a></p>
+</div>
+<div class="snippet">
 <h3 id="saved-message">הודעת "נשמר בהצלחה"</h3>
 <p>אחרי שמירה ומעבר לעמוד אחר, מופיעה הודעה ירוקה פעם אחת.</p>
 <p class="where">ב-Controller, לפני ה-RedirectToAction</p>
@@ -787,6 +805,6 @@ public async Task&lt;IActionResult&gt; MakeAdmin(string id)
 }</pre>
 </div>
 </main>
-<script src="../assets/site.js?v=42d02da7"></script>
+<script src="../assets/site.js?v=395bbc81"></script>
 </body>
 </html>

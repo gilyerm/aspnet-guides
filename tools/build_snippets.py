@@ -284,6 +284,24 @@ public IActionResult Delete(int id)
             change='זו הגרסה הפשוטה, עם חלון של הדפדפן. גרסה יפה יותר, עם חלון של Bootstrap: ' + G('09b-bootstrap-components#delete-modal', "Bootstrap חלק ב', סעיף 3") + '.',
             sid='confirm-delete'),
 
+    snippet('מעבר לעמוד אחר (Redirect)',
+            'אחרי פעולה ב-Controller, שולחים את המשתמש לעמוד אחר. ב-MVC לא כותבים Response.Redirect אלא return RedirectToAction.',
+            [('ב-Controller, בתוך Action', '''
+// לעמוד אחר באותו Controller
+return RedirectToAction("Index");
+
+// לעמוד ב-Controller אחר
+return RedirectToAction("Index", "Home");
+
+// עם פרמטר: /Products/Details/5
+return RedirectToAction("Details", new { id = product.Id });
+
+// לפי כתובת (למשל לעמוד ההתחברות)
+return Redirect("/Identity/Account/Login");''')],
+            change='בוחרים שורה אחת. שנו את <code class="inline">Index</code>, <code class="inline">Home</code> ו-<code class="inline">Details</code> לשמות של ה-Action וה-Controller שלכם.',
+            guide=G('07-new-pages#redirect', 'מדריך 7, סעיף 5'),
+            sid='redirect'),
+
     snippet('הודעת "נשמר בהצלחה"',
             'אחרי שמירה ומעבר לעמוד אחר, מופיעה הודעה ירוקה פעם אחת.',
             [('ב-Controller, לפני ה-RedirectToAction', '''

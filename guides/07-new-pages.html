@@ -137,6 +137,47 @@
     <h3>שלב 3: עוד עמוד באותו אזור</h3>
     <p>כדי להוסיף עוד עמוד ל"מוצרים", חוזרים על דרך א, אבל ב-<code class="inline">ProductsController</code>: מוסיפים Action (למשל <code class="inline">Sale</code> לעמוד מבצעים), ויוצרים לו View. הוא יגיע לתיקייה <code class="inline">Views/Products</code>, והכתובת תהיה <code class="inline">/Products/Sale</code>.</p>
 
+    <!-- ===================== 5 ===================== -->
+    <h2 id="redirect">5. מעבר לעמוד אחר מתוך הקוד (Redirect)</h2>
+    <p>קישור בתפריט מעביר עמוד כשהמשתמש <strong>לוחץ</strong>. לפעמים הקוד צריך להחליט לבד להעביר אותו לעמוד אחר: אחרי שמירת טופס, כשמשתמש לא מחובר, או כשעמוד לא זמין.</p>
+
+    <div class="concept">
+        <span class="concept-title">📖 Redirect (הפניה)</span>
+        השרת עונה לדפדפן "לך לכתובת אחרת", והדפדפן עובר אליה לבד. הכתובת בשורת הכתובת משתנה.
+        <span class="example">דוגמה: כמו בקבלה במשרד: "לא כאן, לכו לחדר 5".</span>
+    </div>
+
+    <p>בדוגמה: עמוד המבצעים פתוח רק בדצמבר. בשאר החודשים, מי שנכנס אליו מועבר לרשימת המוצרים. ב-<code class="inline">ProductsController</code>:</p>
+<pre class="code-block">public IActionResult Sale()
+{
+    if (DateTime.Now.Month != 12)
+    {
+        return RedirectToAction("<span class="change">Index</span>");
+    }
+    return View();
+}</pre>
+    <p class="change-note">ה-<code class="inline">return</code> חשוב: הוא מסיים את ה-Action, והשורות שאחריו לא רצות.</p>
+
+    <h3>כל סוגי המעבר</h3>
+    <table class="simple">
+        <tr><th>מה כותבים</th><th>לאן זה מעביר</th></tr>
+        <tr><td><code class="inline">return RedirectToAction("Index");</code></td><td>Action אחר באותו Controller: <code class="inline">/Products</code></td></tr>
+        <tr><td><code class="inline">return RedirectToAction("Index", "Home");</code></td><td>Action ב-Controller אחר: דף הבית</td></tr>
+        <tr><td><code class="inline">return RedirectToAction("Details", new { id = 5 });</code></td><td>עם פרמטר: <code class="inline">/Products/Details/5</code></td></tr>
+        <tr><td><code class="inline">return Redirect("/Products/Sale");</code></td><td>לפי כתובת באתר</td></tr>
+        <tr><td><code class="inline">return Redirect("/Identity/Account/Login");</code></td><td>לעמוד ההתחברות</td></tr>
+        <tr><td><code class="inline">return Redirect("https://www.google.com");</code></td><td>לאתר אחר</td></tr>
+    </table>
+    <div class="explanation"><strong>💡 מה עדיף?</strong> <code class="inline">RedirectToAction</code>. הוא בונה את הכתובת לבד לפי שמות ה-Controller וה-Action, אז אין טעויות הקלדה בכתובת.</div>
+
+    <div class="warning">
+        <strong>⚠️ ומה עם <code class="inline">Response.Redirect</code>?</strong> אולי ראיתם אותו בחומרים ישנים, של ASP.NET Web Forms: <code class="inline">Response.Redirect("Products.aspx")</code>. ב-MVC לא משתמשים בו ב-Controller: הוא לא עוצר את ה-Action, והקוד שאחריו ממשיך לרוץ. כותבים במקומו <code class="inline">return RedirectToAction(...)</code> או <code class="inline">return Redirect(...)</code>.
+    </div>
+    <div class="warning">
+        <strong>⚠️ <code class="inline">View("Index")</code> זה לא מעבר!</strong> <code class="inline">return View("Index");</code> רק מציג את הקובץ <code class="inline">Index.cshtml</code>, בלי להריץ את ה-Action <code class="inline">Index</code> ובלי לשנות את הכתובת. אם ה-Action הזה מכין נתונים לעמוד (נלמד במדריך 10), הם לא יהיו שם. כדי לעבור לעמוד אחר, תמיד <code class="inline">RedirectToAction</code>.
+    </div>
+    <p>ובצד הדפדפן, ב-JavaScript, מעבר לעמוד אחר נראה כך: <code class="inline">location.href = "/Products";</code></p>
+
     <!-- ===================== troubleshooting ===================== -->
     <div class="troubleshoot">
         <h3>🔧 אם זה לא עובד</h3>
@@ -144,6 +185,8 @@
             <li><strong>"The view 'About' was not found":</strong> ה-Action קיים, אבל הקובץ לא נמצא איפה שצריך. השגיאה מציגה את המקומות שבהם האתר חיפש. בדקו את שם הקובץ ואת התיקייה שלו מול הטבלה בסעיף 1.</li>
             <li><strong>שגיאה 404:</strong> האתר לא מצא Controller או Action בשם שבכתובת. בדקו ששם ה-Controller מסתיים ב-Controller, ושה-Action כתוב בדיוק כמו בכתובת.</li>
             <li><strong>קווים אדומים אחרי שהדבקתם Action:</strong> כנראה הדבקתם אותו במקום הלא נכון (בתוך Action אחר, או מחוץ למחלקה). בדקו את הסוגריים המסולסלים.</li>
+            <li><strong>"ERR_TOO_MANY_REDIRECTS" / "הפניות רבות מדי":</strong> Action מעביר לעצמו, או שני Actions מעבירים אחד לשני בלי סוף. בדקו לאן כל <code class="inline">RedirectToAction</code> שולח, ושיש תנאי (<code class="inline">if</code>) שעוצר.</li>
+            <li><strong>"not all code paths return a value":</strong> שכחתם <code class="inline">return</code> לפני <code class="inline">RedirectToAction</code>, או שבסוף ה-Action חסר <code class="inline">return View();</code>.</li>
             <li><strong>יצרתם View בתיקייה הלא נכונה:</strong> אפשר לגרור את הקובץ ב-Solution Explorer לתיקייה הנכונה.</li>
         </ul>
     </div>
@@ -154,6 +197,7 @@
             <li>צרו Controller חדש בשם <code class="inline">ContactController</code>, עם עמוד "צור קשר" שבו כתובת אימייל ומספר טלפון (לא אמיתיים).</li>
             <li>הוסיפו לו קישור בתפריט.</li>
             <li>הוסיפו ל-<code class="inline">ProductsController</code> עמוד בשם <code class="inline">Sale</code> ("מבצעים"), ובדקו שהוא עובד בכתובת <code class="inline">/Products/Sale</code>.</li>
+            <li>הוסיפו ל-<code class="inline">Sale</code> את התנאי מסעיף 5, ושנו את <code class="inline">12</code> לחודש שבו אנחנו לא נמצאים. בדקו שהכניסה ל-<code class="inline">/Products/Sale</code> מעבירה לרשימת המוצרים, ושהכתובת משתנה.</li>
         </ol>
     </div>
 
@@ -163,10 +207,11 @@
             <li>עמוד חדש = Action ב-Controller + קובץ View באותו שם, בתיקייה של ה-Controller.</li>
             <li>דרך א: מוסיפים Action ל-Controller קיים, וקליק ימני ← Add View.</li>
             <li>דרך ב: קליק ימני על Controllers ← Add ← Controller ← MVC Controller - Empty. השם חייב להסתיים ב-Controller.</li>
+            <li>מעבר לעמוד אחר מהקוד: <code class="inline">return RedirectToAction("Index");</code> (ולא <code class="inline">Response.Redirect</code>, ולא <code class="inline">View("Index")</code>).</li>
             <li>רוב השגיאות הן טעויות בשמות. השגיאה עצמה אומרת איפה האתר חיפש.</li>
         </ul>
     </div>
 </main>
-<script src="../assets/site.js?v=42d02da7"></script>
+<script src="../assets/site.js?v=395bbc81"></script>
 </body>
 </html>

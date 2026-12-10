@@ -44,7 +44,7 @@
         { num: '6', slug: '06-layout', section: 'pages', title: 'Layout ותפריט', desc: 'הקובץ שעוטף את כל העמודים, וקישורים בתפריט', ready: true,
           keywords: '_Layout RenderBody navbar תפריט קישור asp-controller asp-action footer כותרת' },
         { num: '7', slug: '07-new-pages', section: 'pages', title: 'עמודים חדשים', desc: 'עמוד ב-Controller קיים, או אזור חדש עם Controller משלו', ready: true,
-          keywords: 'Add View Add Controller Action כללי שמות Razor View Empty MVC Controller Empty עמוד חדש' },
+          keywords: 'Redirect RedirectToAction Response.Redirect הפניה מעבר לעמוד אחר Add View Add Controller Action כללי שמות Razor View Empty MVC Controller Empty עמוד חדש' },
         { num: '8', slug: '08-css-js', section: 'pages', title: 'CSS ו-JS', desc: 'קבצי עיצוב וסקריפטים, עברית מימין לשמאל, וכלי המפתחים', ready: true,
           keywords: 'wwwroot site.css site.js RenderSection Styles Scripts asp-append-version מטמון RTL עברית F12 Console' },
         { num: '9', slug: '09-bootstrap', section: 'pages', title: 'Bootstrap', desc: 'רכיבים מוכנים לאתר יפה בלי הרבה CSS', ready: true,
