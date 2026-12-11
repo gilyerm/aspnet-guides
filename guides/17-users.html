@@ -159,6 +159,81 @@ else
         <strong>⚠️ להסתיר כפתור זה לא להגן על העמוד!</strong> גם אם הכפתור לא מופיע, מישהו יכול להקליד את הכתובת ישירות בדפדפן. ההגנה האמיתית היא <code class="inline">[Authorize(Roles = "Admin")]</code> ב-Controller. הסתרת הכפתור היא רק בשביל הנוחות. תמיד עושים את שניהם.
     </div>
 
+    <!-- ===================== 6 ===================== -->
+    <h2 id="admin-users">6. 🌟 בונוס: עמוד ניהול משתמשים</h2>
+    <p>עד עכשיו המנהל הראשון נוצר בקוד. בסעיף הזה נבנה עמוד שבו מנהל רואה את כל המשתמשים, והופך אחרים למנהלים בלחיצה, בלי לגעת בקוד. הסעיף הזה לא חובה: אפשר לדלג עליו.</p>
+
+    <h3>שלב א: רשימת המשתמשים</h3>
+    <p>קליק ימני על תיקיית <strong>Controllers</strong> ← <strong>Add</strong> ← <strong>Controller</strong> ← <strong>MVC Controller - Empty</strong> ← <code class="inline">AdminUsersController</code>. החליפו את התוכן ב:</p>
+<pre class="code-block">using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+
+[Authorize(Roles = "Admin")]
+public class AdminUsersController : Controller
+{
+    private readonly UserManager&lt;IdentityUser&gt; _userManager;
+
+    public AdminUsersController(UserManager&lt;IdentityUser&gt; userManager)
+    {
+        _userManager = userManager;
+    }
+
+    public IActionResult Index()
+    {
+        return View(_userManager.Users.ToList());
+    }
+}</pre>
+    <div class="explanation">
+        <strong>💡 מה זה <code class="inline">UserManager</code>?</strong> כלי ש-Identity נותן לנו לעבוד עם משתמשים ועם התפקידים שלהם. הוא מגיע לבנאי אוטומטית, כמו <code class="inline">_context</code> ב-<code class="inline">ProductsController</code> (מדריך 13), והוא עובד על אותו מסד נתונים: <code class="inline">_userManager.Users</code> היא הטבלה <code class="inline">AspNetUsers</code>. לשינוי משתמשים ותפקידים משתמשים בו, ולא כותבים לטבלאות של Identity ידנית.
+    </div>
+    <p>עכשיו ה-View. קליק ימני על <code class="inline">Index</code> ← <strong>Add View</strong> ← <strong>Razor View - Empty</strong>, והחליפו את התוכן ב:</p>
+<pre class="code-block">@model List&lt;Microsoft.AspNetCore.Identity.IdentityUser&gt;
+
+&lt;h1&gt;משתמשים&lt;/h1&gt;
+&lt;table class="table"&gt;
+    @foreach (var user in Model)
+    {
+        &lt;tr&gt;
+            &lt;td&gt;@user.Email&lt;/td&gt;
+        &lt;/tr&gt;
+    }
+&lt;/table&gt;</pre>
+    <div class="checkpoint">מחוברים כמנהל ונכנסים ל-<code class="inline">/AdminUsers</code>: רואים את האימיילים של כל המשתמשים. כמשתמש רגיל מקבלים Access denied.</div>
+
+    <h3>שלב ב: כפתור "הפוך למנהל"</h3>
+    <p>מוסיפים ל-Controller (בתוך המחלקה, מתחת ל-<code class="inline">Index</code>) פעולה שנותנת תפקיד:</p>
+<pre class="code-block">[HttpPost]
+[ValidateAntiForgeryToken]
+public async Task&lt;IActionResult&gt; MakeAdmin(string id)
+{
+    var user = await _userManager.FindByIdAsync(id);
+    if (user != null)
+    {
+        await _userManager.AddToRoleAsync(user, "Admin");
+    }
+    return RedirectToAction("Index");
+}</pre>
+    <div class="explanation">
+        <strong>💡 מה הקוד עושה?</strong> <code class="inline">FindByIdAsync</code> מוצא משתמש לפי ה-Id שלו, ו-<code class="inline">AddToRoleAsync</code> נותן לו את התפקיד Admin. <code class="inline">await</code> פירושו "חכה שהפעולה במסד הנתונים תסתיים", וצריך אותו יחד עם <code class="inline">async Task&lt;IActionResult&gt;</code>. מעתיקים את המבנה כמו שהוא. <code class="inline">[HttpPost]</code> ו-<code class="inline">[ValidateAntiForgeryToken]</code>: הפעולה משנה נתונים, ולכן רק ב-POST, כמו Delete ב<a href="13b-edit-delete.html">מדריך 13ב</a>.
+    </div>
+    <p>ב-View מוסיפים לכל שורה עמודה עם כפתור, בתוך טופס POST:</p>
+<pre class="code-block">&lt;tr&gt;
+    &lt;td&gt;@user.Email&lt;/td&gt;
+    &lt;td&gt;
+        &lt;form asp-action="MakeAdmin" asp-route-id="@user.Id" method="post"&gt;
+            &lt;button type="submit" class="btn btn-sm btn-warning"&gt;הפוך למנהל&lt;/button&gt;
+        &lt;/form&gt;
+    &lt;/td&gt;
+&lt;/tr&gt;</pre>
+    <p>ובתפריט (<code class="inline">_Layout.cshtml</code>), בתוך אותו <code class="inline">@if (User.IsInRole("Admin"))</code> מסעיף 5, קישור לעמוד: <code class="inline">asp-controller="AdminUsers" asp-action="Index"</code>.</p>
+    <div class="checkpoint">
+        <ul style="margin:0.3rem 0 0;">
+            <li>הירשמו עם אימייל נוסף. כמנהל, לחצו לידו "הפוך למנהל".</li>
+            <li>התחברו עם המשתמש החדש (אחרי התנתקות): עכשיו הוא מנהל ורואה את הקישור בתפריט.</li>
+        </ul>
+    </div>
+
     <!-- ===================== troubleshooting ===================== -->
     <div class="troubleshoot">
         <h3>🔧 אם זה לא עובד</h3>
@@ -168,6 +243,9 @@ else
             <li><strong>קווים אדומים על <code class="inline">await</code> ב-Program.cs:</strong> ודאו שהדבקתם את הקוד אחרי <code class="inline">var app = builder.Build();</code>, ולא בתוך פונקציה אחרת.</li>
             <li><strong>[Authorize] לא חוסם כלום:</strong> בדקו שהוא מעל ה-Action או ה-Controller הנכון, ושלא שמתם בטעות <code class="inline">[AllowAnonymous]</code>.</li>
             <li><strong>האתר קורס מיד בהפעלה, עם שגיאה על מסד הנתונים (למשל "Cannot open database"):</strong> הקוד שיוצר את המנהל רץ בהפעלה, ומסד הנתונים עוד לא קיים. הריצו <code class="inline">Update-Database</code> ב-Package Manager Console, והפעילו שוב.</li>
+            <li><strong>ב-AdminUsersController, <code class="inline">UserManager</code> באדום:</strong> חסר <code class="inline">using Microsoft.AspNetCore.Identity;</code> בראש הקובץ (<span class="keyboard">Ctrl+.</span>).</li>
+            <li><strong>הלחצן "הפוך למנהל" לא עושה כלום, או מקבלים שגיאה 400:</strong> ודאו שהוא בתוך <code class="inline">&lt;form ... method="post"&gt;</code>, ושהפעולה <code class="inline">MakeAdmin</code> היא <code class="inline">[HttpPost]</code>.</li>
+            <li><strong>"No service for type UserManager":</strong> הפרויקט לא נוצר עם Individual Accounts. אם עשיתם את <a href="adv-c-identity.html">מתקדם ג</a>, כתבו <code class="inline">ApplicationUser</code> במקום <code class="inline">IdentityUser</code>.</li>
             <li><strong>במחשב אחר המשתמש לא מנהל:</strong> מסד הנתונים שם חדש וריק (מדריך 13). הירשמו שם עם אותו אימייל, והקוד ייתן לו את התפקיד בהפעלה הבאה.</li>
         </ul>
     </div>
@@ -178,6 +256,7 @@ else
             <li>אפשרו להוסיף מוצרים (Create) רק למנהלים, והציגו את הכפתור "הוספת מוצר" ברשימה רק למנהלים.</li>
             <li>הוסיפו לדף הבית ברכה אישית: "שלום, [אימייל]" למחוברים, ו"שלום אורח" עם קישור להרשמה לאחרים.</li>
             <li>צרו עמוד "האזור האישי" (<code class="inline">Profile</code>) שרק משתמשים מחוברים יכולים להיכנס אליו, והציגו בו את האימייל ואת ה-Id של המשתמש.</li>
+            <li>🌟 (אחרי סעיף 6) הוסיפו כפתור "הסר ממנהל" (<code class="inline">RemoveFromRoleAsync</code>) שמופיע רק למי שכבר מנהל (<code class="inline">IsInRoleAsync</code>), ודאגו שמנהל לא יוכל להסיר את עצמו.</li>
         </ol>
     </div>
 
@@ -187,6 +266,7 @@ else
             <li><code class="inline">[Authorize]</code> חוסם עמוד למי שלא מחובר, ו-<code class="inline">[Authorize(Roles = "Admin")]</code> חוסם למי שאינו מנהל.</li>
             <li>ב-View: <code class="inline">User.Identity.IsAuthenticated</code>, <code class="inline">User.Identity.Name</code> ו-<code class="inline">User.IsInRole("Admin")</code>.</li>
             <li>תפקידים מפעילים עם <code class="inline">.AddRoles&lt;IdentityRole&gt;()</code>, ואת המנהל הראשון יוצרים בקוד ב-<code class="inline">Program.cs</code>.</li>
+            <li>🌟 <code class="inline">UserManager</code> הוא הכלי של Identity לעבודה עם משתמשים ותפקידים (<code class="inline">FindByIdAsync</code>, <code class="inline">AddToRoleAsync</code>), ומאפשר לבנות עמוד שמנהל בו הרשאות.</li>
             <li>אחרי שינוי תפקיד צריך להתנתק ולהתחבר מחדש. ולהסתיר כפתור לא מחליף את <code class="inline">[Authorize]</code>.</li>
         </ul>
     </div>
