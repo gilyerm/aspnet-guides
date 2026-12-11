@@ -221,7 +221,22 @@ WHERE Id = 8;
 UPDATE Products SET Price = 1;
 ''', 'נסו (בזהירות): מה קורה כששוכחים `WHERE`?'),
          ]),
-         ('8. במסד האמיתי של הפרויקט {#real-db}', [
+         ('8. SQL Injection: למה לא מדביקים קלט לתוך פקודה {#injection}', [
+             '<p>נניח שבאתר יש תיבת חיפוש, והקוד בונה את פקודת ה-SQL ככה, על ידי חיבור טקסטים:</p>',
+             code('''// ❌ מסוכן! מה שהמשתמש הקליד נכנס ישר לתוך הפקודה
+string sql = "SELECT * FROM Products WHERE Name = '" + search + "'";''', 'csharp'),
+             '<p>משתמש רגיל מקליד ' + c('עט') + ', והפקודה היא ' + c("SELECT * FROM Products WHERE Name = 'עט'") + '. אבל מה אם מישהו מקליד ' + c("' OR '1'='1") + '?</p>',
+             sqllab("SELECT * FROM Products WHERE Name = '' OR '1'='1';", "נסו: הריצו. התנאי '1'='1' תמיד נכון, ולכן חזרו כל המוצרים, למרות שאין מוצר בלי שם"),
+             concept('SQL Injection (הזרקת SQL)', 'התקפה שבה המשתמש מקליד קטע של SQL בתוך שדה בטופס, והוא הופך לחלק מהפקודה. ככה אפשר לעקוף בדיקת סיסמה, לקרוא נתונים של אחרים, ואפילו למחוק טבלאות.',
+                     'דוגמה: בטופס התחברות שבנוי ככה, הקלדה של ' + c("' OR '1'='1' --") + ' בשדה האימייל יכולה להכניס בלי סיסמה. ה-' + c('--') + ' הופך את שאר הפקודה להערה.'),
+             sqllab("SELECT * FROM Products WHERE Name = ''; DELETE FROM Products; --';", 'נסו (ואז ↺ איפוס המסד): משתמש הקליד בחיפוש פקודה שלמה, ומחק את כל המוצרים'),
+             '<p><strong>הפתרון: פרמטרים.</strong> במקום להדביק את הקלט לתוך הפקודה, שמים בפקודה "מקום שמור" (' + c('@search') + '), ושולחים את הערך בנפרד. המסד מתייחס אליו תמיד כאל ערך, ואף פעם לא כאל חלק מהפקודה:</p>',
+             code('''// ✅ בטוח: הערך נשלח כפרמטר
+var cmd = new SqlCommand("SELECT * FROM Products WHERE Name = @search", conn);
+cmd.Parameters.AddWithValue("@search", search);''', 'csharp'),
+             '<div class="explanation"><strong>💡 ובפרויקט שלכם?</strong> LINQ ו-Entity Framework תמיד שולחים ערכים כפרמטרים, ולכן ' + c('_context.Products.Where(p => p.Name == search)') + ' מוגן לבד. גם עמודי ההתחברות של Identity מוגנים. הסכנה קיימת רק כשכותבים SQL כטקסט בעצמכם (<a href="data-linq.html#adonet">הדרך של ספר הלימוד</a>).</div>',
+         ]),
+         ('9. במסד האמיתי של הפרויקט {#real-db}', [
              '<p>את אותן פקודות אפשר להריץ על המסד של הפרויקט שלכם, ישר מ-Visual Studio. זכרו: המסד <strong>לא נמצא בתיקיית הפרויקט</strong>, אלא ב-SQL Server LocalDB על המחשב (ולכן במחשב אחר הוא ריק, עד שמריצים Update-Database).</p>',
              '<ul class="step-list">'
              '<li>תפריט <strong>View</strong> ← <strong>SQL Server Object Explorer</strong>.</li>'
@@ -399,6 +414,93 @@ db.SaveChanges();
              '<li>כל המוצרים עם שם הקטגוריה שלהם.</li>'
              '<li>הוסיפו מוצר, שנו את המחיר שלו, ומחקו אותו: שלוש פעולות, עם ' + c('SaveChanges') + ' אחרי כל אחת.</li>'
              '</ol></div>',
+         ]),
+         ('6. הדרך של ספר הלימוד: SQL מתוך C# (ADO.NET) {#adonet}', [
+             '<p>לפני Entity Framework כתבו את פקודות ה-SQL כטקסט בתוך C#, ושלחו אותן למסד בעצמם. כך עובד ספר הלימוד של הבגרות, ושווה להכיר את זה. בפרויקט שלכם ממשיכים עם LINQ.</p>',
+             concept('גישה מחוברת וגישה מנותקת', '<strong>מחוברת</strong>: פותחים חיבור למסד וקוראים את התוצאה שורה אחרי שורה, כל עוד החיבור פתוח (' + c('SqlDataReader') + '). <strong>מנותקת</strong>: מעתיקים את כל התוצאה לטבלה בזיכרון (' + c('DataSet') + '), סוגרים את החיבור, ועובדים על העותק.',
+                     'דוגמה: מחוברת זה כמו לקרוא ספר בספרייה, דף אחרי דף, בלי לצאת. מנותקת זה לצלם את הפרקים שצריך ולקרוא בבית.'),
+             '<p>שתי הדרכים ב-Controller אחד. בראש הקובץ צריך ' + c('using Microsoft.Data.SqlClient;') + ' ו-' + c('using System.Data;') + ':</p>',
+             code('''public class OldWayController : Controller
+{
+    private readonly string _connectionString;
+
+    // מקבלים את "כתובת" המסד מ-appsettings.json
+    public OldWayController(IConfiguration config)
+    {
+        _connectionString = config.GetConnectionString("DefaultConnection");
+    }
+
+    // גישה מחוברת: קוראים שורה אחרי שורה
+    public IActionResult Connected()
+    {
+        var names = new List<string>();
+        using (var conn = new SqlConnection(_connectionString))
+        {
+            conn.Open();
+            var cmd = new SqlCommand("SELECT Name FROM Products WHERE Price > @min", conn);
+            cmd.Parameters.AddWithValue("@min", 50);
+            using (var reader = cmd.ExecuteReader())
+            {
+                while (reader.Read())
+                {
+                    names.Add(reader["Name"].ToString());
+                }
+            }
+        }
+        return View(names);
+    }
+
+    // גישה מנותקת: ממלאים DataSet, והחיבור נסגר
+    public IActionResult Disconnected()
+    {
+        var ds = new DataSet();
+        using (var conn = new SqlConnection(_connectionString))
+        {
+            var adapter = new SqlDataAdapter("SELECT * FROM Products", conn);
+            adapter.Fill(ds);
+        }
+        return View(ds.Tables[0]);
+    }
+
+    // שינוי נתונים: פקודה שלא מחזירה שורות
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult RaisePrice(int id)
+    {
+        using (var conn = new SqlConnection(_connectionString))
+        {
+            conn.Open();
+            var cmd = new SqlCommand("UPDATE Products SET Price = Price + 1 WHERE Id = @id", conn);
+            cmd.Parameters.AddWithValue("@id", id);
+            cmd.ExecuteNonQuery();
+        }
+        return RedirectToAction("Disconnected");
+    }
+}''', 'csharp'),
+             '<p>וה-View של הגישה המנותקת, ' + c('Views/OldWay/Disconnected.cshtml') + '. עוברים בלולאה על השורות של הטבלה:</p>',
+             code('''@model System.Data.DataTable
+
+<h1>מוצרים</h1>
+<ul>
+    @foreach (System.Data.DataRow row in Model.Rows)
+    {
+        <li>
+            @row["Name"]: @row["Price"] ₪
+            <form asp-action="RaisePrice" asp-route-id="@row["Id"]" method="post" class="d-inline">
+                <button type="submit" class="btn btn-sm btn-outline-secondary">+1 ₪</button>
+            </form>
+        </li>
+    }
+</ul>''', 'cshtml'),
+             table(['ADO.NET (ספר הלימוד)', 'Entity Framework (האתר שלנו)'], [
+                 [c('new SqlConnection(...)') + ', ' + c('conn.Open()'), c('_context') + ' (פותח וסוגר לבד)'],
+                 [c('ExecuteReader()') + ' + ' + c('while (reader.Read())'), c('.ToList()')],
+                 [c('SqlDataAdapter') + ' + ' + c('Fill(ds)'), c('.ToList()') + ' (גם הוא מעתיק לזיכרון)'],
+                 [c('ExecuteNonQuery()') + ' עם INSERT, UPDATE או DELETE', c('Add') + ', שינוי שדה, ' + c('Remove') + ' ואז ' + c('SaveChanges()')],
+                 [c('reader["Name"]') + ' (טקסט, בלי בדיקה)', c('p.Name') + ' (Visual Studio בודק את השם)'],
+                 ['פרמטרים צריך לזכור לבד', 'פרמטרים תמיד, לבד'],
+             ]),
+             '<div class="warning"><strong>⚠️ תמיד עם פרמטרים</strong> (' + c('@min') + ', ' + c('@id') + '), אף פעם לא בחיבור טקסטים. אחרת האתר פתוח ל-<a href="data-sql.html#injection">SQL Injection</a>.</div>',
          ]),
      ],
      ['LINQ = שאילתות ב-C#. Entity Framework מתרגם אותן ל-SQL.',

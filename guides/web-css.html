@@ -8,7 +8,7 @@
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="../assets/style.css?v=57cc1e1c">
+    <link rel="stylesheet" href="../assets/style.css?v=4b1dc446">
 </head>
 <body data-guide="web-css">
 <main>
@@ -35,6 +35,16 @@ p {
     color: gray;
 }</textarea>
 </div>
+<h3 id="where-css">שלושה מקומות לכתוב CSS</h3>
+<table class="simple"><tr><th>איפה</th><th>איך זה נראה</th><th>על מה זה משפיע</th></tr><tr><td><strong>בתוך התגית</strong> (inline)</td><td><code class="inline">&lt;p style=&quot;color: red;&quot;&gt;</code></td><td>רק על התגית הזאת</td></tr><tr><td><strong>בראש העמוד</strong></td><td><code class="inline">&lt;style&gt; p { color: red; } &lt;/style&gt;</code> בתוך ה-<code class="inline">&lt;head&gt;</code></td><td>על כל העמוד הזה</td></tr><tr><td><strong>בקובץ נפרד</strong></td><td><code class="inline">&lt;link rel=&quot;stylesheet&quot; href=&quot;/css/site.css&quot;&gt;</code></td><td>על כל עמוד שמקשר לקובץ</td></tr></table>
+<div class="playground" data-title="נסו: מי מנצח, הכלל בלשונית CSS או ה-style שבתוך התגית?" data-height="130">
+<textarea data-lang="html">&lt;p&gt;פסקה רגילה, לפי הכלל בלשונית CSS.&lt;/p&gt;
+&lt;p style=&quot;color: crimson; font-weight: bold;&quot;&gt;פסקה עם style בתוך התגית.&lt;/p&gt;</textarea>
+<textarea data-lang="css">p {
+    color: gray;
+}</textarea>
+</div>
+<div class="explanation"><strong>💡 מה עדיף?</strong> קובץ נפרד: כל העיצוב במקום אחד, ושינוי אחד משפיע על כל האתר. בפרויקט זה <code class="inline">wwwroot/css/site.css</code> (<a href="08-css-js.html">מדריך 8</a>). <code class="inline">style</code> בתוך התגית נוח לבדיקה מהירה, אבל קשה לתחזק. כשיש התנגשות, הכלל הקרוב יותר לתגית מנצח: <code class="inline">style</code> בתגית גובר על <code class="inline">&lt;style&gt;</code>, שגובר על קובץ שנטען לפניו.</div>
     <h2>2. סלקטורים: למי הכלל שייך</h2>
 <table class="simple"><tr><th>סלקטור</th><th>דוגמה</th><th>למי</th></tr><tr><td>שם תגית</td><td><code class="inline">p</code></td><td>כל ה-p בעמוד.</td></tr><tr><td>class (עם נקודה)</td><td><code class="inline">.price</code></td><td>כל מה שיש לו <code class="inline">class=&quot;price&quot;</code>. <strong>הכי נפוץ.</strong></td></tr><tr><td>id (עם סולמית)</td><td><code class="inline">#main-title</code></td><td>התגית היחידה עם <code class="inline">id=&quot;main-title&quot;</code>.</td></tr><tr><td>בתוך</td><td><code class="inline">.card p</code></td><td>כל p שנמצא בתוך משהו עם class="card".</td></tr><tr><td>:hover</td><td><code class="inline">a:hover</code></td><td>קישור, כשהעכבר עליו.</td></tr></table>
 <div class="playground" data-title="נסו: שנו את הצבע של .price, ושימו לב מה משתנה" data-height="300">
@@ -427,6 +437,6 @@ tr:last-child td {
     </div>
     <p style="margin-top:1.5rem">🔎 <strong>רוצים עוד?</strong> ההמשך באתר: <a href="web-css2.html">CSS חלק ב'</a> (מיקום, משתני צבע, Grid ואנימציות) ו-<a href="web-design.html">עיצוב שנראה מקצועי</a>. כל התכונות, עם דוגמאות: <a href="https://www.w3schools.com/css/" target="_blank">w3schools CSS</a>. משחק שמלמד Flexbox: <a href="https://flexboxfroggy.com/#he" target="_blank">Flexbox Froggy</a> (יש גם בעברית).</p>
 </main>
-<script src="../assets/site.js?v=395bbc81"></script>
+<script src="../assets/site.js?v=b91f3f2f"></script>
 </body>
 </html>

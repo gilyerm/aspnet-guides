@@ -8,7 +8,7 @@
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="../assets/style.css?v=57cc1e1c">
+    <link rel="stylesheet" href="../assets/style.css?v=4b1dc446">
 </head>
 <body data-guide="11-forms">
 <main>
@@ -23,7 +23,7 @@
     <p class="web-basics-link">🌐 צריכים לרענן את הבסיס? ב-<a href="web-html.html#forms">יסודות HTML, סעיף הטפסים</a> יש הסבר קצר ודוגמאות שאפשר לשנות ולראות את התוצאה מיד.</p>
 
     <!-- ===================== 1 ===================== -->
-    <h2>1. GET ו-POST</h2>
+    <h2 id="get-post">1. GET ו-POST</h2>
     <div class="concept">
         <span class="concept-title">📖 מושג: GET ו-POST</span>
         שני סוגים של בקשות שהדפדפן שולח לשרת. <strong>GET</strong> אומר "תביא לי עמוד" (קישור, הקלדת כתובת). <strong>POST</strong> אומר "הנה מידע, תעשה איתו משהו" (שליחת טופס).
@@ -127,6 +127,54 @@ public IActionResult Create(Product product)
         <strong>⚠️ שימו לב:</strong> כרגע אפשר לשמור מוצר בלי שם, או עם מחיר שלילי. במדריך 12 (בדיקת קלט) נלמד לחסום את זה, ולהציג הודעות שגיאה בעברית.
     </div>
 
+    <!-- ===================== 5 ===================== -->
+    <h2 id="query-string">5. מידע בכתובת: Query String</h2>
+    <p>יש עוד דרך לשלוח מידע לשרת: בתוך הכתובת עצמה, אחרי סימן שאלה. למשל <code class="inline">/Products?sort=price</code>.</p>
+    <div class="concept">
+        <span class="concept-title">📖 מושג: Query String</span>
+        החלק בכתובת שאחרי ה-<code class="inline">?</code>. הוא בנוי מזוגות של <code class="inline">שם=ערך</code>, ואם יש כמה, מפרידים ביניהם ב-<code class="inline">&amp;</code>.
+        <span class="example">דוגמה: בחיפוש בגוגל הכתובת נראית כך: <code class="inline">google.com/search?q=asp.net</code>. ה-<code class="inline">q</code> הוא מה שחיפשתם.</span>
+    </div>
+    <p>כדי לקבל את הערך ב-Action, מוסיפים פרמטר <strong>באותו שם</strong>. ב-<code class="inline">ProductsController</code>, שנו את <code class="inline">Index</code>:</p>
+<pre class="code-block">public IActionResult Index(string? <span class="change">sort</span>)
+{
+    var list = products;
+    if (<span class="change">sort</span> == "price")
+    {
+        list = products.OrderBy(p =&gt; p.Price).ToList();
+    }
+    return View(list);
+}</pre>
+    <p>ובעמוד <code class="inline">Index.cshtml</code>, קישור שמוסיף את ה-Query String:</p>
+<pre class="code-block">&lt;a asp-action="Index" asp-route-sort="price"&gt;מיון לפי מחיר&lt;/a&gt;</pre>
+    <div class="checkpoint">לחצו על הקישור. הכתובת הפכה ל-<code class="inline">/Products?sort=price</code>, והרשימה ממוינת מהזול ליקר.</div>
+    <div class="explanation">
+        <strong>💡 טופס עם GET:</strong> טופס עם <code class="inline">method="get"</code> שולח את השדות שלו ב-Query String, כך שרואים אותם בכתובת. זה מתאים לחיפוש, כי אפשר לשמור את הכתובת או לשלוח אותה לחבר. טופס עם <code class="inline">method="post"</code> שולח את השדות בתוך הבקשה, ולא רואים אותם בכתובת. זה מתאים לשמירת מידע, ולסיסמאות.
+    </div>
+
+    <!-- ===================== 6 ===================== -->
+    <h2 id="hidden">6. שדה נסתר (hidden)</h2>
+    <div class="concept">
+        <span class="concept-title">📖 מושג: שדה נסתר</span>
+        שדה בטופס שהמשתמש לא רואה, אבל הוא נשלח לשרת יחד עם שאר השדות. משתמשים בו כדי "לזכור" ערך בין הבקשות, כי השרת עצמו שוכח (<a href="04-how-mvc-works.html#stateless">Stateless, מדריך 4</a>).
+        <span class="example">דוגמה: בטופס עריכה של מוצר, המשתמש לא צריך לראות את ה-Id, אבל השרת חייב לדעת <strong>איזה</strong> מוצר לעדכן.</span>
+    </div>
+<pre class="code-block">&lt;form asp-action="Edit" method="post"&gt;
+    &lt;input type="hidden" asp-for="Id" /&gt;
+
+    &lt;label asp-for="Name" class="form-label"&gt;שם המוצר&lt;/label&gt;
+    &lt;input asp-for="Name" class="form-control" /&gt;
+    ...
+&lt;/form&gt;</pre>
+    <p>בדפדפן זה הופך ל-<code class="inline">&lt;input type="hidden" name="Id" value="5" /&gt;</code>. כששולחים את הטופס, ה-5 מגיע ל-<code class="inline">product.Id</code>, בדיוק כמו שדה רגיל.</p>
+    <div class="warning">
+        <strong>⚠️ נסתר זה לא סודי!</strong> כל אחד יכול ללחוץ <span class="keyboard">F12</span> ולשנות את הערך של שדה נסתר לפני השליחה, וכך גם את ה-Query String. לכן לא סומכים עליהם בשרת: לא שומרים בהם מחיר, סיסמה או "אני מנהל", ובודקים בשרת שלמשתמש מותר לעשות את מה שביקש.
+    </div>
+
+    <div class="explanation">
+        <strong>📝 בספר הלימוד:</strong> שם קוראים את הערכים ישירות מהבקשה: <code class="inline">Request.Form["Name"]</code> לשדה בטופס, ו-<code class="inline">Request.QueryString["sort"]</code> ל-Query String. גם ב-ASP.NET Core אפשר (<code class="inline">Request.Form["Name"]</code> ו-<code class="inline">Request.Query["sort"]</code>), אבל ב-MVC בדרך כלל לא צריך: פרמטר ב-Action, או אובייקט כמו <code class="inline">Product product</code>, מקבל את הערכים לבד.
+    </div>
+
     <!-- ===================== troubleshooting ===================== -->
     <div class="troubleshoot">
         <h3>🔧 אם זה לא עובד</h3>
@@ -142,6 +190,7 @@ public IActionResult Create(Product product)
         <h3>✏️ תרגיל</h3>
         <ol>
             <li>אם הוספתם במדריך 10 את התכונה <code class="inline">Stock</code> (מלאי), הוסיפו לה שדה בטופס.</li>
+            <li>הוסיפו לרשימת המוצרים קישור "מיון לפי שם" עם <code class="inline">asp-route-sort="name"</code>, וטפלו בו ב-Action.</li>
             <li>בנו טופס "צור קשר" חדש: מודל <code class="inline">ContactMessage</code> עם שם, אימייל והודעה, Controller ששומר את ההודעות ברשימה <code class="inline">static</code>, ועמוד שמציג את כל ההודעות שהתקבלו.</li>
         </ol>
     </div>
@@ -153,9 +202,11 @@ public IActionResult Create(Product product)
             <li><code class="inline">asp-for</code> מחבר כל שדה ל-Property במודל, ו-ASP.NET בונה מהטופס אובייקט מוכן.</li>
             <li>על כל POST שמים <code class="inline">[ValidateAntiForgeryToken]</code>, והטופס מוסיף את ההגנה לבד.</li>
             <li>אחרי שמירה עושים <code class="inline">RedirectToAction</code>, כדי שרענון לא ישלח את הטופס שוב.</li>
+            <li>Query String (<code class="inline">?sort=price</code>) מגיע ל-Action כפרמטר באותו שם. טופס GET שולח את השדות בכתובת, וטופס POST בתוך הבקשה.</li>
+            <li>שדה נסתר (<code class="inline">type="hidden"</code>) נשלח עם הטופס בלי שרואים אותו. הוא לא סודי, ולכן לא סומכים עליו בשרת.</li>
         </ul>
     </div>
 </main>
-<script src="../assets/site.js?v=395bbc81"></script>
+<script src="../assets/site.js?v=b91f3f2f"></script>
 </body>
 </html>

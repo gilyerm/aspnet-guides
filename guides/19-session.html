@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מדריך 19: Session, ‏Application ועוגיות</title>
+    <script src="../assets/theme-init.js?v=ac928c4e"></script>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="../assets/style.css?v=4b1dc446">
+</head>
+<body data-guide="19-session">
+<main>
+    <h1>מדריך 19: Session, ‏Application ועוגיות</h1>
+    <div class="subtitle">איך האתר זוכר מבקרים בין עמוד לעמוד, למרות שהשרת שוכח כל בקשה</div>
+
+    <div class="explanation">
+        <strong>💡 על מה המדריך הזה?</strong> במדריך 4 ראינו שהשרת <a href="04-how-mvc-works.html#stateless">לא זוכר</a> כלום בין בקשה לבקשה. אבל אתרים כן זוכרים: מה בעגלה, כמה פעמים נכנסתם, איזה צבע בחרתם. במדריך הזה נכיר שלוש דרכים לזכור: <strong>Session</strong> (לכל מבקר בנפרד), <strong>Application</strong> (משותף לכולם) ו<strong>עוגיות</strong> (נשמרות בדפדפן).
+        <br><br>
+        <strong>מה צריך לפני:</strong> מדריך 7 (עמודים חדשים) ומדריך 11 (טפסים). כל הדוגמאות כאן עובדות בכל פרויקט, גם בלי מסד נתונים.
+    </div>
+
+    <!-- ===================== 1 ===================== -->
+    <h2 id="session">1. Session: זיכרון לכל מבקר</h2>
+    <div class="concept">
+        <span class="concept-title">📖 מושג: Session</span>
+        "מגירה" קטנה בשרת, <strong>לכל מבקר בנפרד</strong>. מה ששמים בה נשאר כל עוד המבקר גולש באתר.
+        <span class="example">דוגמה: דנה ויוסי נכנסים לאתר באותו זמן. לכל אחד יש מגירה משלו: מה שדנה שמה בעגלה, יוסי לא רואה.</span>
+    </div>
+    <div class="explanation"><strong>💡 איך השרת יודע מי זה מי?</strong> בכניסה הראשונה השרת שולח לדפדפן עוגייה עם מספר מזהה (סעיף 4). הדפדפן מחזיר אותה בכל בקשה, ולפיה השרת פותח את המגירה הנכונה. המידע עצמו נשאר בשרת.</div>
+
+    <h3 id="enable">מפעילים Session</h3>
+    <p>ב-<code class="inline">Program.cs</code> שני שינויים:</p>
+    <ul class="step-list">
+        <li>לפני השורה <code class="inline">var app = builder.Build();</code>, הוסיפו:
+<pre class="code-block">builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession();</pre>
+        </li>
+        <li>אחרי השורה <code class="inline">app.UseRouting();</code>, הוסיפו:
+<pre class="code-block">app.UseSession();</pre>
+        </li>
+    </ul>
+
+    <h3 id="counter">דוגמה: מונה ביקורים אישי</h3>
+    <p>ב-<code class="inline">HomeController</code>, הוסיפו Action:</p>
+<pre class="code-block">public IActionResult Counter()
+{
+    // קוראים מהמגירה. אם עוד אין שם כלום, מתחילים מ-0
+    int visits = HttpContext.Session.GetInt32("Visits") ?? 0;
+
+    visits++;
+
+    // שומרים בחזרה במגירה
+    HttpContext.Session.SetInt32("Visits", visits);
+
+    ViewBag.Visits = visits;
+    return View();
+}</pre>
+    <p>וצרו לו View (קליק ימני על <code class="inline">Counter</code> ← Add View ← Razor View - Empty):</p>
+<pre class="code-block" data-preview>&lt;h1&gt;מונה ביקורים&lt;/h1&gt;
+&lt;p&gt;נכנסת לעמוד הזה @ViewBag.Visits פעמים.&lt;/p&gt;</pre><template class="code-sample"><h1>מונה ביקורים</h1><p>נכנסת לעמוד הזה 3 פעמים.</p></template>
+    <div class="checkpoint">היכנסו ל-<code class="inline">/Home/Counter</code> ורעננו כמה פעמים: המספר עולה. עכשיו פתחו חלון InPrivate (<span class="keyboard">Ctrl+Shift+N</span>) באותה כתובת: שם המונה מתחיל מ-1, כי זה "מבקר אחר" עם מגירה אחרת.</div>
+
+    <h3 id="session-methods">כל הפעולות</h3>
+    <table class="simple">
+        <tr><th>מה כותבים</th><th>מה זה עושה</th></tr>
+        <tr><td><code class="inline">HttpContext.Session.SetString("Name", "דנה");</code></td><td>שומר טקסט</td></tr>
+        <tr><td><code class="inline">HttpContext.Session.GetString("Name")</code></td><td>קורא טקסט (או <code class="inline">null</code> אם אין)</td></tr>
+        <tr><td><code class="inline">HttpContext.Session.SetInt32("Visits", 5);</code></td><td>שומר מספר שלם</td></tr>
+        <tr><td><code class="inline">HttpContext.Session.GetInt32("Visits")</code></td><td>קורא מספר (או <code class="inline">null</code> אם אין)</td></tr>
+        <tr><td><code class="inline">HttpContext.Session.Remove("Name");</code></td><td>מוחק ערך אחד</td></tr>
+        <tr><td><code class="inline">HttpContext.Session.Clear();</code></td><td>מרוקן את כל המגירה</td></tr>
+    </table>
+    <p class="change-note">ב-View כותבים <code class="inline">Context.Session.GetString("Name")</code> (בלי ה-Http). כדי לשמור רשימה, הופכים אותה לטקסט JSON, כמו בעגלת הקניות (<a href="adv-e-cart.html">מתקדם ה</a>).</p>
+
+    <div class="warning">
+        <strong>⚠️ כמה זמן זה נשמר?</strong> ה-Session נמחק אחרי כ-20 דקות בלי פעילות, כשסוגרים את הדפדפן, או כשעוצרים את האתר ב-Visual Studio. לכן הוא מתאים לדברים זמניים. מה שצריך לשמור לתמיד הולך למסד הנתונים.
+    </div>
+    <div class="warning">
+        <strong>⚠️ במחשב משותף:</strong> Session לא מתרוקן לבד כשמשתמש מתנתק. אם דנה התנתקה ויוסי התחבר באותו דפדפן, הוא יראה את מה שדנה שמרה. לכן ב-Logout מוסיפים <code class="inline">HttpContext.Session.Clear();</code> (איפה: <a href="18-login.html#logout">מדריך 18</a>).
+    </div>
+
+    <!-- ===================== 2 ===================== -->
+    <h2 id="application">2. Application: זיכרון משותף לכל המבקרים</h2>
+    <div class="concept">
+        <span class="concept-title">📖 מושג: Application</span>
+        מידע שנשמר בשרת <strong>פעם אחת לכל האתר</strong>, וכל המבקרים רואים ומשנים את אותו ערך.
+        <span class="example">דוגמה: מונה "כמה ביקורים היו באתר בסך הכול". דנה נכנסת, המונה עולה. יוסי נכנס, הוא עולה שוב, ושניהם רואים את אותו מספר.</span>
+    </div>
+    <p>ב-ASP.NET Core עושים את זה עם משתנה <code class="inline">static</code>: משתנה ששייך למחלקה עצמה, ולא נוצר מחדש בכל בקשה. ב-<code class="inline">HomeController</code>, נשדרג את המונה:</p>
+<pre class="code-block">// בראש המחלקה, מחוץ ל-Actions: משותף לכולם
+private static int totalVisits = 0;
+
+public IActionResult Counter()
+{
+    int visits = HttpContext.Session.GetInt32("Visits") ?? 0;
+    visits++;
+    HttpContext.Session.SetInt32("Visits", visits);
+
+    totalVisits++;
+
+    ViewBag.Visits = visits;
+    ViewBag.TotalVisits = totalVisits;
+    return View();
+}</pre>
+    <p>וב-View הוסיפו שורה:</p>
+<pre class="code-block">&lt;p&gt;בסך הכול היו באתר @ViewBag.TotalVisits ביקורים.&lt;/p&gt;</pre>
+    <div class="checkpoint">רעננו בחלון הרגיל ובחלון ה-InPrivate לסירוגין. המונה האישי שונה בכל חלון, אבל המונה הכללי עולה בשניהם יחד.</div>
+
+    <h3 id="chat">דוגמה: צ'אט קטן</h3>
+    <p>הדוגמה הקלאסית ל-Application: כל ההודעות משותפות לכל המבקרים. צרו <code class="inline">ChatController</code> (<a href="07-new-pages.html#new-controller">מדריך 7</a>):</p>
+<pre class="code-block">public class ChatController : Controller
+{
+    // ההודעות של כל המבקרים, משותפות לכולם
+    private static List&lt;string&gt; messages = new List&lt;string&gt;();
+
+    public IActionResult Index()
+    {
+        return View(messages);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Send(string name, string text)
+    {
+        if (!string.IsNullOrWhiteSpace(text))
+        {
+            messages.Add(name + ": " + text);
+        }
+        return RedirectToAction("Index");
+    }
+}</pre>
+    <p>וה-View שלו, <code class="inline">Views/Chat/Index.cshtml</code>:</p>
+<pre class="code-block" data-preview>@model List&lt;string&gt;
+
+&lt;h1&gt;צ'אט&lt;/h1&gt;
+
+&lt;ul class="list-group mb-3"&gt;
+    @foreach (var message in Model)
+    {
+        &lt;li class="list-group-item"&gt;@message&lt;/li&gt;
+    }
+&lt;/ul&gt;
+
+&lt;form asp-action="Send" method="post" class="d-flex gap-2"&gt;
+    &lt;input name="name" placeholder="שם" class="form-control w-25" /&gt;
+    &lt;input name="text" placeholder="הודעה" class="form-control" /&gt;
+    &lt;button type="submit" class="btn btn-primary"&gt;שליחה&lt;/button&gt;
+&lt;/form&gt;</pre><template class="code-sample"><h1>צ'אט</h1><ul class="list-group mb-3"><li class="list-group-item">דנה: מישהו סיים את התרגיל?</li><li class="list-group-item">יוסי: כמעט!</li></ul><form class="d-flex gap-2" onsubmit="return false"><input placeholder="שם" class="form-control w-25"><input placeholder="הודעה" class="form-control"><button class="btn btn-primary">שליחה</button></form></template>
+    <div class="checkpoint">שלחו הודעה מהחלון הרגיל, ורעננו את חלון ה-InPrivate: ההודעה מופיעה גם שם.</div>
+    <div class="warning"><strong>⚠️ Application נמחק כשהשרת נעצר.</strong> כשעוצרים את האתר ב-Visual Studio, כל ההודעות והמונים מתאפסים. לשמירה לתמיד צריך מסד נתונים.</div>
+    <div class="explanation"><strong>📝 בספר הלימוד:</strong> שם כותבים <code class="inline">Application["Visits"]</code> ו-<code class="inline">Session["Name"]</code>. ב-ASP.NET Core אין <code class="inline">Application</code>, ומשתנה <code class="inline">static</code> עושה את אותה עבודה. במקום <code class="inline">Session["Name"]</code> כותבים <code class="inline">HttpContext.Session.GetString("Name")</code>.</div>
+
+    <!-- ===================== 3 ===================== -->
+    <h2 id="cookies">3. עוגיות (Cookies)</h2>
+    <div class="concept">
+        <span class="concept-title">📖 מושג: עוגייה</span>
+        פיסת מידע קטנה (שם וערך) שהשרת מבקש מהדפדפן לשמור. מעכשיו, <strong>הדפדפן שולח אותה בחזרה בכל בקשה</strong> לאותו אתר. בניגוד ל-Session, העוגייה נשמרת אצל המשתמש, ויכולה להישאר גם אחרי שסוגרים את הדפדפן.
+        <span class="example">דוגמה: "זכור אותי" בהתחברות, או אתר שזוכר שבחרתם עברית.</span>
+    </div>
+    <p>דוגמה: האתר זוכר את השם של המבקר גם מחר. ב-<code class="inline">HomeController</code>:</p>
+<pre class="code-block">public IActionResult Welcome()
+{
+    // קריאה: הדפדפן שלח את העוגייה עם הבקשה
+    ViewBag.Name = Request.Cookies["VisitorName"];
+    return View();
+}
+
+[HttpPost]
+[ValidateAntiForgeryToken]
+public IActionResult Welcome(string name)
+{
+    // כתיבה: מבקשים מהדפדפן לשמור את העוגייה ל-30 יום
+    Response.Cookies.Append("VisitorName", name, new CookieOptions
+    {
+        Expires = DateTimeOffset.Now.AddDays(30)
+    });
+    return RedirectToAction("Welcome");
+}</pre>
+    <p>וה-View, <code class="inline">Views/Home/Welcome.cshtml</code>:</p>
+<pre class="code-block" data-preview>@if (ViewBag.Name != null)
+{
+    &lt;h1&gt;ברוכים השבים, @ViewBag.Name!&lt;/h1&gt;
+}
+else
+{
+    &lt;form asp-action="Welcome" method="post"&gt;
+        &lt;label class="form-label"&gt;איך קוראים לך?&lt;/label&gt;
+        &lt;input name="name" class="form-control mb-2" /&gt;
+        &lt;button type="submit" class="btn btn-primary"&gt;שמירה&lt;/button&gt;
+    &lt;/form&gt;
+}</pre><template class="code-sample"><h1>ברוכים השבים, דנה!</h1><hr><p class="text-muted small mb-1">ובפעם הראשונה:</p><label class="form-label">איך קוראים לך?</label><input class="form-control mb-2"><button class="btn btn-primary">שמירה</button></template>
+    <div class="checkpoint">כתבו שם ושמרו. עכשיו עצרו את האתר, הריצו שוב והיכנסו ל-<code class="inline">/Home/Welcome</code>: האתר עדיין זוכר אתכם, כי העוגייה שמורה בדפדפן.</div>
+    <table class="simple">
+        <tr><th>מה כותבים</th><th>מה זה עושה</th></tr>
+        <tr><td><code class="inline">Response.Cookies.Append("Name", "ערך");</code></td><td>שומר עוגייה (בלי Expires: עד סגירת הדפדפן)</td></tr>
+        <tr><td><code class="inline">Request.Cookies["Name"]</code></td><td>קורא עוגייה (או <code class="inline">null</code> אם אין)</td></tr>
+        <tr><td><code class="inline">Response.Cookies.Delete("Name");</code></td><td>מוחק עוגייה</td></tr>
+    </table>
+    <p class="change-note">שימו לב: כותבים ב-<code class="inline">Response</code> (התשובה, "תשמור את זה"), וקוראים מ-<code class="inline">Request</code> (הבקשה, "הנה מה ששמרת").</p>
+
+    <h3 id="see-cookies">רואים את העוגיות בדפדפן</h3>
+    <p>לחצו <span class="keyboard">F12</span> ← לשונית <strong>Application</strong> ← בצד <strong>Cookies</strong> ← הכתובת של האתר. תמצאו שם:</p>
+    <ul>
+        <li><code class="inline">VisitorName</code>: העוגייה שלנו.</li>
+        <li><code class="inline">.AspNetCore.Session</code>: המספר המזהה של ה-Session. רק המספר, המידע עצמו בשרת.</li>
+        <li><code class="inline">.AspNetCore.Identity.Application</code>: מופיעה אחרי התחברות. כך האתר יודע שאתם מחוברים, בכל בקשה מחדש.</li>
+    </ul>
+    <div class="warning"><strong>⚠️ עוגייה היא לא כספת.</strong> המשתמש יכול לראות, לשנות ולמחוק את העוגיות שלו ב-F12. לכן לא שומרים בעוגייה סיסמה, מחיר או "אני מנהל". את ההתחברות עצמה Identity שומר בעוגייה מוצפנת, שאי אפשר לזייף.</div>
+
+    <!-- ===================== 4 ===================== -->
+    <h2 id="compare">4. איפה שומרים מה?</h2>
+    <table class="simple">
+        <tr><th>דרך</th><th>איפה המידע</th><th>של מי</th><th>כמה זמן</th><th>מתאים ל...</th></tr>
+        <tr><td>שדה נסתר / Query String</td><td>בטופס או בכתובת</td><td>בקשה אחת</td><td>עד הבקשה הבאה</td><td>איזה מוצר עורכים, מיון (<a href="11-forms.html#query-string">מדריך 11</a>)</td></tr>
+        <tr><td><strong>Session</strong></td><td>בשרת</td><td>מבקר אחד</td><td>עד 20 דקות בלי פעילות</td><td>עגלה של אורח, שלב בטופס</td></tr>
+        <tr><td><strong>Application</strong> (static)</td><td>בשרת</td><td>כולם יחד</td><td>עד שהשרת נעצר</td><td>מונה כללי, צ'אט</td></tr>
+        <tr><td><strong>עוגייה</strong></td><td>בדפדפן</td><td>מבקר אחד</td><td>כמה שקובעים</td><td>העדפות, "זכור אותי"</td></tr>
+        <tr><td>TempData</td><td>בעוגייה</td><td>מבקר אחד</td><td>עמוד אחד</td><td>הודעת "נשמר!" (<a href="snippets.html#saved-message">קטעי קוד</a>)</td></tr>
+        <tr><td>מסד נתונים</td><td>בשרת</td><td>לפי מה שבונים</td><td>לתמיד</td><td>מוצרים, הזמנות, משתמשים (<a href="13-database.html">מדריך 13</a>)</td></tr>
+    </table>
+
+    <!-- ===================== troubleshooting ===================== -->
+    <div class="troubleshoot">
+        <h3>🔧 אם זה לא עובד</h3>
+        <ul>
+            <li><strong>"Session has not been configured for this application":</strong> חסר <code class="inline">AddSession</code> או <code class="inline">app.UseSession()</code> ב-<code class="inline">Program.cs</code> (סעיף 1).</li>
+            <li><strong>"Unable to resolve service for type IDistributedCache":</strong> חסרה השורה <code class="inline">builder.Services.AddDistributedMemoryCache();</code>.</li>
+            <li><strong>המונה תמיד 1:</strong> בדקו ש-<code class="inline">app.UseSession()</code> נמצא <strong>אחרי</strong> <code class="inline">app.UseRouting()</code>, ושאתם שומרים עם <code class="inline">SetInt32</code> אחרי שהגדלתם את המספר.</li>
+            <li><strong><code class="inline">GetInt32</code> מסומן באדום:</strong> שמו את הסמן עליו ולחצו <span class="keyboard">Ctrl+.</span> כדי להוסיף <code class="inline">using Microsoft.AspNetCore.Http;</code>.</li>
+            <li><strong>העוגייה לא נשמרת:</strong> בדקו שכתבתם <code class="inline">Response.Cookies.Append</code> (ולא Request), ושהפעולה עושה Redirect אחרי השמירה. העוגייה מגיעה לדפדפן רק עם התשובה, ונקראת רק בבקשה הבאה.</li>
+            <li><strong>הצ'אט התרוקן:</strong> זה צפוי אחרי שעוצרים ומריצים את האתר מחדש. Application נשמר רק כל עוד השרת רץ.</li>
+        </ul>
+    </div>
+
+    <div class="exercise">
+        <h3>✏️ תרגיל</h3>
+        <ol>
+            <li>הוסיפו למונה האישי כפתור "איפוס" שמוחק את <code class="inline">Visits</code> מה-Session.</li>
+            <li>שמרו בצ'אט גם את השעה של כל הודעה (רמז: <code class="inline">DateTime.Now.ToString("HH:mm")</code>).</li>
+            <li>הוסיפו לעמוד <code class="inline">Welcome</code> כפתור "זה לא אני", שמוחק את העוגייה.</li>
+            <li>מצאו ב-F12 את שלוש העוגיות מסעיף 3, ונסו למחוק את <code class="inline">.AspNetCore.Identity.Application</code>. מה קרה להתחברות?</li>
+        </ol>
+    </div>
+
+    <div class="summary">
+        <h3>📌 מה למדנו</h3>
+        <ul>
+            <li>השרת שוכח כל בקשה (Stateless), ולכן צריך דרכים לזכור.</li>
+            <li><strong>Session</strong>: מגירה בשרת לכל מבקר. מפעילים ב-<code class="inline">Program.cs</code>, ושומרים עם <code class="inline">SetString</code>/<code class="inline">SetInt32</code>.</li>
+            <li><strong>Application</strong>: משתנה <code class="inline">static</code> שמשותף לכל המבקרים, כמו מונה כללי או צ'אט.</li>
+            <li><strong>עוגייה</strong>: נשמרת בדפדפן. כותבים ב-<code class="inline">Response.Cookies</code> וקוראים מ-<code class="inline">Request.Cookies</code>.</li>
+            <li>המשתמש יכול לשנות עוגיות, שדות נסתרים ו-Query String, ולכן לא סומכים עליהם לדברים חשובים.</li>
+        </ul>
+    </div>
+</main>
+<script src="../assets/site.js?v=b91f3f2f"></script>
+</body>
+</html>

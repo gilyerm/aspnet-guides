@@ -8,7 +8,7 @@
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="../assets/style.css?v=57cc1e1c">
+    <link rel="stylesheet" href="../assets/style.css?v=4b1dc446">
 </head>
 <body data-guide="04-how-mvc-works">
 <main>
@@ -133,6 +133,107 @@
     </ul>
     <div class="checkpoint">העמוד מציג את השורה שהוספתם. עכשיו נסו כתובת שלא קיימת, למשל <code class="inline">/Home/Banana</code>. תקבלו שגיאה 404 ("העמוד לא נמצא"), כי ב-HomeController אין Action בשם Banana.</div>
 
+    <!-- ===================== 6 ===================== -->
+    <h2 id="network">6. איך הבקשה מגיעה לשרת: כתובות ופרוטוקולים</h2>
+    <p>עד עכשיו הלקוח והשרת היו על אותו מחשב. באתר אמיתי הם רחוקים, והבקשה עוברת דרך האינטרנט. בואו נראה מה קורה בדרך.</p>
+
+    <h3 id="url">מה יש בתוך כתובת (URL)</h3>
+    <div class="flow url-flow" dir="ltr">
+        <div class="step browser"><b>https://</b><span>פרוטוקול</span></div>
+        <div class="step"><b>www.myshop.co.il</b><span>שם השרת (דומיין)</span></div>
+        <div class="step"><b>:443</b><span>פורט (בדרך כלל מוסתר)</span></div>
+        <div class="step"><b>/Products/Details/5</b><span>נתיב: Controller, Action ו-id</span></div>
+        <div class="step"><b>?sort=price</b><span>Query String: מידע נוסף</span></div>
+    </div>
+    <table class="simple">
+        <tr><th>חלק</th><th>מה הוא אומר</th></tr>
+        <tr><td><strong>פרוטוקול</strong> (<code class="inline">https</code>)</td><td>באיזו "שפה" הדפדפן והשרת מדברים. ה-s בסוף אומר שהשיחה מוצפנת.</td></tr>
+        <tr><td><strong>דומיין</strong></td><td>השם של השרת. קל לזכור שם, אבל המחשבים מחפשים לפי מספר (כתובת IP).</td></tr>
+        <tr><td><strong>פורט</strong></td><td>"מספר הדלת" בשרת. ל-http הפורט הוא 80 ול-https הוא 443, ולכן לא צריך לכתוב אותו. אצלנו ב-localhost רואים פורט אחר, למשל <code class="inline">:7123</code>.</td></tr>
+        <tr><td><strong>נתיב</strong></td><td>איזה עמוד באתר. ב-MVC זה ה-Controller וה-Action (סעיף 3).</td></tr>
+        <tr><td><strong>Query String</strong></td><td>מידע נוסף שנשלח עם הבקשה, אחרי סימן שאלה. נלמד אותו ב<a href="11-forms.html#query-string">מדריך 11</a>.</td></tr>
+    </table>
+    <p class="change-note">URL הוא סוג של URI: מזהה של משאב ברשת, יחד עם הדרך להגיע אליו.</p>
+
+    <h3 id="protocols">הפרוטוקולים שבדרך</h3>
+    <div class="concept">
+        <span class="concept-title">📖 מושג: פרוטוקול</span>
+        מערכת כללים מוסכמת לשיחה בין מחשבים: מי מדבר ראשון, באיזה סדר ובאיזה פורמט.
+        <span class="example">דוגמה: כמו הכללים של שיחת טלפון. מי שעונה אומר "הלו", ואז המתקשר מציג את עצמו.</span>
+    </div>
+    <table class="simple">
+        <tr><th>פרוטוקול</th><th>התפקיד</th><th>בדואר רגיל</th></tr>
+        <tr><td><strong>IP</strong></td><td>לכל מחשב ברשת יש כתובת מספרית, למשל <code class="inline">142.250.75.14</code>, וההודעות נשלחות לפיה.</td><td>הכתובת על המעטפה</td></tr>
+        <tr><td><strong>DNS</strong></td><td>מתרגם שם (<code class="inline">www.google.com</code>) לכתובת IP.</td><td>ספר הטלפונים</td></tr>
+        <tr><td><strong>TCP</strong></td><td>מחלק את ההודעה לחבילות קטנות, ומוודא שכולן הגיעו ובסדר הנכון.</td><td>דואר רשום עם אישור מסירה</td></tr>
+        <tr><td><strong>HTTP / HTTPS</strong></td><td>הבקשה והתשובה של דפי אינטרנט (סעיף 7).</td><td>תוכן המכתב</td></tr>
+        <tr><td><strong>FTP</strong></td><td>העברת קבצים בין מחשבים, למשל העלאת אתר לשרת.</td><td>חבילה בדואר</td></tr>
+        <tr><td><strong>SMTP / IMAP</strong> (דואר)</td><td>שליחה וקבלה של אימייל.</td><td>תיבת הדואר</td></tr>
+    </table>
+
+    <p>מה קורה כשמקלידים <code class="inline">www.myshop.co.il</code> ולוחצים Enter:</p>
+    <div class="flow">
+        <div class="step browser"><b>1. DNS</b><span>"מה ה-IP של myshop?"</span></div>
+        <div class="arrow">←</div>
+        <div class="step"><b>2. TCP</b><span>פותחים חיבור לשרת, לפורט 443</span></div>
+        <div class="arrow">←</div>
+        <div class="step"><b>3. בקשת HTTP</b><span>GET ‏/</span></div>
+        <div class="arrow">←</div>
+        <div class="step"><b>4. השרת</b><span>מריץ Controller ו-View</span></div>
+        <div class="arrow">←</div>
+        <div class="step browser"><b>5. תשובת HTTP</b><span>הדפדפן מציג את ה-HTML</span></div>
+    </div>
+    <div class="checkpoint">נסו בעצמכם: פתחו את <strong>Command Prompt</strong> (חפשו <code class="inline">cmd</code> בתפריט התחל), הקלידו <code class="inline">ping www.google.com</code> ולחצו Enter. בשורה הראשונה מופיעה כתובת ה-IP ש-DNS מצא.</div>
+
+    <!-- ===================== 7 ===================== -->
+    <h2 id="http">7. בקשה ותשובה (HTTP)</h2>
+    <p>כל עמוד באתר הוא זוג: <strong>בקשה</strong> (Request) מהדפדפן ו<strong>תשובה</strong> (Response) מהשרת. בבקשה יש סוג (בעיקר GET או POST, נלמד אותם ב<a href="11-forms.html">מדריך 11</a>) וכתובת. בתשובה יש <strong>קוד מצב</strong> ותוכן, בדרך כלל HTML.</p>
+    <table class="simple">
+        <tr><th>קוד</th><th>פירוש</th><th>מתי רואים אותו</th></tr>
+        <tr><td><strong>200</strong> OK</td><td>הכול תקין, הנה העמוד.</td><td>כמעט תמיד</td></tr>
+        <tr><td><strong>302</strong> Found</td><td>"לך לכתובת אחרת".</td><td>אחרי <code class="inline">RedirectToAction</code> (<a href="07-new-pages.html#redirect">מדריך 7</a>)</td></tr>
+        <tr><td><strong>404</strong> Not Found</td><td>אין עמוד כזה.</td><td>טעות בכתובת, כמו ה-<code class="inline">/Home/Banana</code> מסעיף 5</td></tr>
+        <tr><td><strong>500</strong> Internal Server Error</td><td>הקוד בשרת קרס.</td><td>שגיאה ב-C# (<a href="tool-errors.html">קריאת שגיאות</a>)</td></tr>
+    </table>
+    <ul class="step-list">
+        <li>הריצו את האתר, ולחצו <span class="keyboard">F12</span> כדי לפתוח את כלי המפתחים. עברו ללשונית <strong>Network</strong>.</li>
+        <li>רעננו את העמוד (<span class="keyboard">F5</span>). כל שורה ברשימה היא בקשה אחת: העמוד עצמו, קובצי ה-CSS, ה-JS והתמונות.</li>
+        <li>לחצו על השורה הראשונה. ב-<strong>Headers</strong> תראו את ה-Request Method (GET) ואת ה-Status Code (200).</li>
+    </ul>
+    <div class="checkpoint">כמה בקשות נשלחו כדי להציג עמוד אחד? (רמז: הרבה יותר מאחת!)</div>
+
+    <div class="concept">
+        <span class="concept-title">📖 מושג: דף סטטי ודף דינמי</span>
+        <strong>דף סטטי</strong> הוא קובץ HTML מוכן, שנשלח כמו שהוא לכל מי שמבקש. <strong>דף דינמי</strong> נבנה בשרת מחדש בכל בקשה, ויכול להיות שונה לכל משתמש.
+        <span class="example">דוגמה: קובץ ב-<code class="inline">wwwroot</code> הוא סטטי. עמוד שמציג "שלום, דנה" ואת המוצרים ממסד הנתונים הוא דינמי, וזה מה ש-Controller ו-View עושים.</span>
+    </div>
+
+    <!-- ===================== 8 ===================== -->
+    <h2 id="stateless">8. השרת לא זוכר (Stateless)</h2>
+    <div class="concept">
+        <span class="concept-title">📖 מושג: Stateless (חסר מצב)</span>
+        HTTP הוא פרוטוקול <strong>חסר מצב</strong>: כל בקשה עומדת בפני עצמה. אחרי שהשרת שלח תשובה, הוא "שוכח" את הבקשה, ובבקשה הבאה הוא לא יודע שזה אותו מבקר.
+        <span class="example">דוגמה: כמו מוכר בדוכן שלא זוכר פרצופים. כל פעם שתבואו, הוא יתייחס אליכם כאל לקוח חדש, אלא אם תראו לו כרטיס מועדון.</span>
+    </div>
+    <p>הנה ההוכחה. משתנה רגיל בתוך Action מתחיל מאפס בכל בקשה:</p>
+<pre class="code-block">public IActionResult Counter()
+{
+    int visits = 0;
+    visits++;
+    ViewBag.Visits = visits;   // תמיד 1, בכל רענון
+    return View();
+}</pre>
+    <p>אז איך אתרים בכל זאת זוכרים דברים? ה"כרטיס מועדון" יכול להיות כמה דברים:</p>
+    <table class="simple">
+        <tr><th>איפה שומרים</th><th>מה זה</th><th>איפה לומדים</th></tr>
+        <tr><td><strong>שדה נסתר</strong> (hidden)</td><td>ערך שחוזר לשרת עם הטופס הבא</td><td><a href="11-forms.html#hidden">מדריך 11</a></td></tr>
+        <tr><td><strong>Query String</strong></td><td>ערך בכתובת, למשל <code class="inline">?page=2</code></td><td><a href="11-forms.html#query-string">מדריך 11</a></td></tr>
+        <tr><td><strong>עוגייה</strong> (Cookie)</td><td>פיסת מידע שהשרת שומר בדפדפן, והדפדפן מחזיר בכל בקשה</td><td><a href="19-session.html#cookies">מדריך 19</a></td></tr>
+        <tr><td><strong>Session</strong></td><td>זיכרון בשרת לכל מבקר בנפרד</td><td><a href="19-session.html">מדריך 19</a></td></tr>
+        <tr><td><strong>Application</strong></td><td>זיכרון בשרת, משותף לכל המבקרים</td><td><a href="19-session.html#application">מדריך 19</a></td></tr>
+        <tr><td><strong>מסד נתונים</strong></td><td>שמירה לתמיד</td><td><a href="13-database.html">מדריך 13</a></td></tr>
+    </table>
+
     <!-- ===================== troubleshooting ===================== -->
     <div class="troubleshoot">
         <h3>🔧 אם זה לא עובד</h3>
@@ -149,6 +250,9 @@
         <ol>
             <li>איזה קובץ View יוצג בכתובת <code class="inline">/Home</code>?</li>
             <li>בכתובת <code class="inline">/Products/Details/5</code>, מה שם ה-Controller, מה שם ה-Action, ומה ה-id?</li>
+            <li>בכתובת <code class="inline">https://www.myshop.co.il/Products?sort=price</code>, מה הפרוטוקול, מה הדומיין, מה הנתיב ומה ה-Query String?</li>
+            <li>מה יקרה בדפדפן אם שרת ה-DNS לא עובד, אבל האתר עצמו עובד?</li>
+            <li>למה ה-Action <code class="inline">Counter</code> מסעיף 8 תמיד מציג 1?</li>
             <li>אם תשנו את שם הקובץ <code class="inline">Privacy.cshtml</code> ל-<code class="inline">Privacy2.cshtml</code>, מה יקרה כשתיכנסו ל-<code class="inline">/Home/Privacy</code>? (אחרי שבדקתם, החזירו את השם המקורי!)</li>
         </ol>
     </div>
@@ -160,9 +264,12 @@
             <li>הכתובת <code class="inline">/Home/Privacy</code> מריצה את ה-Action בשם <code class="inline">Privacy</code> ב-<code class="inline">HomeController</code>.</li>
             <li><code class="inline">return View()</code> מציג את הקובץ <code class="inline">Views/שם-ה-Controller/שם-ה-Action.cshtml</code>.</li>
             <li>כתובת בלי Controller או Action מגיעה ל-Home ול-Index.</li>
+            <li>בדרך לשרת: DNS מתרגם שם ל-IP, ‏TCP מעביר את החבילות, ו-HTTP הוא הבקשה והתשובה עצמן.</li>
+            <li>לכל תשובה יש קוד מצב: 200 תקין, 302 הפניה, 404 לא נמצא, 500 שגיאה בשרת.</li>
+            <li>HTTP חסר מצב (Stateless): השרת שוכח כל בקשה. כדי לזכור משתמשים בשדה נסתר, Query String, עוגייה, Session, Application או מסד נתונים.</li>
         </ul>
     </div>
 </main>
-<script src="../assets/site.js?v=395bbc81"></script>
+<script src="../assets/site.js?v=b91f3f2f"></script>
 </body>
 </html>

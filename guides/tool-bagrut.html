@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>דרישות הבגרות</title>
+    <script src="../assets/theme-init.js?v=ac928c4e"></script>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="../assets/style.css?v=4b1dc446">
+</head>
+<body data-guide="tool-bagrut">
+<main class="bagrut">
+    <h1>🎓 דרישות הבגרות</h1>
+    <div class="subtitle">מבוא לתכנות בסביבת אינטרנט, מטלת ביצוע 899373: מה צריך לדעת, מה צריך לבנות, ואיפה באתר לומדים כל דבר</div>
+
+    <div class="bg-progress" aria-live="polite">
+        <div class="bg-progress-top">
+            <div><span class="bg-count">0</span><span class="bg-total"> / 51</span></div>
+            <div class="bg-progress-label">סימנתם <span class="bg-pct">0%</span> מהרשימה</div>
+            <button type="button" class="bg-reset">איפוס הסימונים</button>
+        </div>
+        <div class="bg-bar"><div class="bg-bar-fill"></div></div>
+        <p class="bg-note">הסימונים נשמרים בדפדפן הזה בלבד. במחשב אחר, או בחלון InPrivate, הרשימה תהיה ריקה.</p>
+    </div>
+
+    <!-- ===================== exam ===================== -->
+    <h2 id="exam">איך נבחנים</h2>
+    <div class="bg-facts">
+        <div class="bg-fact"><b>פרויקט</b><span>בונים אתר, ומציגים ומסבירים אותו לבוחן. אין מבחן כתוב.</span></div>
+        <div class="bg-fact"><b>90 שעות</b><span>60 שעות לימוד של החומר, ו-30 שעות פיתוח הפרויקט.</span></div>
+        <div class="bg-fact"><b>יחידה 3 מתוך 5</b><span>מטלת ביצוע פנימית (899373) במדעי המחשב.</span></div>
+    </div>
+    <div class="explanation"><strong>💡 שימו לב:</strong> תוכנית הלימודים הרשמית נכתבה לטכנולוגיה ישנה יותר (דפי aspx). כל נושא כאן מופיע גם בשמו מהספר, כדי שתזהו אותו. בפרטים של בית הספר שלכם (שפה, סביבה, מועדים) המורה קובע.</div>
+
+    <!-- ===================== rubric ===================== -->
+    <h2 id="rubric">על מה מקבלים ציון</h2>
+    <div class="bg-rubric" role="img" aria-label="תיק פרויקט 10, היקף ויעדים 35, שליטה בפרויקט 35, שינויים בזמן הבחינה 20">
+        <div class="seg s1" style="flex:10"><b>10</b></div>
+        <div class="seg s2" style="flex:35"><b>35</b></div>
+        <div class="seg s3" style="flex:35"><b>35</b></div>
+        <div class="seg s4" style="flex:20"><b>20</b></div>
+    </div>
+    <div class="bg-rubric-cards">
+        <div class="bg-rcard s1"><div class="pts">10</div><h3>תיק פרויקט</h3><p>מסודר, עם תיאור, הסבר הפתרון, מדריך למשתמש, סיכום אישי והקוד. <a href="#book">הרשימה המלאה</a></p></div>
+        <div class="bg-rcard s2"><div class="pts">35</div><h3>היקף ועמידה ביעדים</h3><p>הדרישות של תוכנית הלימודים (15), קוד נכון (10), מבנה שמתאים למטרה (10), ואיכות: סדר, יעילות וטיפול בשגיאות קלט (10). עדיף נושא אחד מורכב על הרבה דברים דומים.</p></div>
+        <div class="bg-rcard s3"><div class="pts">35</div><h3>שליטה בפרויקט ובחומר</h3><p>להסביר את הפרויקט וחלקיו ואיך פתרתם בעיות (20), ולהראות שאתם מבינים את החומר ואיך השתמשתם בו (15).</p></div>
+        <div class="bg-rcard s4"><div class="pts">20</div><h3>שינויים בזמן הבחינה</h3><p>הבוחן מבקש לשנות או להוסיף משהו, ואתם מסבירים את השלבים ומבצעים. <a href="#exam-day">איך מתכוננים</a></p></div>
+    </div>
+    <p class="change-note">ועוד עד 5 נקודות בונוס על הרחבות ועל תיק מיוחד. הציון לא עולה על 100.</p>
+
+    <!-- ===================== must ===================== -->
+    <h2 id="must">חובה בפרויקט</h2>
+    <ul class="req-list"><li class="req-item"><label><input type="checkbox" data-id="must-db"><span class="req-text">האתר שומר וקורא נתונים ממסד נתונים בצד השרת</span></label><a class="req-link" href="13-database.html">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="must-form"><span class="req-text">יש באתר טופס שהמשתמש ממלא, והמידע נשמר בשרת</span></label><a class="req-link" href="11-forms.html">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="must-js"><span class="req-text">יש בדיקה של הטופס ב-JavaScript לפני השליחה</span></label><a class="req-link" href="web-js.html#onsubmit">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="must-server-check"><span class="req-text">יש בדיקת קלט גם בשרת (אי אפשר לעקוף אותה)</span></label><a class="req-link" href="12-validation.html">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="must-design"><span class="req-text">האתר מעוצב ונראה טוב, גם בטלפון</span></label><a class="req-link" href="09-bootstrap.html">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="must-israel"><span class="req-text">הנושא של האתר ישראלי</span></label><a class="req-link" href="tool-planning.html">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="must-portfolio"><span class="req-text">שמרתי את התרגילים שעשיתי במהלך השנה (תיק עבודות)</span></label></li></ul>
+
+    <!-- ===================== topics ===================== -->
+    <h2 id="topics">החומר</h2>
+    <p>כל מה שבתוכנית הלימודים. הבוחן שואל בעיקר על מה שיש בפרויקט שלכם, אבל כדאי להכיר הכול.</p>
+    <h3 id="ch1">פרק 1: אינטרנט, HTML ו-CSS</h3><ul class="req-list"><li class="req-item"><label><input type="checkbox" data-id="c1-url"><span class="req-text">אני יודע/ת להסביר מה כל חלק בכתובת URL</span></label><a class="req-link" href="04-how-mvc-works.html#url">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="c1-protocols"><span class="req-text">אני יודע/ת מה התפקיד של HTTP, ‏DNS, ‏IP, ‏TCP, ‏FTP ודואר (SMTP)</span></label><a class="req-link" href="04-how-mvc-works.html#protocols">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="c1-tags"><span class="req-text">מבנה דף HTML ותגיות בסיסיות: html, head, body, p, div, span, br</span></label><a class="req-link" href="web-html.html#tags">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="c1-links"><span class="req-text">קישורים ותמונות (a, img)</span></label><a class="req-link" href="web-html.html#links">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="c1-tables"><span class="req-text">טבלאות (table, tr, td, th)</span></label><a class="req-link" href="web-html.html#tables">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="c1-forms"><span class="req-text">טפסים: text, ‏checkbox, ‏radio, ‏hidden, ‏submit, ‏reset ו-textarea</span></label><a class="req-link" href="web-html.html#forms">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="c1-getpost"><span class="req-text">שליחת טופס ב-GET וב-POST, ומה ההבדל</span></label><a class="req-link" href="web-html.html#get-post">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="c1-css"><span class="req-text">CSS בתוך התגית, בראש העמוד ובקובץ נפרד</span></label><a class="req-link" href="web-css.html#where-css">איפה לומדים</a></li></ul>
+    <h3 id="ch2">פרק 2: שרת, מסד נתונים ו-XML</h3><ul class="req-list"><li class="req-item"><label><input type="checkbox" data-id="c2-reqres"><span class="req-text">שרת ולקוח, בקשה (Request) ותשובה (Response), קודי מצב</span></label><a class="req-link" href="04-how-mvc-works.html#http">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="c2-static"><span class="req-text">ההבדל בין דף סטטי לדף דינמי</span></label><a class="req-link" href="04-how-mvc-works.html#http">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="c2-stateless"><span class="req-text">מה זה Stateless, ולמה השרת "שוכח"</span></label><a class="req-link" href="04-how-mvc-works.html#stateless">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="c2-hidden"><span class="req-text">שדה נסתר ו-Query String</span></label><a class="req-link" href="11-forms.html#hidden">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="c2-session"><span class="req-text">Session: זיכרון לכל מבקר</span></label><a class="req-link" href="19-session.html#session">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="c2-application"><span class="req-text">Application: מונה ביקורים או צ'אט משותף לכולם</span></label><a class="req-link" href="19-session.html#application">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="c2-cookies"><span class="req-text">עוגיות: כתיבה, קריאה ומחיקה</span></label><a class="req-link" href="19-session.html#cookies">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="c2-sql"><span class="req-text">SQL: ‏SELECT, ‏INSERT, ‏UPDATE ו-DELETE</span></label><a class="req-link" href="data-sql.html#select">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="c2-loop"><span class="req-text">שליפת טבלה בשרת ומעבר עליה בלולאה</span></label><a class="req-link" href="10-models.html#show-products">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="c2-update"><span class="req-text">עדכון נתונים בלחיצה על כפתור (POST)</span></label><a class="req-link" href="data-crud.html#journey">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="c2-adonet"><span class="req-text">הדרך של ספר הלימוד: SqlConnection ו-DataSet</span></label><a class="req-link" href="data-linq.html#adonet">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="c2-login"><span class="req-text">כניסה מאובטחת: איך סיסמה נשמרת (Hash)</span></label><a class="req-link" href="18-login.html#hash">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="c2-injection"><span class="req-text">מה זה SQL Injection ואיך מונעים אותו</span></label><a class="req-link" href="data-sql.html#injection">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="c2-xml"><span class="req-text">XML: אלמנטים, תכונות ו-Namespaces</span></label><a class="req-link" href="data-xml.html#xml">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="c2-xsd"><span class="req-text">XSD, ובדיקה של קובץ XML מולו</span></label><a class="req-link" href="data-xml.html#xsd">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="c2-xmlsave"><span class="req-text">קריאה ושמירה של קובץ XML ב-C#</span></label><a class="req-link" href="data-xml.html#in-project">איפה לומדים</a></li></ul>
+    <h3 id="ch3">פרק 3: JavaScript</h3><ul class="req-list"><li class="req-item"><label><input type="checkbox" data-id="c3-vars"><span class="req-text">משתנים, השמה ואופרטורים</span></label><a class="req-link" href="web-js.html#variables">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="c3-if"><span class="req-text">תנאים (if / else)</span></label><a class="req-link" href="web-js.html#strings-numbers">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="c3-loops"><span class="req-text">לולאות</span></label><a class="req-link" href="web-js.html#loops">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="c3-objects"><span class="req-text">אובייקטים: תכונות ופעולות, String ו-Number</span></label><a class="req-link" href="web-js.html#strings-numbers">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="c3-events"><span class="req-text">אירועים: onclick, ‏onmouseover, ‏onmouseout, ‏onsubmit</span></label><a class="req-link" href="web-js.html#mouseover">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="c3-formobj"><span class="req-text">בדיקת שדות: text, ‏radio, ‏checkbox, ‏select ו-textarea</span></label><a class="req-link" href="web-js.html#onsubmit">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="c3-return"><span class="req-text">פונקציה לבדיקת טופס עם return</span></label><a class="req-link" href="web-js.html#onsubmit">איפה לומדים</a></li></ul>
+
+    <!-- ===================== book ===================== -->
+    <h2 id="book">תיק הפרויקט</h2>
+    <ul class="req-list"><li class="req-item"><label><input type="checkbox" data-id="b-desc"><span class="req-text">תיאור הפרויקט: שם, תחום, מטרה, סביבת הפיתוח ולמי הוא מיועד (לפחות עמוד)</span></label></li><li class="req-item"><label><input type="checkbox" data-id="b-solution"><span class="req-text">הסבר על הפתרון: מבנה האתר, הטבלאות, העמודים והרשאות</span></label><a class="req-link" href="tool-planning.html">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="b-guide"><span class="req-text">מדריך למשתמש עם צילומי מסך</span></label></li><li class="req-item"><label><input type="checkbox" data-id="b-summary"><span class="req-text">סיכום אישי: מה למדתי, מה הייתי משנה ומה אפשר להוסיף</span></label></li><li class="req-item"><label><input type="checkbox" data-id="b-code"><span class="req-text">נספח: הקוד, עם הסבר על כל חלק</span></label></li><li class="req-item"><label><input type="checkbox" data-id="b-format"><span class="req-text">התיק מסודר, כרוך או כ-PDF, וזמין ביום הבחינה</span></label></li></ul>
+
+    <!-- ===================== exam day ===================== -->
+    <h2 id="exam-day">מתכוננים ליום הבחינה</h2>
+    <p>20 נקודות הן על שינויים שהבוחן מבקש בזמן הבחינה. השינויים צריכים להיות סבירים: למשל, לא יבקשו מכם לבנות את מסד הנתונים מחדש. הדרך להתכונן היא לתרגל שינויים קטנים בפרויקט שלכם:</p>
+    <ul class="req-list"><li class="req-item"><label><input type="checkbox" data-id="d-explain"><span class="req-text">אני יכול/ה להסביר כל קובץ שכתבתי: מה הוא עושה ולמה</span></label><a class="req-link" href="04-how-mvc-works.html">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="d-run"><span class="req-text">הפרויקט רץ על מחשב הבחינה, כולל מסד הנתונים (Update-Database)</span></label><a class="req-link" href="03-git-github.html#other-computer">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="d-field"><span class="req-text">תרגלתי: להוסיף שדה לטבלה ולטופס (Migration, מודל, View)</span></label><a class="req-link" href="13-database.html#migration">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="d-page"><span class="req-text">תרגלתי: להוסיף עמוד חדש וקישור בתפריט</span></label><a class="req-link" href="07-new-pages.html">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="d-validation"><span class="req-text">תרגלתי: להוסיף בדיקת קלט חדשה, ב-JS ובשרת</span></label><a class="req-link" href="12-validation.html#rules">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="d-query"><span class="req-text">תרגלתי: להוסיף סינון או מיון לרשימה</span></label><a class="req-link" href="adv-b-search.html">איפה לומדים</a></li><li class="req-item"><label><input type="checkbox" data-id="d-admin"><span class="req-text">תרגלתי: לחסום עמוד למנהל בלבד</span></label><a class="req-link" href="17-users.html#admin-role">איפה לומדים</a></li></ul>
+
+    <div class="bg-sources">
+        <h3>מקורות</h3>
+        <ul>
+            <li><a href="https://meyda.education.gov.il/files/CSIT/introduction-to-programming-in-web-environment.pdf" target="_blank">תוכנית הלימודים: מבוא לתכנות בסביבת האינטרנט</a> (משרד החינוך)</li>
+            <li><a href="https://meyda.education.gov.il/files/CSIT/899283_899373_20-07-2022.pdf" target="_blank">מפרט וקריטריונים להערכת מטלת הביצוע 899283/899373</a> (משרד החינוך)</li>
+            <li><a href="https://pop.education.gov.il/tchumey_daat/computer-science-software-engineering-cyber/high-school/pedagogy-of/high-school-theoretical-path/" target="_blank">מבנה ההיבחנות במדעי המחשב</a> (פורטל עובדי הוראה)</li>
+        </ul>
+    </div>
+</main>
+<script src="../assets/site.js?v=b91f3f2f"></script>
+<script>
+(function () {
+    var KEY = 'aspnet-guides-bagrut';
+    var state = {};
+    try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
+    var boxes = document.querySelectorAll('.req-item input[type=checkbox]');
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+    function update() {
+        var done = 0;
+        boxes.forEach(function (b) { b.closest('.req-item').classList.toggle('done', b.checked); if (b.checked) done++; });
+        var pct = Math.round(done * 100 / boxes.length);
+        document.querySelector('.bg-count').textContent = done;
+        document.querySelector('.bg-pct').textContent = pct + '%';
+        document.querySelector('.bg-bar-fill').style.width = pct + '%';
+    }
+    boxes.forEach(function (b) {
+        b.checked = !!state[b.dataset.id];
+        b.addEventListener('change', function () { state[b.dataset.id] = b.checked; save(); update(); });
+    });
+    document.querySelector('.bg-reset').addEventListener('click', function () {
+        if (!confirm('למחוק את כל הסימונים?')) return;
+        state = {}; save(); boxes.forEach(function (b) { b.checked = false; }); update();
+    });
+    update();
+})();
+</script>
+</body>
+</html>

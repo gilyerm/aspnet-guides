@@ -593,6 +593,9 @@ main summary { font-weight: 700; cursor: pointer; }
 .flow .step.browser { border-color: var(--blue); }
 .flow .step.browser b { color: var(--blue); }
 .flow[dir="ltr"] .step span { direction: rtl; display: block; }
+.flow.url-flow { gap: 0.25rem; }
+.flow.url-flow .step { flex: 0 1 auto; max-width: none; min-width: 0; padding: 0.5rem 0.6rem; }
+.flow.url-flow .step b { font-family: var(--mono); font-size: 0.95rem; white-space: nowrap; }
 
 /* =====================================================================
    תכנון, דוגמאות, ספריית קטעי קוד
@@ -612,13 +615,13 @@ main summary { font-weight: 700; cursor: pointer; }
    נסו בעצמכם
    ===================================================================== */
 /* צבעי העורך והדפדפן: בהיר כמו Visual Studio Light, כהה כמו Visual Studio Dark */
-.playground, .lab {
+.playground, .lab, .xmlcheck {
     --ed-bg: #FFFFFF; --ed-fg: #1F1F1F; --ed-tabs: #F3F3F3; --ed-tab-fg: #6F6F6F; --ed-line: #E5E5E5;
     --ed-caret: #000000; --ed-sel: #ADD6FF;
     --br-chrome: #E9E9EE; --br-url: #FFFFFF; --br-fg: #5E5A72;
     --con-bg: #FFFFFF; --con-fg: #1F1F1F; --con-line: #EEEEEE;
 }
-html[data-theme="dark"] .playground, html[data-theme="dark"] .lab {
+html[data-theme="dark"] .playground, html[data-theme="dark"] .lab, html[data-theme="dark"] .xmlcheck {
     --ed-bg: #1E1E1E; --ed-fg: #D4D4D4; --ed-tabs: #252526; --ed-tab-fg: #969696; --ed-line: #2D2D30;
     --ed-caret: #FFFFFF; --ed-sel: rgba(38, 79, 120, 0.85);
     --br-chrome: #2D2D30; --br-url: #1E1E1E; --br-fg: #A0A0A0;
@@ -914,3 +917,64 @@ html[data-theme="dark"] .vsmock-foot { border-color: #3F3F46; }
 html[data-theme="dark"] .vsmock-cap, html[data-theme="dark"] .vsmock-file small, html[data-theme="dark"] .vsmock-main label { color: #A0A0A0; }
 html[data-theme="dark"] .vsmock-nav .vsmock-hl { background: #094771; }
 @media (max-width: 560px) { .vsmock-split { flex-direction: column; } .vsmock-nav { flex-basis: auto; } }
+
+/* בודק XML קטן (data-xml) */
+.xmlcheck { border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin: 1rem 0 1.4rem; background: var(--surface, transparent); }
+.xmlcheck-title { font-weight: 700; margin-bottom: 8px; }
+.xmlcheck textarea { width: 100%; min-height: 150px; font-family: Consolas, "Cascadia Code", monospace; font-size: 14px; direction: ltr; text-align: left; padding: 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--ed-bg); color: var(--ed-fg); caret-color: var(--ed-caret); resize: vertical; }
+.xmlcheck .btn-run { margin-top: 8px; padding: 6px 18px; border-radius: 6px; border: 0; background: #5B2D90; color: #fff; font-weight: 700; cursor: pointer; }
+.xmlcheck-out { margin-top: 8px; font-weight: 600; }
+.xmlcheck-out.good { color: #107C10; }
+.xmlcheck-out.bad { color: #C42B1C; }
+html[data-theme="dark"] .xmlcheck-out.good { color: #6CCB5F; }
+html[data-theme="dark"] .xmlcheck-out.bad { color: #FF8A80; }
+
+/* =====================================================================
+   דרישות הבגרות (tool-bagrut)
+   ===================================================================== */
+.bagrut { --s1: #9B7BC4; --s2: #68217A; --s3: #007ACC; --s4: #C98A00; }
+html[data-theme="dark"] .bagrut { --s1: #8E74B8; --s2: #A35BB5; --s3: #3794FF; --s4: #D9A520; }
+.bg-progress { background: var(--page); border: 1px solid var(--line-strong); border-radius: 10px; padding: 0.9rem 1.1rem 0.7rem; margin: 0 0 2rem; box-shadow: var(--shadow); }
+.bg-progress-top { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.bg-count { font-size: 2.2rem; font-weight: 800; color: var(--purple); font-variant-numeric: tabular-nums; }
+.bg-total { font-size: 1.1rem; color: var(--muted); font-weight: 600; }
+.bg-progress-label { color: var(--muted); flex: 1; }
+.bg-reset { background: none; border: 1px solid var(--line-strong); color: var(--muted); border-radius: 6px; padding: 4px 12px; cursor: pointer; font: inherit; font-size: 0.9rem; }
+.bg-reset:hover { color: var(--ink); border-color: var(--ink); }
+.bg-bar { height: 10px; background: var(--page-2); border-radius: 99px; overflow: hidden; margin-top: 0.5rem; }
+.bg-bar-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--purple), var(--s3)); border-radius: 99px; transition: width .35s ease; }
+.bg-note { font-size: 0.85rem; color: var(--muted); margin: 0.5rem 0 0; }
+.bg-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.8rem; margin: 0.5rem 0 1rem; }
+.bg-fact { border: 1px solid var(--line); border-top: 4px solid var(--purple); border-radius: 8px; padding: 0.8rem 1rem; background: var(--page); }
+.bg-fact b { display: block; font-size: 1.35rem; color: var(--ink); margin-bottom: 0.2rem; }
+.bg-fact span { color: var(--muted); font-size: 0.95rem; }
+.bg-rubric { display: flex; height: 44px; border-radius: 8px; overflow: hidden; margin: 0.6rem 0 1rem; }
+.bg-rubric .seg { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.05rem; }
+.bg-rubric .s1, .bg-rcard.s1 .pts { background: var(--s1); }
+.bg-rubric .s2, .bg-rcard.s2 .pts { background: var(--s2); }
+.bg-rubric .s3, .bg-rcard.s3 .pts { background: var(--s3); }
+.bg-rubric .s4, .bg-rcard.s4 .pts { background: var(--s4); }
+.bg-rubric-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+@media (max-width: 640px) { .bg-rubric-cards { grid-template-columns: 1fr; } }
+.bg-rcard { border: 1px solid var(--line); border-radius: 8px; padding: 0.9rem 1rem; background: var(--page); position: relative; }
+.bg-rcard .pts { position: absolute; top: 0.8rem; left: 0.8rem; color: #fff; font-weight: 800; border-radius: 6px; min-width: 2.2rem; text-align: center; padding: 2px 6px; }
+.bg-rcard h3 { margin: 0 0 0.4rem; font-size: 1.05rem; padding-left: 2.8rem; }
+.bg-rcard p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+.req-list { list-style: none; padding: 0; margin: 0.4rem 0 1.4rem; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.req-item { display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.9rem; border-bottom: 1px solid var(--line); background: var(--page); transition: background .15s; }
+.req-item:last-child { border-bottom: 0; }
+.req-item:hover { background: var(--page-2); }
+.req-item label { display: flex; align-items: flex-start; gap: 0.65rem; flex: 1; cursor: pointer; margin: 0; }
+.req-item input { width: 1.2rem; height: 1.2rem; margin-top: 0.2rem; accent-color: var(--ok); flex: 0 0 auto; cursor: pointer; }
+.req-item.done { background: var(--ok-soft); }
+.req-item.done .req-text { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--ok); }
+.req-link { flex: 0 0 auto; font-size: 0.88rem; white-space: nowrap; }
+.req-link::after { content: " ←"; }
+.bg-sources { margin-top: 2.5rem; font-size: 0.9rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1rem; }
+.bg-sources h3 { font-size: 1rem; }
+@media (max-width: 560px) {
+    .req-item { flex-wrap: wrap; }
+    .req-link { margin-right: 1.85rem; }
+    .bg-rubric .seg b { font-size: 0.9rem; }
+}
+@media (prefers-reduced-motion: reduce) { .bg-bar-fill, .req-item { transition: none; } }

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מדריך 18: התחברות והרשמה</title>
+    <script src="../assets/theme-init.js?v=ac928c4e"></script>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="../assets/style.css?v=4b1dc446">
+</head>
+<body data-guide="18-login">
+<main>
+    <h1>מדריך 18: התחברות והרשמה</h1>
+    <div class="subtitle">מה כבר יש באתר, איך הסיסמה נשמרת, ואיך משנים את העמודים כך שיתאימו לאתר שלכם</div>
+
+    <div class="explanation">
+        <strong>💡 על מה המדריך הזה?</strong> מהיום הראשון יש באתר הרשמה והתחברות (בזכות Individual Accounts במדריך 1). אבל העמודים באנגלית, הסיסמה חייבת להיות מסובכת, ואחרי ההרשמה מופיע קישור מוזר לאישור החשבון. במדריך הזה נבין מה קיבלנו, ונשנה אותו כך שיתאים לאתר שלכם.
+        <br><br>
+        <strong>מה צריך לפני:</strong> פרויקט עם Individual Accounts (מדריך 1). כדאי לעשות קודם את מדריך 17.
+    </div>
+
+    <!-- ===================== 1 ===================== -->
+    <h2 id="what-you-have">1. מה כבר יש באתר</h2>
+    <table class="simple">
+        <tr><th>עמוד</th><th>כתובת</th><th>מה הוא עושה</th></tr>
+        <tr><td>הרשמה</td><td><code class="inline">/Identity/Account/Register</code></td><td>יוצר משתמש חדש עם אימייל וסיסמה</td></tr>
+        <tr><td>התחברות</td><td><code class="inline">/Identity/Account/Login</code></td><td>בודק אימייל וסיסמה, ומחבר</td></tr>
+        <tr><td>התנתקות</td><td><code class="inline">/Identity/Account/Logout</code></td><td>מנתק</td></tr>
+        <tr><td>החשבון שלי</td><td><code class="inline">/Identity/Account/Manage</code></td><td>שינוי סיסמה, טלפון ופרטים</td></tr>
+    </table>
+    <p>ומאחורי הקלעים:</p>
+    <ul>
+        <li><strong>הקישורים בתפריט</strong> (Register, Login, Hello...) נמצאים בקובץ <code class="inline">Views/Shared/_LoginPartial.cshtml</code> (<a href="06-layout.html">מדריך 6</a>). זה View רגיל, ואפשר לתרגם אותו כבר עכשיו.</li>
+        <li><strong>המשתמשים</strong> שמורים בטבלה <code class="inline">AspNetUsers</code> במסד הנתונים (<a href="02-visual-studio.html#view-database">מדריך 2, סעיף 7</a>).</li>
+        <li><strong>האתר זוכר שהתחברתם</strong> בעזרת עוגייה מוצפנת שנשמרת בדפדפן (<a href="19-session.html#see-cookies">מדריך 19</a>).</li>
+    </ul>
+
+    <!-- ===================== 2 ===================== -->
+    <h2 id="settings">2. אישור חשבון וחוקי הסיסמה</h2>
+    <p>שני דברים מציקים בזמן פיתוח:</p>
+    <ul>
+        <li><strong>אחרי הרשמה מופיע "Click here to confirm your account".</strong> באתר אמיתי האתר שולח מייל עם קישור כזה, כדי לוודא שהאימייל שלכם. אצלנו אין שליחת מיילים, אז הקישור מוצג על המסך. ההגדרה שאחראית לזה היא <code class="inline">RequireConfirmedAccount</code>.</li>
+        <li><strong>הסיסמה חייבת להיות מסובכת:</strong> לפחות 6 תווים, ספרה, אות גדולה, אות קטנה וסימן (כמו <code class="inline">!</code>). נוח לבדיקות לאפשר סיסמה פשוטה יותר.</li>
+    </ul>
+    <p>ב-<code class="inline">Program.cs</code>, מצאו את השורה שמתחילה ב-<code class="inline">builder.Services.AddDefaultIdentity</code>, והחליפו את החלק שבתוך הסוגריים:</p>
+<pre class="code-block">builder.Services.AddDefaultIdentity&lt;IdentityUser&gt;(options =&gt;
+{
+    // נכנסים מיד אחרי ההרשמה, בלי אישור במייל
+    options.SignIn.RequireConfirmedAccount = <span class="change">false</span>;
+
+    // סיסמה פשוטה: 4 תווים לפחות, בלי דרישות נוספות
+    options.Password.RequiredLength = <span class="change">4</span>;
+    options.Password.RequireDigit = false;
+    options.Password.RequireUppercase = false;
+    options.Password.RequireLowercase = false;
+    options.Password.RequireNonAlphanumeric = false;
+})
+    .AddRoles&lt;IdentityRole&gt;()
+    .AddEntityFrameworkStores&lt;ApplicationDbContext&gt;();</pre>
+    <p class="change-note">השורה <code class="inline">.AddRoles</code> קיימת רק אם עשיתם את <a href="17-users.html#admin-role">מדריך 17, סעיף 4</a>. אם לא, השמיטו אותה. ואם עשיתם את <a href="adv-c-identity.html">מתקדם ג</a>, השאירו <code class="inline">ApplicationUser</code> במקום <code class="inline">IdentityUser</code>.</p>
+    <div class="checkpoint">הירשמו עם משתמש חדש וסיסמה <code class="inline">1234</code>. ההרשמה עוברת, ואתם מחוברים מיד.</div>
+    <div class="warning"><strong>⚠️ באתר אמיתי</strong> משאירים סיסמה חזקה ואישור במייל. ההגדרות הפשוטות הן לנוחות בזמן הפיתוח.</div>
+
+    <h3 id="hash">איך הסיסמה נשמרת? (Hash)</h3>
+    <p>פתחו את הטבלה <code class="inline">AspNetUsers</code> ומצאו את העמודה <code class="inline">PasswordHash</code>. במקום <code class="inline">1234</code> תמצאו משהו כמו <code class="inline">AQAAAAIAAYagAAAAE...</code>.</p>
+    <div class="concept">
+        <span class="concept-title">📖 מושג: Hash (גיבוב)</span>
+        חישוב שהופך טקסט ל"טביעת אצבע" ארוכה. אפשר לחשב אותו רק בכיוון אחד: מהסיסמה ל-Hash, אבל לא מה-Hash חזרה לסיסמה.
+        <span class="example">דוגמה: כמו מטחנת בשר. מאותו נתח תמיד יוצא אותו טחון, אבל מהטחון אי אפשר להרכיב את הנתח בחזרה.</span>
+    </div>
+    <div class="flow">
+        <div class="step browser"><b>בהרשמה</b><span>הסיסמה ← Hash ← נשמר בטבלה</span></div>
+        <div class="arrow">←</div>
+        <div class="step browser"><b>בהתחברות</b><span>הסיסמה שהוקלדה ← Hash</span></div>
+        <div class="arrow">←</div>
+        <div class="step"><b>השוואה</b><span>אותו Hash? מחוברים!</span></div>
+    </div>
+    <p>ככה גם מי שגונב את מסד הנתונים לא יודע מה הסיסמאות, וגם מנהל האתר לא רואה אותן. Identity מוסיף לכל סיסמה גם "מלח" (Salt), ערך אקראי, ולכן לשני משתמשים עם אותה סיסמה יש Hash שונה.</p>
+    <div class="explanation">
+        <strong>🔒 ועוד שלוש הגנות שכבר עובדות אצלכם:</strong>
+        <ul class="mb-0">
+            <li><strong>HTTPS</strong>: הסיסמה מוצפנת בדרך מהדפדפן לשרת, כך שמי שמאזין לרשת לא יכול לקרוא אותה.</li>
+            <li><strong>טופס POST</strong>: הסיסמה נשלחת בתוך הבקשה ולא בכתובת (<a href="11-forms.html#query-string">מדריך 11</a>), ולכן לא נשמרת בהיסטוריה.</li>
+            <li><strong>הגנה מ-SQL Injection</strong>: Identity לא מחבר את מה שהמשתמש הקליד לתוך פקודת SQL (<a href="data-sql.html#injection">ראו בעמוד SQL</a>).</li>
+        </ul>
+    </div>
+
+    <!-- ===================== 3 ===================== -->
+    <h2 id="scaffold">3. מוציאים את העמודים לעריכה</h2>
+    <p>את התפריט אפשר לתרגם ישר. אבל עמודי ההרשמה וההתחברות עצמם "מוסתרים" בתוך ספרייה. כדי לשנות אותם, יוצרים עותק שלהם בפרויקט:</p>
+    <ul class="step-list">
+        <li>עצרו את האתר. ב-Solution Explorer, קליק ימני על <strong>שם הפרויקט</strong> ← <strong>Add</strong> ← <strong>New Scaffolded Item</strong>.</li>
+        <li>בצד בחרו <strong>Identity</strong>, ובמרכז שוב <strong>Identity</strong>. לחצו <strong>Add</strong> (ייתכן שתצטרכו לחכות להתקנת חבילות).</li>
+        <li>בחלון שנפתח, סמנו את <strong>Account\Login</strong>, ‏<strong>Account\Logout</strong> ו-<strong>Account\Register</strong>.</li>
+        <li>ב-<strong>DbContext class</strong> בחרו <code class="inline">ApplicationDbContext</code>, ולחצו <strong>Add</strong>.</li>
+    </ul>
+    <div class="vsmock" aria-hidden="true">
+        <div class="vsmock-bar">Add Identity</div>
+        <div class="vsmock-body">
+            <div class="vsmock-cap">Choose files to override</div>
+            <div class="vsmock-tools" style="flex-wrap:wrap;gap:4px 18px">
+                <span>☐ Account\ForgotPassword</span>
+                <span class="vsmock-hl">☑ Account\Login</span>
+                <span class="vsmock-hl">☑ Account\Logout</span>
+                <span>☐ Account\Manage\Index</span>
+                <span class="vsmock-hl">☑ Account\Register</span>
+                <span>☐ Account\ResetPassword</span>
+            </div>
+            <label class="vsmock-cap">DbContext class</label>
+            <div class="vsmock-field vsmock-hl">ApplicationDbContext (MyShop.Data) ▾</div>
+        </div>
+        <div class="vsmock-foot"><span class="vsmock-btn vsmock-primary">Add</span><span class="vsmock-btn">Cancel</span></div>
+    </div>
+    <div class="checkpoint">נוצרה התיקייה <code class="inline">Areas/Identity/Pages/Account</code>, ובה <code class="inline">Login.cshtml</code>, ‏<code class="inline">Logout.cshtml</code> ו-<code class="inline">Register.cshtml</code>. לכל אחד יש גם קובץ <code class="inline">.cshtml.cs</code> (לחצו על החץ שלידו ב-Solution Explorer). הריצו את האתר: הכול עובד כמו קודם.</div>
+    <div class="concept">
+        <span class="concept-title">📖 מה זה ‎.cshtml.cs?</span>
+        עמודי Identity בנויים בשיטה שנקראת <strong>Razor Pages</strong>: במקום Controller נפרד, לכל עמוד יש קובץ קוד צמוד. ה-<code class="inline">.cshtml</code> הוא איך העמוד נראה (כמו View), וה-<code class="inline">.cshtml.cs</code> מטפל בטופס (כמו Controller).
+    </div>
+
+    <!-- ===================== 4 ===================== -->
+    <h2 id="edit">4. משנים את העמודים</h2>
+
+    <h3 id="translate">טקסטים בעברית</h3>
+    <p>ב-<code class="inline">Login.cshtml</code> וב-<code class="inline">Register.cshtml</code>, תרגמו כל טקסט שרואים בעמוד: הכותרת (<code class="inline">ViewData["Title"] = "Log in"</code>), טקסט הכפתורים והקישורים. את שמות השדות והודעות השגיאה משנים ב-<code class="inline">.cshtml.cs</code>, בתוך המחלקה <code class="inline">InputModel</code>, בדיוק כמו ב<a href="12-validation.html">מדריך 12</a>:</p>
+<pre class="code-block">[Required(ErrorMessage = "<span class="change">חובה להזין אימייל</span>")]
+[EmailAddress(ErrorMessage = "<span class="change">כתובת האימייל לא תקינה</span>")]
+[Display(Name = "<span class="change">אימייל</span>")]
+public string Email { get; set; }</pre>
+    <div class="warning"><strong>⚠️ הודעות על הסיסמה</strong> (למשל "Passwords must have at least one uppercase") מגיעות מ-Identity עצמו ולא מהקבצים האלה. אחרי ההגדרות מסעיף 2 רובן ממילא לא יופיעו.</div>
+
+    <h3 id="remove">מורידים מה שלא צריך</h3>
+    <p>בעמוד ההתחברות יש עמודה שנייה, <strong>"Use another service to log in"</strong>, להתחברות עם Google ודומיו. אצלנו היא רק מבלבלת. ב-<code class="inline">Login.cshtml</code>, מצאו את ה-<code class="inline">&lt;div class="col-md-6 col-md-offset-2"&gt;</code> ומחקו אותו עם כל מה שבתוכו, עד ה-<code class="inline">&lt;/div&gt;</code> שסוגר אותו. אפשר למחוק באותה דרך גם קישורים כמו <code class="inline">Resend email confirmation</code>.</p>
+
+    <h3 id="design">עיצוב: כרטיס במרכז העמוד</h3>
+    <p>עטפו את הטופס בכרטיס של Bootstrap (<a href="09-bootstrap.html">מדריך 9</a>). ב-<code class="inline">Login.cshtml</code>, מחקו את השורה <code class="inline">&lt;h1&gt;@ViewData["Title"]&lt;/h1&gt;</code>, והחליפו את שתי שורות הפתיחה <code class="inline">&lt;div class="row"&gt;</code> ו-<code class="inline">&lt;div class="col-md-4"&gt;</code> בשורות הפתיחה שלמטה. בסוף, לפני ה-<code class="inline">&lt;/div&gt;</code> של ה-row, הוסיפו את הסגירות:</p>
+<pre class="code-block" data-preview>&lt;div class="row justify-content-center"&gt;
+    &lt;div class="col-md-5"&gt;
+        &lt;div class="card shadow-sm"&gt;
+            &lt;div class="card-body p-4"&gt;
+                &lt;h1 class="h3 mb-3 text-center"&gt;🔑 התחברות&lt;/h1&gt;
+
+                &lt;!-- כאן נשאר ה-form המקורי, כמו שהוא --&gt;
+
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</pre><template class="code-sample"><div class="row justify-content-center"><div class="col-md-8"><div class="card shadow-sm"><div class="card-body p-4"><h1 class="h3 mb-3 text-center">🔑 התחברות</h1><div class="form-floating mb-3"><input class="form-control" id="pe" placeholder="x"><label for="pe">אימייל</label></div><div class="form-floating mb-3"><input type="password" class="form-control" id="pp" placeholder="x"><label for="pp">סיסמה</label></div><div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="pr"><label class="form-check-label" for="pr">זכור אותי</label></div><button class="w-100 btn btn-lg btn-primary">התחברות</button></div></div></div></div></template>
+    <div class="checkpoint">היכנסו לעמוד ההתחברות: הוא בעברית, במרכז, ובלי העמודה של "another service".</div>
+
+    <!-- ===================== 5 ===================== -->
+    <h2 id="after-login">5. לאן עוברים אחרי התחברות</h2>
+    <p>אחרי התחברות האתר חוזר לעמוד שבו הייתם, ואם לא הייתם בשום עמוד, לדף הבית. כדי לשנות את ברירת המחדל, ב-<code class="inline">Login.cshtml.cs</code> מצאו (בתוך <code class="inline">OnPostAsync</code>) את השורה:</p>
+<pre class="code-block">returnUrl ??= Url.Content("~/");</pre>
+    <p>ושנו את הכתובת, למשל לרשימת המוצרים:</p>
+<pre class="code-block">returnUrl ??= Url.Content("<span class="change">~/Products</span>");</pre>
+    <p class="change-note">ה-<code class="inline">~</code> הוא "השורש של האתר". אפשר לעשות את אותו שינוי גם ב-<code class="inline">Register.cshtml.cs</code>, כדי לקבוע לאן עוברים אחרי הרשמה.</p>
+
+    <!-- ===================== 6 ===================== -->
+    <h2 id="logout">6. התנתקות שמנקה הכול</h2>
+    <p>אם השתמשתם ב-Session (<a href="19-session.html">מדריך 19</a>), למשל לעגלת קניות, כדאי לרוקן אותו בהתנתקות. אחרת, במחשב משותף, המשתמש הבא יראה את העגלה של הקודם. ב-<code class="inline">Logout.cshtml.cs</code>, מצאו את השורה <code class="inline">await _signInManager.SignOutAsync();</code> והוסיפו אחריה:</p>
+<pre class="code-block">HttpContext.Session.Clear();</pre>
+    <p class="change-note">אם לא הפעלתם Session ב-<code class="inline">Program.cs</code>, אל תוסיפו את השורה הזו: היא תגרום לשגיאה.</p>
+
+    <div class="explanation"><strong>💡 רוצים להוסיף לטופס ההרשמה שדות משלכם</strong>, כמו שם מלא או תאריך לידה? זה במדריך <a href="adv-c-identity.html">מתקדם ג: התאמת ההרשמה</a>.</div>
+
+    <!-- ===================== troubleshooting ===================== -->
+    <div class="troubleshoot">
+        <h3>🔧 אם זה לא עובד</h3>
+        <ul>
+            <li><strong>אחרי השינוי ב-Program.cs יש קו אדום:</strong> בדקו את הסוגריים: <code class="inline">(options =&gt; {</code> בהתחלה, ו-<code class="inline">})</code> לפני <code class="inline">.AddRoles</code> או <code class="inline">.AddEntityFrameworkStores</code>. כל שורה בפנים מסתיימת ב-<code class="inline">;</code>.</li>
+            <li><strong>משתמשים ישנים לא מצליחים להתחבר אחרי השינוי:</strong> משתמש שנרשם קודם ולא אישר את החשבון עדיין לא מאושר. הירשמו עם משתמש חדש, או מחקו את הישן מהטבלה <code class="inline">AspNetUsers</code>.</li>
+            <li><strong>ב-New Scaffolded Item אין Identity:</strong> ודאו שלחצתם על שם הפרויקט (ולא על תיקייה), ושהאתר לא רץ.</li>
+            <li><strong>שגיאה בזמן ה-Scaffolding:</strong> עצרו את האתר, בנו את הפרויקט (<span class="keyboard">Ctrl+Shift+B</span>), ודאו שאין שגיאות ב-Error List, ונסו שוב.</li>
+            <li><strong>השינויים בעמוד לא מופיעים:</strong> ודאו שאתם עורכים את הקובץ שב-<code class="inline">Areas/Identity/Pages/Account</code>, ושמרתם.</li>
+            <li><strong>"Session has not been configured" בהתנתקות:</strong> הוספתם <code class="inline">Session.Clear()</code> בלי להפעיל Session. הפעילו אותו (<a href="19-session.html#enable">מדריך 19</a>) או מחקו את השורה.</li>
+        </ul>
+    </div>
+
+    <div class="exercise">
+        <h3>✏️ תרגיל</h3>
+        <ol>
+            <li>תרגמו לעברית את <code class="inline">_LoginPartial.cshtml</code>, את <code class="inline">Login.cshtml</code> ואת <code class="inline">Register.cshtml</code>, כולל הודעות השגיאה.</li>
+            <li>עצבו גם את עמוד ההרשמה ככרטיס במרכז, בצבעים של האתר שלכם.</li>
+            <li>הירשמו עם שני משתמשים עם <strong>אותה</strong> סיסמה, ובדקו בטבלה <code class="inline">AspNetUsers</code>: האם ה-<code class="inline">PasswordHash</code> שלהם זהה? למה?</li>
+            <li>קבעו שאחרי ההרשמה עוברים לעמוד "ברוכים הבאים" משלכם.</li>
+        </ol>
+    </div>
+
+    <div class="summary">
+        <h3>📌 מה למדנו</h3>
+        <ul>
+            <li>עמודי Register, ‏Login ו-Logout קיימים מהיום הראשון, והמשתמשים שמורים בטבלה <code class="inline">AspNetUsers</code>.</li>
+            <li>ב-<code class="inline">Program.cs</code> קובעים אם צריך אישור חשבון ומה חוקי הסיסמה.</li>
+            <li>הסיסמה לא נשמרת כמו שהיא, אלא כ-Hash, שאי אפשר להפוך בחזרה לסיסמה.</li>
+            <li>כדי לערוך את העמודים: Add ← New Scaffolded Item ← Identity. הם נוצרים ב-<code class="inline">Areas/Identity/Pages/Account</code>.</li>
+            <li>טקסטים משנים ב-<code class="inline">.cshtml</code>, ושמות שדות, הודעות שגיאה ולאן עוברים אחרי התחברות ב-<code class="inline">.cshtml.cs</code>.</li>
+        </ul>
+    </div>
+</main>
+<script src="../assets/site.js?v=b91f3f2f"></script>
+</body>
+</html>

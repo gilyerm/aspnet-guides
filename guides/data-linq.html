@@ -8,7 +8,7 @@
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="../assets/style.css?v=57cc1e1c">
+    <link rel="stylesheet" href="../assets/style.css?v=4b1dc446">
 </head>
 <body data-guide="data-linq">
 <main>
@@ -112,6 +112,84 @@ db.SaveChanges();</div>
         </ul>
     </div>
 <div class="exercise"><h3>✏️ תרגיל</h3><p>כתבו כל שאילתה פעם ב-SQL (בעורך של <a href="data-sql.html">עמוד ה-SQL</a>) ופעם ב-LINQ (כאן), והשוו את ה-SQL שיצא:</p><ol><li>שמות ומחירים של המוצרים שעולים פחות מ-30 ₪, מהזול ליקר.</li><li>כמה מוצרים יש בקטגוריה 3?</li><li>המוצר היקר ביותר (רמז: <code class="inline">OrderByDescending</code> ואז <code class="inline">FirstOrDefault()</code>).</li><li>כל המוצרים עם שם הקטגוריה שלהם.</li><li>הוסיפו מוצר, שנו את המחיר שלו, ומחקו אותו: שלוש פעולות, עם <code class="inline">SaveChanges</code> אחרי כל אחת.</li></ol></div>
+    <h2 id="adonet">6. הדרך של ספר הלימוד: SQL מתוך C# (ADO.NET)</h2>
+<p>לפני Entity Framework כתבו את פקודות ה-SQL כטקסט בתוך C#, ושלחו אותן למסד בעצמם. כך עובד ספר הלימוד של הבגרות, ושווה להכיר את זה. בפרויקט שלכם ממשיכים עם LINQ.</p>
+<div class="concept"><span class="concept-title">📖 גישה מחוברת וגישה מנותקת</span><strong>מחוברת</strong>: פותחים חיבור למסד וקוראים את התוצאה שורה אחרי שורה, כל עוד החיבור פתוח (<code class="inline">SqlDataReader</code>). <strong>מנותקת</strong>: מעתיקים את כל התוצאה לטבלה בזיכרון (<code class="inline">DataSet</code>), סוגרים את החיבור, ועובדים על העותק.<span class="example">דוגמה: מחוברת זה כמו לקרוא ספר בספרייה, דף אחרי דף, בלי לצאת. מנותקת זה לצלם את הפרקים שצריך ולקרוא בבית.</span></div>
+<p>שתי הדרכים ב-Controller אחד. בראש הקובץ צריך <code class="inline">using Microsoft.Data.SqlClient;</code> ו-<code class="inline">using System.Data;</code>:</p>
+<pre class="code-block" data-lang="csharp">public class OldWayController : Controller
+{
+    private readonly string _connectionString;
+
+    // מקבלים את &quot;כתובת&quot; המסד מ-appsettings.json
+    public OldWayController(IConfiguration config)
+    {
+        _connectionString = config.GetConnectionString(&quot;DefaultConnection&quot;);
+    }
+
+    // גישה מחוברת: קוראים שורה אחרי שורה
+    public IActionResult Connected()
+    {
+        var names = new List&lt;string&gt;();
+        using (var conn = new SqlConnection(_connectionString))
+        {
+            conn.Open();
+            var cmd = new SqlCommand(&quot;SELECT Name FROM Products WHERE Price &gt; @min&quot;, conn);
+            cmd.Parameters.AddWithValue(&quot;@min&quot;, 50);
+            using (var reader = cmd.ExecuteReader())
+            {
+                while (reader.Read())
+                {
+                    names.Add(reader[&quot;Name&quot;].ToString());
+                }
+            }
+        }
+        return View(names);
+    }
+
+    // גישה מנותקת: ממלאים DataSet, והחיבור נסגר
+    public IActionResult Disconnected()
+    {
+        var ds = new DataSet();
+        using (var conn = new SqlConnection(_connectionString))
+        {
+            var adapter = new SqlDataAdapter(&quot;SELECT * FROM Products&quot;, conn);
+            adapter.Fill(ds);
+        }
+        return View(ds.Tables[0]);
+    }
+
+    // שינוי נתונים: פקודה שלא מחזירה שורות
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult RaisePrice(int id)
+    {
+        using (var conn = new SqlConnection(_connectionString))
+        {
+            conn.Open();
+            var cmd = new SqlCommand(&quot;UPDATE Products SET Price = Price + 1 WHERE Id = @id&quot;, conn);
+            cmd.Parameters.AddWithValue(&quot;@id&quot;, id);
+            cmd.ExecuteNonQuery();
+        }
+        return RedirectToAction(&quot;Disconnected&quot;);
+    }
+}</pre>
+<p>וה-View של הגישה המנותקת, <code class="inline">Views/OldWay/Disconnected.cshtml</code>. עוברים בלולאה על השורות של הטבלה:</p>
+<pre class="code-block" data-lang="cshtml">@model System.Data.DataTable
+
+&lt;h1&gt;מוצרים&lt;/h1&gt;
+&lt;ul&gt;
+    @foreach (System.Data.DataRow row in Model.Rows)
+    {
+        &lt;li&gt;
+            @row[&quot;Name&quot;]: @row[&quot;Price&quot;] ₪
+            &lt;form asp-action=&quot;RaisePrice&quot; asp-route-id=&quot;@row[&quot;Id&quot;]&quot; method=&quot;post&quot; class=&quot;d-inline&quot;&gt;
+                &lt;button type=&quot;submit&quot; class=&quot;btn btn-sm btn-outline-secondary&quot;&gt;+1 ₪&lt;/button&gt;
+            &lt;/form&gt;
+        &lt;/li&gt;
+    }
+&lt;/ul&gt;</pre>
+<table class="simple"><tr><th>ADO.NET (ספר הלימוד)</th><th>Entity Framework (האתר שלנו)</th></tr><tr><td><code class="inline">new SqlConnection(...)</code>, <code class="inline">conn.Open()</code></td><td><code class="inline">_context</code> (פותח וסוגר לבד)</td></tr><tr><td><code class="inline">ExecuteReader()</code> + <code class="inline">while (reader.Read())</code></td><td><code class="inline">.ToList()</code></td></tr><tr><td><code class="inline">SqlDataAdapter</code> + <code class="inline">Fill(ds)</code></td><td><code class="inline">.ToList()</code> (גם הוא מעתיק לזיכרון)</td></tr><tr><td><code class="inline">ExecuteNonQuery()</code> עם INSERT, UPDATE או DELETE</td><td><code class="inline">Add</code>, שינוי שדה, <code class="inline">Remove</code> ואז <code class="inline">SaveChanges()</code></td></tr><tr><td><code class="inline">reader[&quot;Name&quot;]</code> (טקסט, בלי בדיקה)</td><td><code class="inline">p.Name</code> (Visual Studio בודק את השם)</td></tr><tr><td>פרמטרים צריך לזכור לבד</td><td>פרמטרים תמיד, לבד</td></tr></table>
+<div class="warning"><strong>⚠️ תמיד עם פרמטרים</strong> (<code class="inline">@min</code>, <code class="inline">@id</code>), אף פעם לא בחיבור טקסטים. אחרת האתר פתוח ל-<a href="data-sql.html#injection">SQL Injection</a>.</div>
 
     <div class="summary">
         <h3>📌 מה למדנו</h3>
@@ -124,7 +202,7 @@ db.SaveChanges();</div>
     </div>
     <p style="margin-top:1.5rem">🔎 <strong>רוצים עוד?</strong> ממשיכים לבנות את המסד בפרויקט: <a href="13-database.html">מדריך 13</a>.</p>
 </main>
-<script src="../assets/site.js?v=395bbc81"></script>
+<script src="../assets/site.js?v=b91f3f2f"></script>
 <script src="../assets/datalab.js?v=2550bfa3"></script>
 </body>
 </html>

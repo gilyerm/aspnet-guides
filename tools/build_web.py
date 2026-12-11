@@ -88,7 +88,7 @@ def page(slug, title, subtitle, intro, sections, summary, more, howto=None, scri
 page('web-html', 'יסודות HTML', 'התגיות שנשתמש בהן בפרויקט, עם דוגמה חיה לכל אחת',
      '<strong>💡 על מה העמוד הזה?</strong> HTML הוא השלד של כל עמוד: מה יש בו (כותרת, פסקה, תמונה, טופס). כל קובץ cshtml בפרויקט הוא בעצם HTML, עם תוספות של C# (מדריך 5). כאן נעבור על התגיות שבאמת צריך. חדשים בזה? התחילו ב-<a href="web-intro.html">מה זה HTML, CSS ו-JavaScript?</a>',
      [
-         ('1. איך נראית תגית', [
+         ('1. איך נראית תגית {#tags}', [
              concept('תגית (Tag)', f'מילה בתוך סוגריים משולשים שאומרת לדפדפן "מה זה". לרוב יש תגית פותחת ותגית סוגרת (עם {c("/")}), והתוכן ביניהן.',
                      f'דוגמה: {c("<p>שלום</p>")} היא פסקה עם המילה "שלום". חלק מהתגיות לא סוגרים, כמו {c("<br>")} (ירידת שורה) ו-{c("<img>")} (תמונה).'),
              concept('תכונה (Attribute)', f'מידע נוסף שכותבים בתוך התגית הפותחת: {c("שם=\"ערך\"")}.',
@@ -112,7 +112,7 @@ page('web-html', 'יסודות HTML', 'התגיות שנשתמש בהן בפרו
 <hr>
 <h3>כותרת קטנה יותר</h3>''', title='נסו: שנו את הטקסטים, או הוסיפו h4', height=260),
          ]),
-         ('3. קישורים ותמונות', [
+         ('3. קישורים ותמונות {#links}', [
              table(['תגית', 'תכונות חשובות'], [
                  [c('<a>') + ' (קישור)', c('href') + ': לאן. ' + c('target="_blank"') + ': פותח בלשונית חדשה.'],
                  [c('<img>') + ' (תמונה)', c('src') + ': כתובת התמונה. ' + c('alt') + ': תיאור (חשוב לנגישות). ' + c('width') + ': רוחב.'],
@@ -179,7 +179,7 @@ page('web-html', 'יסודות HTML', 'התגיות שנשתמש בהן בפרו
     background-color: lavender;
 }''', title='נסו: לחצו על הלשונית CSS ושנו צבעים', height=220),
          ]),
-         ('6. טבלאות', [
+         ('6. טבלאות {#tables}', [
              table(['תגית', 'מה היא'], [
                  [c('<table>'), 'הטבלה כולה.'],
                  [c('<thead>') + ' / ' + c('<tbody>'), 'חלק הכותרות / חלק הנתונים.'],
@@ -277,7 +277,17 @@ page('web-html', 'יסודות HTML', 'התגיות שנשתמש בהן בפרו
                  [c('type="checkbox"') + ' / ' + c('type="radio"'), 'תיבת סימון / בחירה אחת מכמה (לכל ה-radio באותה קבוצה אותו ' + c('name') + ').'],
                  [c('<select>') + ' + ' + c('<option>'), 'רשימה נפתחת.'],
                  [c('<textarea>'), 'טקסט ארוך.'],
-                 [c('<button type="submit">'), 'כפתור ששולח את הטופס.'],
+                 [c('<button type="submit">') + ' / ' + c('<input type="submit">'), 'כפתור ששולח את הטופס.'],
+                 [c('type="reset"'), 'כפתור שמנקה את כל השדות בטופס.'],
+                 [c('type="button"'), 'כפתור שלא שולח כלום. משתמשים בו עם JavaScript.'],
+                 [c('type="hidden"'), 'שדה נסתר: נשלח עם הטופס, אבל לא רואים אותו (<a href="11-forms.html#hidden">מדריך 11</a>).'],
+                 [c('name="..."'), 'השם שבו הערך מגיע לשרת. שדה בלי ' + c('name') + ' לא נשלח!'],
+             ]),
+             '<h3 id="get-post">לאן נשלח הטופס, ואיך: action ו-method</h3>',
+             table(['תכונה של form', 'מה היא קובעת', 'דוגמה'], [
+                 [c('action'), 'לאיזו כתובת לשלוח.', c('<form action="/Products/Create">')],
+                 [c('method="get"'), 'השדות נשלחים <strong>בכתובת</strong>, אחרי ' + c('?') + '. רואים אותם, ואפשר לשמור את הכתובת. מתאים לחיפוש.', c('/search?q=עט')],
+                 [c('method="post"'), 'השדות נשלחים <strong>בתוך הבקשה</strong>, ולא רואים אותם בכתובת. מתאים לשמירה, להרשמה ולסיסמאות.', c('<form method="post">')],
              ]),
              pg('''
 <form>
@@ -435,6 +445,19 @@ h1 {
 p {
     color: gray;
 }''', title='נסו: בלשונית CSS שנו את darkblue ל-crimson', height=200),
+             '<h3 id="where-css">שלושה מקומות לכתוב CSS</h3>',
+             table(['איפה', 'איך זה נראה', 'על מה זה משפיע'], [
+                 ['<strong>בתוך התגית</strong> (inline)', c('<p style="color: red;">'), 'רק על התגית הזאת'],
+                 ['<strong>בראש העמוד</strong>', c('<style> p { color: red; } </style>') + ' בתוך ה-' + c('<head>'), 'על כל העמוד הזה'],
+                 ['<strong>בקובץ נפרד</strong>', c('<link rel="stylesheet" href="/css/site.css">'), 'על כל עמוד שמקשר לקובץ'],
+             ]),
+             pg('''
+<p>פסקה רגילה, לפי הכלל בלשונית CSS.</p>
+<p style="color: crimson; font-weight: bold;">פסקה עם style בתוך התגית.</p>''', css='''
+p {
+    color: gray;
+}''', title='נסו: מי מנצח, הכלל בלשונית CSS או ה-style שבתוך התגית?', height=130),
+             '<div class="explanation"><strong>💡 מה עדיף?</strong> קובץ נפרד: כל העיצוב במקום אחד, ושינוי אחד משפיע על כל האתר. בפרויקט זה <code class="inline">wwwroot/css/site.css</code> (<a href="08-css-js.html">מדריך 8</a>). ' + c('style') + ' בתוך התגית נוח לבדיקה מהירה, אבל קשה לתחזק. כשיש התנגשות, הכלל הקרוב יותר לתגית מנצח: ' + c('style') + ' בתגית גובר על ' + c('<style>') + ', שגובר על קובץ שנטען לפניו.</div>',
          ]),
          ('2. סלקטורים: למי הכלל שייך', [
              table(['סלקטור', 'דוגמה', 'למי'], [
@@ -888,7 +911,7 @@ document.getElementById("go").addEventListener("click", function () {
              '<div class="explanation"><strong>💡 טריק הדיבאג הכי פשוט:</strong> כשמשהו לא עובד, שימו ' + c('console.log') + ' בכמה מקומות בקוד. אם הודעה לא מופיעה, הקוד לא הגיע לשם. אם הערך שמודפס לא מה שציפיתם, מצאתם את הבעיה. (ב-C# יש לזה כלי חזק יותר: <a href="tool-debug.html">Breakpoints</a>.)</div>',
              '<div class="warning"><strong>⚠️ לפני שמסיימים:</strong> מחקו את ה-' + c('console.log') + '-ים שהוספתם לבדיקה. הם לא מזיקים, אבל קוד נקי יותר נוח לקרוא.</div>',
          ]),
-         ('3. משתנים', [
+         ('3. משתנים {#variables}', [
              concept('משתנה', f'"קופסה" עם שם, ששומרת ערך. ב-JavaScript מגדירים עם {c("let")} (אפשר לשנות אחר כך) או {c("const")} (קבוע).',
                      f'דוגמה: {c("let count = 0;")} ואחר כך {c("count = count + 1;")}. בשונה מ-C#, לא כותבים את הסוג (int, string).'),
              pg('''
@@ -976,10 +999,28 @@ document.getElementById("name").addEventListener("input", function () {
 });''', title='נסו: הקלידו שם', height=130),
              table(['אירוע', 'מתי'], [
                  [c('click'), 'לחיצה.'], [c('input'), 'כל הקלדה בשדה.'], [c('change'), 'שינוי של select או checkbox.'],
-                 [c('submit'), 'שליחת טופס.'], [c('mouseover'), 'העכבר נכנס לאלמנט.'],
+                 [c('submit'), 'שליחת טופס.'], [c('mouseover'), 'העכבר נכנס לאלמנט.'], [c('mouseout'), 'העכבר יצא מהאלמנט.'],
              ]),
+             '<h3 id="mouseover">החלפת תמונה כשהעכבר עובר</h3>',
+             '<p>דוגמה קלאסית: כשהעכבר עובר על תמונה, היא מתחלפת, וכשהוא יוצא, היא חוזרת. כל החלפה היא פונקציה נפרדת:</p>',
+             pg('''
+<img id="pic" src="https://picsum.photos/seed/day/300/160" alt="תמונה" width="300">
+<p>העבירו את העכבר על התמונה</p>''', js='''
+var pic = document.getElementById("pic");
+
+function showNight() {
+    pic.src = "https://picsum.photos/seed/night/300/160";
+}
+
+function showDay() {
+    pic.src = "https://picsum.photos/seed/day/300/160";
+}
+
+pic.addEventListener("mouseover", showNight);
+pic.addEventListener("mouseout", showDay);''', title='נסו: העבירו את העכבר על התמונה, והחליפו את הכתובות בתמונות משלכם', height=230),
+             '<div class="explanation"><strong>📝 בספר הלימוד</strong> מחברים אירוע ישר בתוך התגית: ' + c('<img onmouseover="showNight()" onmouseout="showDay()">') + '. זה עובד בדיוק אותו דבר. ' + c('addEventListener') + ' שומר את ה-HTML נקי, אבל כדאי להכיר את שתי הדרכים.</div>',
          ]),
-         ('8. רשימות ולולאות', [
+         ('8. רשימות ולולאות {#loops}', [
              '<p>מערך (' + c('[ ]') + ') הוא רשימה. לולאה עוברת עליו ובונה HTML לכל פריט:</p>',
              pg('''
 <input type="text" id="newItem" placeholder="משימה חדשה">
@@ -1033,6 +1074,47 @@ document.getElementById("signup").addEventListener("submit", function (event) {
         alert("נשלח! 🎉");
     }
 });''', title='נסו: שלחו עם שם קצר, ואז עם שם ארוך', height=150),
+             '<h3 id="onsubmit">הדרך של ספר הלימוד: onsubmit עם return</h3>',
+             '<p>אפשר לחבר את הבדיקה ישר בתגית ה-' + c('<form>') + ': ' + c('onsubmit="return checkForm()"') + '. אם הפונקציה מחזירה ' + c('false') + ', הטופס לא נשלח. אם היא מחזירה ' + c('true') + ', הוא נשלח. בדוגמה בודקים גם רשימה נפתחת (select), כפתורי בחירה (radio) ותיבת סימון (checkbox):</p>',
+             pg('''
+<form onsubmit="return checkForm()">
+    <select id="grade">
+        <option value="">בחרו כיתה</option>
+        <option>י</option><option>יא</option><option>יב</option>
+    </select>
+    <p>
+        <label><input type="radio" name="track" id="cs"> מדעי המחשב</label>
+        <label><input type="radio" name="track" id="other"> אחר</label>
+    </p>
+    <label><input type="checkbox" id="agree"> אני מסכים/ה לתקנון</label>
+    <p><button type="submit">שליחה</button></p>
+    <p id="msg" style="color:red"></p>
+</form>''', js='''
+function checkForm() {
+    var msg = document.getElementById("msg");
+
+    if (document.getElementById("grade").value == "") {
+        msg.textContent = "בחרו כיתה";
+        return false;
+    }
+    if (!document.getElementById("cs").checked && !document.getElementById("other").checked) {
+        msg.textContent = "בחרו מגמה";
+        return false;
+    }
+    if (!document.getElementById("agree").checked) {
+        msg.textContent = "צריך להסכים לתקנון";
+        return false;
+    }
+
+    msg.textContent = "";
+    alert("נשלח! 🎉");
+    return false;   // (רק בדוגמה הזאת, כדי לא לצאת מהעמוד. בטופס אמיתי: return true)
+}''', title='נסו: שלחו בלי למלא, ומלאו שדה אחרי שדה', height=200),
+             table(['שדה', 'איך בודקים'], [
+                 ['תיבת טקסט, textarea', c('.value') + ' (הטקסט), ' + c('.value.length') + ' (כמה תווים)'],
+                 ['רשימה נפתחת (select)', c('.value') + ' של האפשרות שנבחרה'],
+                 ['radio, checkbox', c('.checked') + ' הוא ' + c('true') + ' אם מסומן'],
+             ]),
              '<div class="warning"><strong>⚠️ חשוב:</strong> בדיקה ב-JavaScript היא רק לנוחות. משתמש יכול לעקוף אותה, ולכן תמיד בודקים <strong>גם בשרת</strong>. בפרויקט, ASP.NET עושה את שתי הבדיקות בשבילכם (מדריך 12).</div>',
          ]),
          ('10. חלונות קופצים', [
@@ -1063,7 +1145,47 @@ document.getElementById("ask").addEventListener("click", function () {
              '<div class="explanation"><strong>💡 מתי להשתמש בהם?</strong> הם נוחים לבדיקות ולדברים קטנים (כמו "בטוחים שרוצים למחוק?"). באתר מעוצב עדיף להציג הודעות בתוך העמוד, או בחלון קופץ של Bootstrap (בספריית קטעי הקוד: "חלון קופץ").</div>',
              '<div class="explanation"><strong>💡 בפרויקט:</strong> חלון אישור לפני מחיקה, בשורה אחת: בספריית קטעי הקוד, "חלון אישור לפני מחיקה". ו-JavaScript שמדבר עם השרת בלי לטעון את העמוד: מתקדם ד.</div>',
          ]),
-         ('11. כשמשהו לא עובד', [
+         ('11. תנאים, טקסט ומספרים {#strings-numbers}', [
+             '<p>ב-JavaScript כמעט הכול הוא <strong>אובייקט</strong>: יש לו <strong>תכונות</strong> (מידע, בלי סוגריים) ו<strong>פעולות</strong> (פקודות, עם סוגריים). למשל, לטקסט יש תכונה ' + c('length') + ' (כמה תווים) ופעולה ' + c('toUpperCase()') + ' (הופך לאותיות גדולות).</p>',
+             table(['מה כותבים', 'מה מקבלים', 'סוג'], [
+                 [c('"שלום".length'), c('4'), 'תכונה של String'],
+                 [c('"hello".toUpperCase()'), c('"HELLO"'), 'פעולה של String'],
+                 [c('"dana@mail.com".indexOf("@")'), c('4') + ' (המקום של @, או ' + c('-1') + ' אם אין)', 'פעולה של String'],
+                 [c('"שלום עולם".includes("עולם")'), c('true'), 'פעולה של String'],
+                 [c('Number("12")'), c('12') + ' (מטקסט למספר)', 'Number'],
+                 [c('parseInt("12.7")'), c('12') + ' (מספר שלם)', 'פונקציה גלובלית (Global)'],
+                 [c('isNaN("abc")'), c('true') + ' ("זה לא מספר")', 'פונקציה גלובלית (Global)'],
+                 [c('(9.5).toFixed(2)'), c('"9.50"') + ' (שתי ספרות אחרי הנקודה)', 'פעולה של Number'],
+             ]),
+             '<p>ו-' + c('if') + ' / ' + c('else if') + ' / ' + c('else') + ' מחליטים מה לעשות לפי תנאי. כאן כולם יחד: בודקים שהגיל הוא מספר, ומגיבים לפי הטווח:</p>',
+             pg('''
+<input type="text" id="age" placeholder="בן/בת כמה את/ה?">
+<button id="check">בדיקה</button>
+<p id="answer"></p>''', js='''
+document.getElementById("check").addEventListener("click", function () {
+    var text = document.getElementById("age").value;
+    var answer = document.getElementById("answer");
+
+    if (text.length == 0) {
+        answer.textContent = "לא כתבת כלום";
+    } else if (isNaN(text)) {
+        answer.textContent = text + " זה לא מספר";
+    } else {
+        var age = Number(text);
+        if (age < 18) {
+            answer.textContent = "עוד " + (18 - age) + " שנים לרישיון נהיגה 🚗";
+        } else {
+            answer.textContent = "אפשר כבר לנהוג!";
+        }
+    }
+});''', title='נסו: כתבו גיל, טקסט, או השאירו ריק', height=130),
+             table(['אופרטור', 'פירוש'], [
+                 [c('==') + ', ' + c('!='), 'שווה, שונה'],
+                 [c('<') + ', ' + c('>') + ', ' + c('<=') + ', ' + c('>='), 'קטן, גדול, קטן-שווה, גדול-שווה'],
+                 [c('&&') + ', ' + c('||') + ', ' + c('!'), 'וגם, או, לא'],
+             ]),
+         ]),
+         ('12. כשמשהו לא עובד', [
              '<p>ב-JavaScript, שגיאה אחת עוצרת את כל הקוד שאחריה, ובדרך כלל <strong>לא רואים אותה בעמוד</strong>. איפה מוצאים אותה:</p>',
              '<ul><li><strong>בעמוד הזה:</strong> שגיאה תופיע בפס אדום מתחת לתוצאה. נסו לכתוב בדוגמה ' + c('getElementByid') + ' (עם d קטנה).</li><li><strong>באתר שלכם:</strong> F12 ← Console. השגיאה מופיעה שם באדום, עם הקובץ ומספר השורה.</li><li><strong>אין שגיאה, אבל זה לא עובד?</strong> הוסיפו ' + c('console.log') + ' (סעיף 2) כדי לראות עד איפה הקוד מגיע ומה הערכים.</li></ul>',
              table(['שגיאה נפוצה', 'הסיבה'], [

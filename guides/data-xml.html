@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XML, ‏XSD ו-JSON</title>
+    <script src="../assets/theme-init.js?v=ac928c4e"></script>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="../assets/style.css?v=4b1dc446">
+</head>
+<body data-guide="data-xml">
+<main>
+    <h1>XML, ‏XSD ו-JSON</h1>
+    <div class="subtitle">שומרים נתונים בקובץ טקסט מסודר, ובודקים שהמבנה שלו נכון</div>
+
+    <div class="explanation">
+        <strong>💡 על מה העמוד הזה?</strong> עד עכשיו שמרנו נתונים במסד נתונים. אבל לפעמים צריך לשמור או להעביר נתונים כ<strong>קובץ</strong>: לשלוח רשימת מוצרים למערכת אחרת, לשמור הגדרות, או לגבות. XML ו-JSON הם שני פורמטים נפוצים לזה. XML ו-XSD הם חלק מתוכנית הלימודים לבגרות.
+        <br><br>
+        <strong>מה צריך לפני:</strong> <a href="web-html.html">יסודות HTML</a> (XML נראה דומה מאוד), ו<a href="10-models.html">מדריך 10</a> (מודלים).
+    </div>
+
+    <!-- ===================== 1 ===================== -->
+    <h2 id="xml">1. מה זה XML?</h2>
+    <div class="concept">
+        <span class="concept-title">📖 מושג: XML</span>
+        שפה לכתיבת <strong>נתונים</strong> בקובץ טקסט, עם תגיות כמו ב-HTML. ההבדל: ב-HTML התגיות קבועות (<code class="inline">p</code>, <code class="inline">div</code>) ואומרות איך להציג. ב-XML <strong>אתם ממציאים את התגיות</strong>, והן אומרות מה המידע.
+        <span class="example">דוגמה: <code class="inline">&lt;price&gt;12&lt;/price&gt;</code> אומר "זה מחיר". הוא לא אומר אם להציג אותו בגדול או באדום. ככה <strong>מפרידים בין הנתונים לבין התצוגה</strong>: את אותו קובץ אפשר להציג בטבלה, בכרטיסים, או לשלוח לאפליקציה.</span>
+    </div>
+    <p>קובץ מוצרים ב-XML, <code class="inline">products.xml</code>:</p>
+<pre class="code-block" data-lang="markup">&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;products&gt;
+    &lt;product id="1" category="ציוד לבית הספר"&gt;
+        &lt;name&gt;עט כחול&lt;/name&gt;
+        &lt;price&gt;5&lt;/price&gt;
+    &lt;/product&gt;
+    &lt;product id="2" category="תיקים"&gt;
+        &lt;name&gt;תיק גב&lt;/name&gt;
+        &lt;price&gt;89&lt;/price&gt;
+        &lt;description&gt;תיק עם שני תאים&lt;/description&gt;
+    &lt;/product&gt;
+&lt;/products&gt;</pre>
+
+    <table class="simple">
+        <tr><th>חלק</th><th>דוגמה</th><th>מה זה</th></tr>
+        <tr><td><strong>הצהרה</strong></td><td><code class="inline">&lt;?xml version="1.0" encoding="utf-8"?&gt;</code></td><td>השורה הראשונה: "זה XML, והקידוד utf-8" (כדי שעברית תעבוד).</td></tr>
+        <tr><td><strong>אלמנט שורש</strong></td><td><code class="inline">&lt;products&gt;</code></td><td>אלמנט אחד שעוטף את כל השאר. חייב להיות בדיוק אחד.</td></tr>
+        <tr><td><strong>אלמנט</strong> (Element)</td><td><code class="inline">&lt;name&gt;עט כחול&lt;/name&gt;</code></td><td>תגית פתיחה, תוכן ותגית סגירה. יכול להכיל גם אלמנטים אחרים.</td></tr>
+        <tr><td><strong>תכונה</strong> (Attribute)</td><td><code class="inline">id="1"</code></td><td>מידע קצר בתוך תגית הפתיחה, תמיד בגרשיים.</td></tr>
+    </table>
+    <div class="explanation"><strong>💡 אלמנט או תכונה?</strong> אין חוק אחד. כלל אצבע: מזהים ומידע קצר (<code class="inline">id</code>, <code class="inline">category</code>) בתכונה. התוכן עצמו, ומה שיכול להיות ארוך או להופיע כמה פעמים, באלמנט.</div>
+
+    <h3 id="well-formed">חוקי הכתיבה (Well-formed)</h3>
+    <p>XML הרבה יותר קפדן מ-HTML. הדפדפן "סולח" על HTML עם טעויות, אבל קובץ XML עם טעות אחת לא נקרא בכלל. קובץ שעומד בכל החוקים נקרא <strong>Well-formed</strong> (בנוי היטב):</p>
+    <ul>
+        <li>יש <strong>אלמנט שורש אחד</strong> שעוטף הכול.</li>
+        <li>לכל תגית פתיחה יש <strong>תגית סגירה</strong>. אלמנט ריק כותבים <code class="inline">&lt;description /&gt;</code>.</li>
+        <li>תגיות <strong>נסגרות בסדר הפוך</strong> לפתיחה: <code class="inline">&lt;a&gt;&lt;b&gt;&lt;/b&gt;&lt;/a&gt;</code>, ולא <code class="inline">&lt;a&gt;&lt;b&gt;&lt;/a&gt;&lt;/b&gt;</code>.</li>
+        <li><strong>אותיות גדולות וקטנות</strong> חשובות: <code class="inline">&lt;Name&gt;</code> ו-<code class="inline">&lt;name&gt;</code> הן תגיות שונות.</li>
+        <li>ערכים של תכונות תמיד <strong>בגרשיים</strong>.</li>
+        <li>התווים <code class="inline">&lt;</code> ו-<code class="inline">&amp;</code> לא יכולים להופיע בתוך טקסט. כותבים <code class="inline">&amp;lt;</code> ו-<code class="inline">&amp;amp;</code>.</li>
+    </ul>
+    <div class="xmlcheck">
+        <div class="xmlcheck-title">נסו: יש כאן טעות אחת. לחצו "בדיקה", מצאו אותה ותקנו</div>
+        <textarea dir="ltr" spellcheck="false">&lt;products&gt;
+    &lt;product id="1"&gt;
+        &lt;name&gt;עט כחול&lt;/name&gt;
+        &lt;price&gt;5&lt;/Price&gt;
+    &lt;/product&gt;
+&lt;/products&gt;</textarea>
+        <div><button type="button" class="btn-run">בדיקה</button></div>
+        <div class="xmlcheck-out"></div>
+    </div>
+
+    <!-- ===================== 2 ===================== -->
+    <h2 id="namespaces">2. Namespaces: שמות בלי התנגשויות</h2>
+    <p>מה קורה אם מחברים שני קובצי XML, ובשניהם יש אלמנט <code class="inline">&lt;name&gt;</code>, אבל באחד זה שם של מוצר ובשני שם של לקוח? <strong>Namespace</strong> (מרחב שמות) פותר את זה: נותנים לכל "משפחה" של תגיות קידומת משלה.</p>
+<pre class="code-block" data-lang="markup">&lt;order xmlns:p="https://myshop.co.il/products"
+       xmlns:c="https://myshop.co.il/customers"&gt;
+    &lt;c:name&gt;דנה כהן&lt;/c:name&gt;
+    &lt;p:name&gt;תיק גב&lt;/p:name&gt;
+&lt;/order&gt;</pre>
+    <p class="change-note">ה-<code class="inline">xmlns:p="..."</code> אומר "הקידומת <code class="inline">p</code> שייכת למרחב השמות הזה". הכתובת היא רק שם ייחודי: אף אחד לא נכנס אליה, והיא לא חייבת להיות אתר שקיים.</p>
+
+    <!-- ===================== 3 ===================== -->
+    <h2 id="xsd">3. XSD: חוקים למבנה של הקובץ</h2>
+    <p>Well-formed רק אומר שהתחביר נכון. הוא לא בודק שבכל מוצר יש מחיר, או שהמחיר הוא מספר. בשביל זה כותבים <strong>XSD</strong>.</p>
+    <div class="concept">
+        <span class="concept-title">📖 מושג: XSD (XML Schema)</span>
+        קובץ שמתאר איך קובץ XML <strong>צריך</strong> להיראות: אילו אלמנטים יש, באיזה סדר, כמה פעמים, ומאיזה סוג (טקסט, מספר, תאריך). קובץ XML שעומד בחוקים של ה-XSD נקרא <strong>Valid</strong> (תקף).
+        <span class="example">דוגמה: XSD הוא כמו המודל <code class="inline">Product</code> ב-C# עם <code class="inline">[Required]</code>: הוא קובע מה חובה ומאיזה סוג, והבדיקה אומרת אם הנתונים מתאימים.</span>
+    </div>
+    <p>ה-XSD של קובץ המוצרים, <code class="inline">products.xsd</code>:</p>
+<pre class="code-block" data-lang="markup">&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"&gt;
+  &lt;xs:element name="products"&gt;
+    &lt;xs:complexType&gt;
+      &lt;xs:sequence&gt;
+        &lt;xs:element name="product" minOccurs="0" maxOccurs="unbounded"&gt;
+          &lt;xs:complexType&gt;
+            &lt;xs:sequence&gt;
+              &lt;xs:element name="name" type="xs:string" /&gt;
+              &lt;xs:element name="price" type="xs:decimal" /&gt;
+              &lt;xs:element name="description" type="xs:string" minOccurs="0" /&gt;
+            &lt;/xs:sequence&gt;
+            &lt;xs:attribute name="id" type="xs:int" use="required" /&gt;
+            &lt;xs:attribute name="category" type="xs:string" /&gt;
+          &lt;/xs:complexType&gt;
+        &lt;/xs:element&gt;
+      &lt;/xs:sequence&gt;
+    &lt;/xs:complexType&gt;
+  &lt;/xs:element&gt;
+&lt;/xs:schema&gt;</pre>
+    <table class="simple">
+        <tr><th>מה כתוב</th><th>מה זה אומר</th></tr>
+        <tr><td><code class="inline">xs:element name="products"</code></td><td>השורש נקרא <code class="inline">products</code>.</td></tr>
+        <tr><td><code class="inline">xs:complexType</code></td><td>"לאלמנט הזה יש בפנים אלמנטים או תכונות". אלמנט עם טקסט בלבד הוא פשוט, ומקבל <code class="inline">type</code>.</td></tr>
+        <tr><td><code class="inline">xs:sequence</code></td><td>האלמנטים שבפנים חייבים להופיע <strong>בסדר הזה</strong>.</td></tr>
+        <tr><td><code class="inline">minOccurs="0" maxOccurs="unbounded"</code></td><td>כמה פעמים: מ-0 ועד כמה שרוצים. ברירת המחדל היא בדיוק פעם אחת.</td></tr>
+        <tr><td><code class="inline">type="xs:decimal"</code></td><td>הסוג: <code class="inline">xs:string</code> טקסט, <code class="inline">xs:int</code> מספר שלם, <code class="inline">xs:decimal</code> מספר עשרוני, <code class="inline">xs:date</code> תאריך, <code class="inline">xs:boolean</code> כן/לא.</td></tr>
+        <tr><td><code class="inline">use="required"</code></td><td>התכונה חובה. בלי זה, תכונה היא רשות.</td></tr>
+    </table>
+    <div class="checkpoint">בדקו את עצמכם: האם הקובץ מסעיף 1 Valid לפי ה-XSD הזה? (רמז: בדקו את הסדר בתוך כל <code class="inline">product</code>, ואילו אלמנטים חובה.) ומה אם נשנה <code class="inline">&lt;price&gt;5&lt;/price&gt;</code> ל-<code class="inline">&lt;price&gt;חמש&lt;/price&gt;</code>?</div>
+
+    <!-- ===================== 4 ===================== -->
+    <h2 id="in-project">4. בפרויקט: קוראים, בודקים ושומרים</h2>
+    <ul class="step-list">
+        <li>ב-Solution Explorer, קליק ימני על שם הפרויקט ← <strong>Add</strong> ← <strong>New Folder</strong>, וקראו לה <code class="inline">XmlData</code>.</li>
+        <li>קליק ימני על התיקייה ← <strong>Add</strong> ← <strong>New Item</strong>. חפשו <strong>XML File</strong>, קראו לו <code class="inline">products.xml</code>, והדביקו את הקובץ מסעיף 1. באותה דרך צרו <strong>XML Schema</strong> בשם <code class="inline">products.xsd</code>, והדביקו את ה-XSD מסעיף 3.</li>
+    </ul>
+
+    <h3 id="read">קוראים XML ומציגים</h3>
+    <p>צרו <code class="inline">XmlController</code> (<a href="07-new-pages.html#new-controller">מדריך 7</a>). בראש הקובץ הוסיפו <code class="inline">using System.Xml.Linq;</code> ו-<code class="inline">using System.Xml.Schema;</code>:</p>
+<pre class="code-block">public class XmlController : Controller
+{
+    private const string XmlPath = "XmlData/products.xml";
+    private const string XsdPath = "XmlData/products.xsd";
+
+    public IActionResult Index()
+    {
+        // טוענים את הקובץ, ועוברים על כל ה-product שבשורש
+        XDocument doc = XDocument.Load(XmlPath);
+        var products = new List&lt;Product&gt;();
+
+        foreach (XElement p in doc.Root.Elements("product"))
+        {
+            products.Add(new Product
+            {
+                Id = (int)p.Attribute("id"),
+                Name = (string)p.Element("name"),
+                Price = (decimal)p.Element("price"),
+                Description = (string)p.Element("description")
+            });
+        }
+        return View(products);
+    }
+}</pre>
+    <table class="simple">
+        <tr><th>מה כותבים</th><th>מה מקבלים</th></tr>
+        <tr><td><code class="inline">XDocument.Load("...")</code></td><td>את כל הקובץ, כאובייקט ב-C#</td></tr>
+        <tr><td><code class="inline">doc.Root</code></td><td>את אלמנט השורש (<code class="inline">products</code>)</td></tr>
+        <tr><td><code class="inline">.Elements("product")</code></td><td>את כל האלמנטים בשם הזה שבתוכו</td></tr>
+        <tr><td><code class="inline">(string)p.Element("name")</code></td><td>את הטקסט של אלמנט (או <code class="inline">null</code> אם אין)</td></tr>
+        <tr><td><code class="inline">(int)p.Attribute("id")</code></td><td>את הערך של תכונה, כמספר</td></tr>
+    </table>
+    <p>ה-View הוא בדיוק כמו ה-<code class="inline">Index</code> של המוצרים (<a href="10-models.html#show-products">מדריך 10</a>): <code class="inline">@model List&lt;Product&gt;</code> ולולאת <code class="inline">@foreach</code>. זו ההפרדה בין נתונים לתצוגה: אותו View, והנתונים הגיעו מקובץ XML במקום מרשימה.</p>
+
+    <h3 id="validate">בודקים את הקובץ מול ה-XSD</h3>
+    <p>הוסיפו ל-<code class="inline">XmlController</code>:</p>
+<pre class="code-block">public IActionResult Validate()
+{
+    var schemas = new XmlSchemaSet();
+    schemas.Add("", XsdPath);
+
+    XDocument doc = XDocument.Load(XmlPath);
+    var errors = new List&lt;string&gt;();
+
+    // על כל בעיה, הפונקציה הקטנה מוסיפה את ההודעה לרשימה
+    doc.Validate(schemas, (sender, e) =&gt; errors.Add(e.Message));
+
+    return View(errors);
+}</pre>
+    <p>וה-View, <code class="inline">Views/Xml/Validate.cshtml</code>:</p>
+<pre class="code-block" data-preview>@model List&lt;string&gt;
+
+@if (Model.Count == 0)
+{
+    &lt;div class="alert alert-success"&gt;✅ הקובץ תקין לפי ה-XSD&lt;/div&gt;
+}
+else
+{
+    &lt;div class="alert alert-danger"&gt;
+        ❌ נמצאו @Model.Count בעיות:
+        &lt;ul&gt;
+            @foreach (var error in Model)
+            {
+                &lt;li dir="ltr"&gt;@error&lt;/li&gt;
+            }
+        &lt;/ul&gt;
+    &lt;/div&gt;
+}</pre><template class="code-sample"><div class="alert alert-danger">❌ נמצאו 1 בעיות:<ul><li dir="ltr">The 'price' element is invalid - The value 'חמש' is invalid according to its datatype 'http://www.w3.org/2001/XMLSchema:decimal'</li></ul></div></template>
+    <div class="checkpoint">היכנסו ל-<code class="inline">/Xml/Validate</code>: הקובץ תקין. עכשיו שנו ב-<code class="inline">products.xml</code> מחיר ל-<code class="inline">חמש</code>, או מחקו <code class="inline">&lt;name&gt;</code> של מוצר, ורעננו. השגיאה אומרת בדיוק מה לא מתאים.</div>
+
+    <h3 id="save">שומרים לקובץ XML</h3>
+    <p>מוסיפים מוצר חדש לקובץ: טוענים, מוסיפים אלמנט, ושומרים. הוסיפו ל-<code class="inline">XmlController</code> (את הטופס עצמו בונים כמו ב<a href="11-forms.html">מדריך 11</a>):</p>
+<pre class="code-block">[HttpPost]
+[ValidateAntiForgeryToken]
+public IActionResult Create(Product product)
+{
+    XDocument doc = XDocument.Load(XmlPath);
+
+    // Id חדש: הגבוה ביותר בקובץ ועוד 1
+    int newId = doc.Root.Elements("product").Max(p =&gt; (int)p.Attribute("id")) + 1;
+
+    doc.Root.Add(new XElement("product",
+        new XAttribute("id", newId),
+        new XElement("name", product.Name),
+        new XElement("price", product.Price)));
+
+    doc.Save(XmlPath);
+    return RedirectToAction("Index");
+}</pre>
+    <div class="warning"><strong>⚠️ XML זה לא מסד נתונים.</strong> הוא מתאים לקבצים קטנים, לגיבוי ולהעברת נתונים בין מערכות. כשהרבה משתמשים כותבים באותו זמן, או כשיש הרבה נתונים, מסד נתונים עדיף.</div>
+
+    <!-- ===================== 5 ===================== -->
+    <h2 id="json">5. ו-JSON?</h2>
+    <div class="explanation"><strong>📝 לא בתוכנית הבגרות</strong>, אבל JSON הוא הפורמט הנפוץ היום, ואתם כבר משתמשים בו: הקובץ <code class="inline">appsettings.json</code> בפרויקט, העגלה ב-<a href="adv-e-cart.html">מתקדם ה</a>, ו-<a href="adv-d-fetch.html">JS שמדבר עם השרת</a>.</div>
+    <p>אותם שני מוצרים, ב-JSON:</p>
+<pre class="code-block" data-lang="javascript">[
+    { "id": 1, "category": "ציוד לבית הספר", "name": "עט כחול", "price": 5 },
+    { "id": 2, "category": "תיקים", "name": "תיק גב", "price": 89,
+      "description": "תיק עם שני תאים" }
+]</pre>
+    <table class="simple">
+        <tr><th></th><th>XML</th><th>JSON</th></tr>
+        <tr><td>נראה כמו</td><td>HTML, עם תגיות</td><td>אובייקטים ומערכים של JavaScript</td></tr>
+        <tr><td>אורך</td><td>ארוך יותר (כל שם כתוב פעמיים)</td><td>קצר יותר</td></tr>
+        <tr><td>תכונות</td><td>יש אלמנטים ויש תכונות</td><td>רק זוגות של שם וערך</td></tr>
+        <tr><td>סוגים</td><td>הכול טקסט, ו-XSD קובע סוגים</td><td>מספר, טקסט, true/false ו-null מובנים</td></tr>
+        <tr><td>בדיקת מבנה</td><td>XSD</td><td>JSON Schema (פחות נפוץ)</td></tr>
+        <tr><td>ב-C#</td><td><code class="inline">XDocument</code></td><td><code class="inline">JsonSerializer.Serialize</code> ו-<code class="inline">Deserialize</code></td></tr>
+        <tr><td>איפה פוגשים</td><td>מסמכי Office, RSS, מערכות ותיקות, קבצי ‎.csproj</td><td>רוב האתרים והאפליקציות היום</td></tr>
+    </table>
+    <p>ב-C#, הפיכת רשימה ל-JSON וחזרה היא שורה אחת (<code class="inline">using System.Text.Json;</code>):</p>
+<pre class="code-block">string json = JsonSerializer.Serialize(products);                    // רשימה ← טקסט
+List&lt;Product&gt; list = JsonSerializer.Deserialize&lt;List&lt;Product&gt;&gt;(json); // טקסט ← רשימה</pre>
+
+    <!-- ===================== troubleshooting ===================== -->
+    <div class="troubleshoot">
+        <h3>🔧 אם זה לא עובד</h3>
+        <ul>
+            <li><strong>FileNotFoundException / "Could not find file":</strong> הנתיב לא נכון. ודאו שהתיקייה נקראת <code class="inline">XmlData</code> בדיוק, ושהיא ישירות בתוך הפרויקט (ליד <code class="inline">Controllers</code>).</li>
+            <li><strong>XmlException עם מספר שורה:</strong> הקובץ לא Well-formed. פתחו אותו ב-Visual Studio: השגיאה מסומנת בקו אדום. בדקו תגיות סגירה ואותיות גדולות וקטנות.</li>
+            <li><strong>NullReferenceException בקריאה:</strong> שם אלמנט או תכונה בקוד לא זהה לקובץ (<code class="inline">"Name"</code> במקום <code class="inline">"name"</code>).</li>
+            <li><strong>FormatException ב-<code class="inline">(decimal)</code>:</strong> בקובץ יש ערך שהוא לא מספר. זו בדיוק הבעיה ש-XSD תופס: הריצו את <code class="inline">Validate</code>.</li>
+            <li><strong>העברית בקובץ נראית כמו ג'יבריש:</strong> ודאו שבשורה הראשונה כתוב <code class="inline">encoding="utf-8"</code>.</li>
+        </ul>
+    </div>
+
+    <div class="exercise">
+        <h3>✏️ תרגיל</h3>
+        <ol>
+            <li>כתבו קובץ XML של 3 תלמידים, עם תכונה <code class="inline">id</code> ואלמנטים לשם, כיתה וממוצע.</li>
+            <li>כתבו לו XSD: ממוצע הוא <code class="inline">xs:decimal</code>, כיתה חובה, ואפשר 0 תלמידים או יותר.</li>
+            <li>בדקו את הקובץ מול ה-XSD בפרויקט. שברו אותו בכוונה בשלוש דרכים שונות, וקראו את השגיאות.</li>
+            <li>הציגו את התלמידים בטבלה של Bootstrap.</li>
+            <li>כתבו את אותם שלושה תלמידים גם ב-JSON.</li>
+        </ol>
+    </div>
+
+    <div class="summary">
+        <h3>📌 מה למדנו</h3>
+        <ul>
+            <li>XML שומר נתונים בתגיות שאנחנו ממציאים, ומפריד בין הנתונים לתצוגה.</li>
+            <li>Well-formed: שורש אחד, כל תגית נסגרת, בסדר הנכון, ותכונות בגרשיים.</li>
+            <li>Namespace מוסיף קידומת לתגיות, כדי ששמות זהים לא יתנגשו.</li>
+            <li>XSD קובע את המבנה והסוגים, וקובץ שעומד בו הוא Valid. ב-C# בודקים עם <code class="inline">doc.Validate(...)</code>.</li>
+            <li>ב-C#: <code class="inline">XDocument.Load</code> קורא, <code class="inline">Elements</code>/<code class="inline">Attribute</code> שולפים, ו-<code class="inline">Save</code> שומר.</li>
+            <li>JSON הוא פורמט קצר ונפוץ יותר לאותה מטרה, אבל הוא לא חלק מהבגרות.</li>
+        </ul>
+    </div>
+</main>
+<script src="../assets/site.js?v=b91f3f2f"></script>
+<script>
+document.querySelectorAll('.xmlcheck').forEach(function (box) {
+    var ta = box.querySelector('textarea'), out = box.querySelector('.xmlcheck-out');
+    box.querySelector('button').addEventListener('click', function () {
+        var doc = new DOMParser().parseFromString(ta.value, 'application/xml');
+        var err = doc.querySelector('parsererror');
+        if (err) {
+            var t = (err.textContent || '').replace(/\s+/g, ' ');
+            var m = t.match(/line (\d+) at column (\d+): (.*?)(Below is|$)/i);
+            var msg = m ? 'שורה ' + m[1] + ', תו ' + m[2] + ': ' + m[3].trim() : t.trim();
+            out.className = 'xmlcheck-out bad';
+            out.textContent = '❌ לא תקין: ' + msg.trim();
+        } else {
+            out.className = 'xmlcheck-out good';
+            out.textContent = '✅ תקין (Well-formed). שורש: <' + doc.documentElement.nodeName + '>, ‏' + doc.documentElement.children.length + ' אלמנטים בתוכו.';
+        }
+    });
+});
+</script>
+</body>
+</html>

@@ -8,7 +8,7 @@
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="../assets/style.css?v=57cc1e1c">
+    <link rel="stylesheet" href="../assets/style.css?v=4b1dc446">
 </head>
 <body data-guide="data-sql">
 <main>
@@ -81,7 +81,20 @@ WHERE Id = 8;</div>
 <div class="explanation"><strong>💡 למה אי אפשר למחוק את הקטגוריה?</strong> כי יש מוצרים ש-CategoryId שלהם מצביע עליה. המסד שומר על הקשר בין הטבלאות ולא מוכן להשאיר מוצרים עם קטגוריה שלא קיימת. צריך קודם למחוק (או להעביר) את המוצרים שלה.</div>
 <div class="sql-lab" data-title="נסו (בזהירות): מה קורה כששוכחים `WHERE`?">-- זהירות! נסו, ואז לחצו &quot;איפוס המסד&quot;
 UPDATE Products SET Price = 1;</div>
-    <h2 id="real-db">8. במסד האמיתי של הפרויקט</h2>
+    <h2 id="injection">8. SQL Injection: למה לא מדביקים קלט לתוך פקודה</h2>
+<p>נניח שבאתר יש תיבת חיפוש, והקוד בונה את פקודת ה-SQL ככה, על ידי חיבור טקסטים:</p>
+<pre class="code-block" data-lang="csharp">// ❌ מסוכן! מה שהמשתמש הקליד נכנס ישר לתוך הפקודה
+string sql = &quot;SELECT * FROM Products WHERE Name = &#x27;&quot; + search + &quot;&#x27;&quot;;</pre>
+<p>משתמש רגיל מקליד <code class="inline">עט</code>, והפקודה היא <code class="inline">SELECT * FROM Products WHERE Name = &#x27;עט&#x27;</code>. אבל מה אם מישהו מקליד <code class="inline">&#x27; OR &#x27;1&#x27;=&#x27;1</code>?</p>
+<div class="sql-lab" data-title="נסו: הריצו. התנאי &#x27;1&#x27;=&#x27;1&#x27; תמיד נכון, ולכן חזרו כל המוצרים, למרות שאין מוצר בלי שם">SELECT * FROM Products WHERE Name = &#x27;&#x27; OR &#x27;1&#x27;=&#x27;1&#x27;;</div>
+<div class="concept"><span class="concept-title">📖 SQL Injection (הזרקת SQL)</span>התקפה שבה המשתמש מקליד קטע של SQL בתוך שדה בטופס, והוא הופך לחלק מהפקודה. ככה אפשר לעקוף בדיקת סיסמה, לקרוא נתונים של אחרים, ואפילו למחוק טבלאות.<span class="example">דוגמה: בטופס התחברות שבנוי ככה, הקלדה של <code class="inline">&#x27; OR &#x27;1&#x27;=&#x27;1&#x27; --</code> בשדה האימייל יכולה להכניס בלי סיסמה. ה-<code class="inline">--</code> הופך את שאר הפקודה להערה.</span></div>
+<div class="sql-lab" data-title="נסו (ואז ↺ איפוס המסד): משתמש הקליד בחיפוש פקודה שלמה, ומחק את כל המוצרים">SELECT * FROM Products WHERE Name = &#x27;&#x27;; DELETE FROM Products; --&#x27;;</div>
+<p><strong>הפתרון: פרמטרים.</strong> במקום להדביק את הקלט לתוך הפקודה, שמים בפקודה "מקום שמור" (<code class="inline">@search</code>), ושולחים את הערך בנפרד. המסד מתייחס אליו תמיד כאל ערך, ואף פעם לא כאל חלק מהפקודה:</p>
+<pre class="code-block" data-lang="csharp">// ✅ בטוח: הערך נשלח כפרמטר
+var cmd = new SqlCommand(&quot;SELECT * FROM Products WHERE Name = @search&quot;, conn);
+cmd.Parameters.AddWithValue(&quot;@search&quot;, search);</pre>
+<div class="explanation"><strong>💡 ובפרויקט שלכם?</strong> LINQ ו-Entity Framework תמיד שולחים ערכים כפרמטרים, ולכן <code class="inline">_context.Products.Where(p =&gt; p.Name == search)</code> מוגן לבד. גם עמודי ההתחברות של Identity מוגנים. הסכנה קיימת רק כשכותבים SQL כטקסט בעצמכם (<a href="data-linq.html#adonet">הדרך של ספר הלימוד</a>).</div>
+    <h2 id="real-db">9. במסד האמיתי של הפרויקט</h2>
 <p>את אותן פקודות אפשר להריץ על המסד של הפרויקט שלכם, ישר מ-Visual Studio. זכרו: המסד <strong>לא נמצא בתיקיית הפרויקט</strong>, אלא ב-SQL Server LocalDB על המחשב (ולכן במחשב אחר הוא ריק, עד שמריצים Update-Database).</p>
 <ul class="step-list"><li>תפריט <strong>View</strong> ← <strong>SQL Server Object Explorer</strong>.</li><li>פתחו: <code class="inline">(localdb)\MSSQLLocalDB</code> ← <strong>Databases</strong> ← המסד של הפרויקט (השם מתחיל ב-<code class="inline">aspnet-</code> ושם הפרויקט).</li><li>קליק ימני על המסד ← <strong>New Query</strong>. נפתח חלון לכתיבת SQL.</li><li>כתבו פקודה, למשל <code class="inline">SELECT * FROM Products</code>, ולחצו על ▶ (או <span class="keyboard">Ctrl</span>+<span class="keyboard">Shift</span>+<span class="keyboard">E</span>). התוצאה מופיעה למטה.</li></ul>
 <p>שאילתות שימושיות במסד האמיתי:</p>
@@ -113,7 +126,7 @@ SELECT TOP 5 * FROM Products ORDER BY Id DESC;</pre>
     </div>
     <p style="margin-top:1.5rem">🔎 <strong>רוצים עוד?</strong> ממשיכים ל<a href="data-linq.html">LINQ: אותן שאלות ב-C#</a>.</p>
 </main>
-<script src="../assets/site.js?v=395bbc81"></script>
+<script src="../assets/site.js?v=b91f3f2f"></script>
 <script src="../assets/datalab.js?v=2550bfa3"></script>
 </body>
 </html>
