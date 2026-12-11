@@ -202,6 +202,7 @@ public class AdminUsersController : Controller
         &lt;/tr&gt;
     }
 &lt;/table&gt;</pre>
+    <p class="change-note">אחרי <a href="18-login.html#application-user">מדריך 18, סעיף 3</a>, גם כאן מחליפים ל-<code class="inline">ApplicationUser</code>: ב-Controller (<code class="inline">UserManager&lt;ApplicationUser&gt;</code>) וב-View, בשורה הראשונה: <code class="inline">@model List&lt;ApplicationUser&gt;</code>, ובראש הקובץ <code class="inline">@using MyProject.Data</code> (שם הפרויקט שלכם). אם נשאר <code class="inline">IdentityUser</code> רק באחד מהם תקבלו שגיאה על סוג המודל (<code class="inline">The model item passed into the ViewDataDictionary is of type ... ApplicationUser, but this ViewDataDictionary instance requires a model item of type ... IdentityUser</code>).</p>
     <div class="checkpoint">מחוברים כמנהל ונכנסים ל-<code class="inline">/AdminUsers</code>: רואים את האימיילים של כל המשתמשים. כמשתמש רגיל מקבלים Access denied.</div>
 
     <h3>שלב ב: כפתור "הפוך למנהל"</h3>

@@ -620,7 +620,7 @@ public async Task<IActionResult> MakeAdmin(string id)
         </tr>
     }
 </table>''')],
-            change='אם עשיתם את ' + G('18-login#application-user', 'מדריך 18, סעיף 3') + ' (Add Identity), החליפו כל <code class="inline">IdentityUser</code> ב-<code class="inline">ApplicationUser</code>.',
+            change='אם עשיתם את ' + G('18-login#application-user', 'מדריך 18, סעיף 3') + ' (Add Identity), החליפו כל <code class="inline">IdentityUser</code> ב-<code class="inline">ApplicationUser</code>, גם ב-View (<code class="inline">@model List&lt;ApplicationUser&gt;</code> ו-<code class="inline">@using MyProject.Data</code>).',
             guide=G('17-users', 'מדריך 17')),
 
     snippet('עמוד "הפרופיל שלי"',
