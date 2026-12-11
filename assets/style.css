@@ -994,3 +994,7 @@ html[data-theme="dark"] .bagrut { --s1: #8E74B8; --s2: #A35BB5; --s3: #3794FF; -
 .tier { display: inline-block; margin-right: 0.5rem; padding: 0.05rem 0.5rem; border-radius: 999px; font-size: 0.72rem; font-weight: 500; white-space: nowrap; vertical-align: middle; border: 1px solid var(--line-strong); color: var(--muted); }
 .tier-must { border-color: var(--purple); color: var(--purple-ink); }
 html[data-theme="dark"] .tier-must { color: #D9B8E4; }
+
+/* תרשימי Mermaid */
+pre.mermaid { background: #fff; border: 1px solid var(--border, #ddd); border-radius: 8px; padding: 12px; margin: 14px 0; overflow-x: auto; text-align: center; direction: ltr; white-space: pre; }
+pre.mermaid svg { max-width: 100%; height: auto; }

@@ -388,6 +388,17 @@
         document.head.appendChild(ps);
     }
 
+    // ---------- תרשימים (Mermaid, נטען רק בעמודים עם <pre class="mermaid">) ----------
+    var diagrams = document.querySelectorAll('pre.mermaid');
+    if (diagrams.length) {
+        var ms = el('script', { src: root + 'assets/vendor/mermaid.min.js' });
+        ms.onload = function () {
+            window.mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'strict' });
+            window.mermaid.run({ nodes: diagrams });
+        };
+        document.head.appendChild(ms);
+    }
+
     window.siteWithPrism = withPrism;  // משמש גם את העורכים של SQL ו-LINQ (datalab.js)
 
     var blocks = document.querySelectorAll('pre.code-block');

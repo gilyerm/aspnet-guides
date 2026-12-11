@@ -8,7 +8,7 @@
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-    <link rel="stylesheet" href="../assets/style.css?v=63d3947d">
+    <link rel="stylesheet" href="../assets/style.css?v=1b8e75a5">
 </head>
 <body data-guide="tool-planning">
 <main>
@@ -54,6 +54,23 @@
         <tr><td></td><td></td><td></td></tr>
         <tr><td></td><td></td><td></td></tr>
     </table>
+    <p><strong>איך זה נראה כתרשים?</strong> אפשר גם לצייר את הטבלאות והקשרים ביניהן. השורה בין שתי הטבלאות אומרת "לכל קטגוריה יש הרבה מוצרים, ולכל מוצר קטגוריה אחת":</p>
+<pre class="mermaid">
+erDiagram
+    Category ||--o{ Product : "מכילה"
+    Category {
+        int Id
+        string Name
+    }
+    Product {
+        int Id
+        string Name
+        decimal Price
+        string Image
+        int Stock
+        int CategoryId
+    }
+</pre>
     <p style="color:var(--muted)">💡 המשתמשים עצמם כבר קיימים (טבלת AspNetUsers), אין צורך במודל משלכם בשבילם.</p>
 
     <!-- ===================== 4 ===================== -->
@@ -71,6 +88,16 @@
         <tr><td></td><td></td><td></td><td></td></tr>
         <tr><td></td><td></td><td></td><td></td></tr>
     </table>
+
+    <p><strong>מפת עמודים:</strong> אחרי שרשמתם את העמודים, שרטטו איך עוברים ביניהם. כל חץ הוא קישור או כפתור באתר:</p>
+<pre class="mermaid">
+flowchart RL
+    home["דף הבית"] --> list["רשימת מוצרים"]
+    list --> details["פרטי מוצר"]
+    details --> cart["הוספה לעגלה (משתמש רשום)"]
+    home --> login["התחברות / הרשמה"]
+    home --> admin["ניהול מוצרים (מנהל)"]
+</pre>
 
     <!-- ===================== 5 ===================== -->
     <h2>5. סקיצה</h2>
@@ -110,6 +137,6 @@
         <strong>🔁 ולאורך כל הדרך:</strong> אחרי כל שלב שעובד, Commit ו-Push (מדריך 3).
     </div>
 </main>
-<script src="../assets/site.js?v=9ab56ad6"></script>
+<script src="../assets/site.js?v=8e894e89"></script>
 </body>
 </html>
