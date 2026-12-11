@@ -193,8 +193,105 @@ public IActionResult Create(Product product)
 
     <div class="checkpoint">הריצו ונכנסו ל-<code class="inline">/Products</code>. הרשימה ריקה (המוצרים הישנים היו רק בזיכרון). הוסיפו שני מוצרים בטופס. <strong>עכשיו עצרו את האתר והריצו שוב:</strong> המוצרים עדיין שם! אפשר לראות אותם גם ב-SQL Server Object Explorer, בקליק ימני על dbo.Products ← View Data.</div>
 
-    <!-- ===================== 6 ===================== -->
-    <h2>6. שינוי מודל בהמשך</h2>
+        <!-- ===================== 6 ===================== -->
+    <h2 id="edit-delete">6. עריכה ומחיקה</h2>
+    <p>עד עכשיו יש הצגה (Index, Details) והוספה (Create). חסרות שתי הפעולות האחרות של <a href="data-crud.html">CRUD</a>: עריכה ומחיקה. שתיהן עובדות באותה צורה כמו ה-<code class="inline">Create</code> ממדריך 11: <strong>Action אחד מציג (GET), ו-Action שני מקבל ושומר (POST)</strong>.</p>
+
+    <h3>עריכה</h3>
+    <p>ב-<code class="inline">ProductsController</code>, הוסיפו:</p>
+<pre class="code-block">[HttpGet]
+public IActionResult Edit(int id)
+{
+    var product = _context.Products.Find(id);
+    if (product == null)
+    {
+        return NotFound();
+    }
+    return View(product);
+}
+
+[HttpPost]
+[ValidateAntiForgeryToken]
+public IActionResult Edit(Product product)
+{
+    if (!ModelState.IsValid)
+    {
+        return View(product);
+    }
+    _context.Products.Update(product);
+    _context.SaveChanges();
+    return RedirectToAction("Index");
+}</pre>
+    <table class="simple">
+        <tr><th>מה כתוב</th><th>הסבר</th></tr>
+        <tr><td><code class="inline">Edit(int id)</code> (הראשון)</td><td>מביא את המוצר מהמסד ושולח אותו לטופס, כדי שהטופס יופיע <strong>מלא</strong> בנתונים הקיימים.</td></tr>
+        <tr><td><code class="inline">[HttpGet]</code></td><td>"ה-Action הזה מטפל רק בפתיחת עמוד". כמו ש-<code class="inline">[HttpPost]</code> מטפל רק בשליחת טופס.</td></tr>
+        <tr><td><code class="inline">Update(product)</code></td><td>כמו <code class="inline">Add</code>, אבל למוצר שכבר קיים: "שנה את השורה הזאת במסד לפי הנתונים החדשים". כמו תמיד, בלי <code class="inline">SaveChanges</code> שום דבר לא נשמר.</td></tr>
+    </table>
+    <p>הטופס: קליק ימני על <code class="inline">Edit</code> (הראשון) ← <strong>Add View</strong> ← <strong>Razor View - Empty</strong> ← <code class="inline">Edit.cshtml</code>. הדביקו בו את כל התוכן של <code class="inline">Create.cshtml</code>, ושנו שלושה דברים:</p>
+    <ul class="step-list">
+        <li>את הכותרת ב-<code class="inline">ViewData["Title"]</code> וב-<code class="inline">&lt;h1&gt;</code> ל-<strong>עריכת מוצר</strong>.</li>
+        <li>את <code class="inline">asp-action="Create"</code> בתגית <code class="inline">&lt;form&gt;</code> ל-<code class="inline">asp-action="Edit"</code>.</li>
+        <li>מיד אחרי תגית ה-<code class="inline">&lt;form&gt;</code>, הוסיפו שדה נסתר:
+<pre class="code-block">&lt;input type="hidden" asp-for="Id" /&gt;</pre>
+        </li>
+    </ul>
+    <div class="explanation"><strong>💡 למה צריך שדה נסתר ל-Id?</strong> השרת מקבל מהטופס רק מה שיש בו. בלי השדה הנסתר, ה-<code class="inline">Product</code> שמגיע ל-<code class="inline">Edit</code> יקבל <code class="inline">Id = 0</code>, והמסד לא ידע איזו שורה לעדכן. השדה הנסתר מעביר את ה-Id בלי שהמשתמש רואה אותו (<a href="11-forms.html#hidden">מדריך 11, שדה נסתר</a>).</div>
+    <div class="warning"><strong>⚠️ שדה שלא בטופס, מתאפס.</strong> <code class="inline">Update</code> כותב למסד את <strong>כל</strong> העמודות של המוצר, גם אלה שלא הופיעו בטופס. לכן כל פעם שמוסיפים שדה ל-<code class="inline">Product</code>, מוסיפים אותו גם ל-<code class="inline">Edit.cshtml</code> (בשדה רגיל, או בשדה נסתר אם לא רוצים שישנו אותו). בהמשך זה יהיה נכון לקטגוריה (מדריך 14) ולתמונה (מדריך 16).</div>
+
+    <h3>מחיקה</h3>
+    <p>מחיקה אי אפשר לבטל, ולכן עושים אותה בשני שלבים: עמוד ששואל "בטוחים?", ורק לחיצה על הכפתור שם מוחקת. הוסיפו ל-<code class="inline">ProductsController</code>:</p>
+<pre class="code-block">[HttpGet]
+public IActionResult Delete(int id)
+{
+    var product = _context.Products.Find(id);
+    if (product == null)
+    {
+        return NotFound();
+    }
+    return View(product);
+}
+
+[HttpPost, ActionName("Delete")]
+[ValidateAntiForgeryToken]
+public IActionResult DeleteConfirmed(int id)
+{
+    var product = _context.Products.Find(id);
+    if (product != null)
+    {
+        _context.Products.Remove(product);
+        _context.SaveChanges();
+    }
+    return RedirectToAction("Index");
+}</pre>
+    <div class="explanation"><strong>💡 למה <code class="inline">DeleteConfirmed</code> ו-<code class="inline">[ActionName("Delete")]</code>?</strong> שני ה-Actions צריכים את אותה כתובת (<code class="inline">/Products/Delete</code>), אבל ב-C# אי אפשר לכתוב שתי פונקציות עם אותו שם ואותם פרמטרים (<code class="inline">int id</code>). לכן לשנייה קוראים <code class="inline">DeleteConfirmed</code>, וה-<code class="inline">[ActionName("Delete")]</code> אומר "ובכל זאת, הכתובת שלי היא Delete". הדפדפן מבדיל ביניהם לפי GET או POST.</div>
+    <p>העמוד ששואל: קליק ימני על <code class="inline">Delete</code> (הראשון) ← Add View ← Razor View - Empty ← <code class="inline">Delete.cshtml</code>:</p>
+<pre class="code-block">@model Product
+@{
+    ViewData["Title"] = "מחיקת מוצר";
+}
+
+&lt;h1&gt;מחיקת מוצר&lt;/h1&gt;
+&lt;p&gt;בטוחים שרוצים למחוק את &lt;strong&gt;@Model.Name&lt;/strong&gt;?&lt;/p&gt;
+
+&lt;form asp-action="Delete" method="post"&gt;
+    &lt;input type="hidden" asp-for="Id" /&gt;
+    &lt;button type="submit" class="btn btn-danger"&gt;כן, למחוק&lt;/button&gt;
+    &lt;a asp-action="Index" class="btn btn-secondary"&gt;ביטול&lt;/a&gt;
+&lt;/form&gt;</pre>
+
+    <h3>הקישורים ברשימה</h3>
+    <p>ב-<code class="inline">Views/Products/Index.cshtml</code>, החליפו את התא שיש בו את הקישור "פרטים" (<code class="inline">&lt;td&gt;</code> אחרון בשורה) ב:</p>
+<pre class="code-block">&lt;td&gt;
+    &lt;a asp-action="Details" asp-route-id="@product.Id"&gt;פרטים&lt;/a&gt; |
+    &lt;a asp-action="Edit" asp-route-id="@product.Id"&gt;עריכה&lt;/a&gt; |
+    &lt;a asp-action="Delete" asp-route-id="@product.Id"&gt;מחיקה&lt;/a&gt;
+&lt;/td&gt;</pre>
+    <div class="checkpoint">הריצו. ערכו מחיר של מוצר ובדקו שהוא השתנה ברשימה (וגם ב-<code class="inline">View Data</code> של <code class="inline">dbo.Products</code>). מחקו מוצר ובדקו שהוא נעלם. נסו להיכנס ל-<code class="inline">/Products/Edit/999</code>: תקבלו 404.</div>
+    <p>לא חייבים לכתוב את כל זה בכל פרויקט: Visual Studio יודעת לייצר את הכול בלחיצת כפתור, כמו שנראה ב<a href="15-scaffolding.html">מדריך 15</a>. אבל עכשיו, כשתראו את הקוד שנוצר, תזהו כל חלק בו.</p>
+
+<!-- ===================== 7 ===================== -->
+    <h2>7. שינוי מודל בהמשך</h2>
     <p>כל פעם שמשנים מודל שיש לו טבלה (מוסיפים Property, מוחקים, משנים סוג), חוזרים על אותם שני צעדים:</p>
     <div class="flow">
         <div class="step"><b>1. משנים</b><span>את המודל</span></div>
@@ -241,6 +338,7 @@ Update-Database</pre>
             <li>טבלה חדשה = <code class="inline">DbSet</code> ב-<code class="inline">ApplicationDbContext</code>, ואז <code class="inline">Add-Migration</code> ו-<code class="inline">Update-Database</code>.</li>
             <li>כל שינוי במודל = Migration חדש. לא מוחקים את תיקיית Migrations.</li>
             <li>ב-Controller: <code class="inline">ToList()</code> מביא הכול, <code class="inline">Find(id)</code> מביא אחד, <code class="inline">Add</code> ואחריו <code class="inline">SaveChanges()</code> שומר.</li>
+            <li>עריכה ומחיקה עובדות כמו הוספה: Action שמציג (GET) ו-Action שמקבל (POST). <code class="inline">Update</code> לעריכה, <code class="inline">Remove</code> למחיקה, ותמיד <code class="inline">SaveChanges</code>.</li>
             <li>מסד הנתונים נמצא ב-LocalDB על המחשב. במחשב אחר מריצים <code class="inline">Update-Database</code>.</li>
         </ul>
     </div>
