@@ -59,7 +59,7 @@
 })
     .AddRoles&lt;IdentityRole&gt;()
     .AddEntityFrameworkStores&lt;ApplicationDbContext&gt;();</pre>
-    <p class="change-note">השורה <code class="inline">.AddRoles</code> קיימת רק אם עשיתם את <a href="17-users.html#admin-role">מדריך 17, סעיף 4</a>. אם לא, השמיטו אותה. ואם עשיתם את <a href="adv-c-identity.html">מתקדם ג</a>, השאירו <code class="inline">ApplicationUser</code> במקום <code class="inline">IdentityUser</code>.</p>
+    <p class="change-note">השורה <code class="inline">.AddRoles</code> קיימת רק אם עשיתם את <a href="17-users.html#admin-role">מדריך 17, סעיף 4</a>. אם לא, השמיטו אותה. אחרי שתעשו את סעיף 3, תחליפו בשורה הזאת את <code class="inline">IdentityUser</code> ב-<code class="inline">ApplicationUser</code> (<a href="#application-user">הסבר בסעיף 3</a>).</p>
     <div class="checkpoint">הירשמו עם משתמש חדש וסיסמה <code class="inline">1234</code>. ההרשמה עוברת, ואתם מחוברים מיד.</div>
     <div class="warning"><strong>⚠️ באתר אמיתי</strong> משאירים סיסמה חזקה ואישור במייל. ההגדרות הפשוטות הן לנוחות בזמן הפיתוח.</div>
 
@@ -99,6 +99,29 @@
     </ul>
     <div class="screenshot"><img src="../assets/images/vs/add-identity-dialog.webp" alt="חלון Add Identity, עם DbContext class מסומן ב-1, Database provider ב-2 וכפתור Add ב-3" style="max-width:640px"></div>
     <p>בצילום עוד לא נבחר DbContext, ולכן Add אפור. כדאי לדעת: Override all files יוצר הרבה קבצים בתיקייה <code class="inline">Areas/Identity</code>. אנחנו נערוך רק את Login, Register ו-Logout, ואת האחרים אפשר להשאיר כמו שהם.</p>
+    <h3 id="application-user">⚠️ לפני שמריצים: מתאימים את האתר ל-ApplicationUser</h3>
+    <p>Visual Studio יצרה עכשיו קובץ חדש, <code class="inline">Data/ApplicationUser.cs</code>, וכתבה את עמודי ההתחברות לפיו. אבל שאר האתר עדיין עובד עם <code class="inline">IdentityUser</code>. אם תריצו עכשיו תקבלו שגיאה כמו <code class="inline">Unable to resolve service for type 'SignInManager&lt;...ApplicationUser&gt;'</code>. כדי לתקן, מחליפים <code class="inline">IdentityUser</code> ב-<code class="inline">ApplicationUser</code> בארבעה מקומות:</p>
+    <ul class="step-list">
+        <li><strong><code class="inline">Program.cs</code>:</strong> בשורת <code class="inline">AddDefaultIdentity</code>, מחליפים רק את הסוג בסוגריים המשולשים (שאר ההגדרות נשארות):
+<pre class="code-block">builder.Services.AddDefaultIdentity&lt;<span class="change">ApplicationUser</span>&gt;(options =&gt;</pre>
+            אם <code class="inline">ApplicationUser</code> באדום: <span class="keyboard">Ctrl+.</span> ← <code class="inline">using ...Data;</code>.
+        </li>
+        <li><strong><code class="inline">Data/ApplicationDbContext.cs</code>:</strong> מוסיפים את הסוג אחרי <code class="inline">IdentityDbContext</code>:
+<pre class="code-block">public class ApplicationDbContext(DbContextOptions&lt;ApplicationDbContext&gt; options) : IdentityDbContext&lt;<span class="change">ApplicationUser</span>&gt;(options)</pre>
+        </li>
+        <li><strong><code class="inline">Views/Shared/_LoginPartial.cshtml</code>:</strong> בראש הקובץ, כך (שימו לב לשורת ה-<code class="inline">@using</code> עם שם הפרויקט שלכם):
+<pre class="code-block">@using Microsoft.AspNetCore.Identity
+@using <span class="change">MyProject</span>.Data
+@inject SignInManager&lt;<span class="change">ApplicationUser</span>&gt; SignInManager
+@inject UserManager&lt;<span class="change">ApplicationUser</span>&gt; UserManager</pre>
+            <p class="change-note">שנו את <code class="inline">MyProject</code> לשם הפרויקט שלכם (כמו ב-<code class="inline">using</code> שבראש <code class="inline">Program.cs</code>).</p>
+        </li>
+        <li><strong>בכל מקום אחר:</strong> <span class="keyboard">Ctrl+Shift+F</span>, מחפשים <code class="inline">IdentityUser</code> ובוחרים <strong>Entire Solution</strong>. אם עשיתם את <a href="17-users.html">מדריך 17</a>, המילה תופיע גם בקוד שיוצר את המנהל הראשון (<code class="inline">UserManager&lt;IdentityUser&gt;</code> ב-<code class="inline">Program.cs</code>) ובעמוד ניהול המשתמשים (<code class="inline">AdminUsersController</code>). מחליפים בכל מקום ל-<code class="inline">ApplicationUser</code>. <strong>משאירים</strong> את <code class="inline">using Microsoft.AspNetCore.Identity;</code> ואת <code class="inline">IdentityRole</code> (התפקידים נשארים כמו שהם).</li>
+    </ul>
+    <div class="explanation">
+        <strong>💡 למה בכל המקומות האלה?</strong> Identity עובד עם סוג אחד של משתמש, והסוגריים <code class="inline">&lt;...&gt;</code> אומרים לו איזה. ב-<code class="inline">Program.cs</code> מגדירים מי "המשתמש" של האתר, ב-<code class="inline">ApplicationDbContext</code> ממה לבנות את הטבלה <code class="inline">AspNetUsers</code>, וכל מקום שמבקש <code class="inline">UserManager</code> או <code class="inline">SignInManager</code> צריך לציין את אותו סוג. אם נשאר מקום אחד עם <code class="inline">IdentityUser</code>, המערכת לא מוצאת אותו.
+    </div>
+    <p>עושים Build (<span class="keyboard">Ctrl+Shift+B</span>). אין צורך ב-Migration, כי <code class="inline">ApplicationUser</code> עדיין ריק ולא שינינו את הטבלאות. אם בכל זאת מופיעה הודעה על "pending model changes", מריצים <code class="inline">Add-Migration FixUserType</code> ואז <code class="inline">Update-Database</code> (מיגרציה ריקה, ללא נזק).</p>
     <div class="checkpoint">נוצרה התיקייה <code class="inline">Areas/Identity/Pages/Account</code>, ובה <code class="inline">Login.cshtml</code>, ‏<code class="inline">Logout.cshtml</code> ו-<code class="inline">Register.cshtml</code>. לכל אחד יש גם קובץ <code class="inline">.cshtml.cs</code> (לחצו על החץ שלידו ב-Solution Explorer). הריצו את האתר: הכול עובד כמו קודם.</div>
     <div class="concept">
         <span class="concept-title">📖 מה זה ‎.cshtml.cs?</span>
@@ -155,6 +178,7 @@ public string Email { get; set; }</pre>
     <div class="troubleshoot">
         <h3>🔧 אם זה לא עובד</h3>
         <ul>
+            <li><strong>"Unable to resolve service for type SignInManager&lt;...ApplicationUser&gt;" או "No service for type UserManager&lt;IdentityUser&gt;":</strong> נשאר מקום אחד שלא הוחלף. חזרו ל<a href="#application-user">ההחלפה בסעיף 3</a>, ובדקו את ארבעת המקומות. השגיאה יכולה להופיע בכל עמוד, כי התפריט (<code class="inline">_LoginPartial</code>) נטען בכולם.</li>
             <li><strong>אחרי השינוי ב-Program.cs יש קו אדום:</strong> בדקו את הסוגריים: <code class="inline">(options =&gt; {</code> בהתחלה, ו-<code class="inline">})</code> לפני <code class="inline">.AddRoles</code> או <code class="inline">.AddEntityFrameworkStores</code>. כל שורה בפנים מסתיימת ב-<code class="inline">;</code>.</li>
             <li><strong>משתמשים ישנים לא מצליחים להתחבר אחרי השינוי:</strong> משתמש שנרשם קודם ולא אישר את החשבון עדיין לא מאושר. הירשמו עם משתמש חדש, או מחקו את הישן מהטבלה <code class="inline">AspNetUsers</code>.</li>
             <li><strong>ב-New Scaffolded Item אין Identity:</strong> ודאו שלחצתם על שם הפרויקט (ולא על תיקייה), ושהאתר לא רץ.</li>

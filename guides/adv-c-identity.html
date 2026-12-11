@@ -32,6 +32,7 @@
         מחלקה שמקבלת את כל מה שיש במחלקה אחרת, ומוסיפה משהו משלה. נכתב עם נקודתיים: <code class="inline">class ApplicationUser : IdentityUser</code>.
         <span class="example">דוגמה: <code class="inline">IdentityUser</code> כבר כולל אימייל, סיסמה ועוד. <code class="inline">ApplicationUser</code> יקבל את כל אלה, ועוד שדה אחד: שם מלא. (ראינו את זה כבר: <code class="inline">HomeController : Controller</code>.)</span>
     </div>
+    <div class="explanation"><strong>💡 כבר יש לכם את המחלקה?</strong> אם עשיתם את <a href="18-login.html#application-user">מדריך 18, סעיף 3</a>, Visual Studio כבר יצרה את <code class="inline">Data/ApplicationUser.cs</code>, ובשביל הסעיפים 1 ו-2 מספיק לפתוח אותו ולהוסיף בו את השדה <code class="inline">FullName</code> (ההחלפה של <code class="inline">IdentityUser</code> בכל האתר כבר בוצעה שם). אם עוד לא, המשיכו כאן.</div>
     <p>קליק ימני על <strong>Models</strong> ← <strong>Add</strong> ← <strong>Class</strong> ← <code class="inline">ApplicationUser.cs</code>. החליפו את כל התוכן ב:</p>
 <pre class="code-block">using Microsoft.AspNetCore.Identity;
 
