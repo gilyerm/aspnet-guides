@@ -282,7 +282,8 @@ if (result.Succeeded)
 
     <h3>גם בעמוד ההרשמה</h3>
     <p>אחרי הרשמה מוצלחת האתר מתחבר אוטומטית (כי ב<a href="18-login.html">מדריך 18</a> כיבינו את <code class="inline">RequireConfirmedAccount</code>), בלי לעבור דרך Login. לכן שומרים ב-Session גם ב-<code class="inline">Register.cshtml.cs</code>, בתוך <code class="inline">OnPostAsync</code>, לפני <code class="inline">await _signInManager.SignInAsync(user, isPersistent: false);</code>:</p>
-<pre class="code-block"><span class="change">HttpContext.Session.SetString("FullName", user.FullName);
+<pre class="code-block"><span class="change">HttpContext.Session.SetString("Email", user.Email);
+HttpContext.Session.SetString("FullName", user.FullName);
 HttpContext.Session.SetString("UserId", user.Id);</span>
 await _signInManager.SignInAsync(user, isPersistent: false);
 return LocalRedirect(returnUrl);</pre>
