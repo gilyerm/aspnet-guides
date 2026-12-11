@@ -203,6 +203,44 @@ else
         <tr><td>מסד נתונים</td><td>בשרת</td><td>לפי מה שבונים</td><td>לתמיד</td><td>מוצרים, הזמנות, משתמשים (<a href="13-database.html">מדריך 13</a>)</td></tr>
     </table>
 
+    <!-- ===================== 5 ===================== -->
+    <h2 id="with-login">5. 🌟 מחברים את זה להתחברות (Identity)</h2>
+    <p>ההתחברות שבנינו במדריך 18 ו-Session הם שני דברים נפרדים. Identity שומר שהמשתמש מחובר בעוגייה משלו (<code class="inline">.AspNetCore.Identity.Application</code>, ראיתם אותה בסעיף 3), ו-Session הוא מגירה שאתם ממלאים בעצמכם. הנה איך משתמשים בשניים יחד.</p>
+
+    <h3>דרך 1: לא צריך Session בשביל השם</h3>
+    <p>אם המשתמש מחובר, השם שלו כבר זמין בכל Controller ו-View:</p>
+<pre class="code-block">@if (User.Identity?.IsAuthenticated == true)
+{
+    &lt;p&gt;ברוכים השבים, @User.Identity.Name!&lt;/p&gt;
+}</pre>
+    <div class="warning">
+        <strong>⚠️ למה עדיף ככה:</strong> Session נמחק אחרי כ-20 דקות בלי פעילות, אבל ההתחברות של Identity נשארת. אם שומרים את השם רק ב-Session, יכול לקרות שהמשתמש עדיין מחובר, והשם נעלם. <code class="inline">User.Identity.Name</code> תמיד נכון.
+    </div>
+
+    <h3>דרך 2: שומרים ב-Session בזמן ההתחברות</h3>
+    <p>מתאים כשרוצים לשמור משהו נוסף בהתחברות (למשל התחלת עגלה). בקובץ <code class="inline">Areas/Identity/Pages/Account/Login.cshtml.cs</code>, בתוך <code class="inline">OnPostAsync</code>, מצאו את הבדיקה <code class="inline">if (result.Succeeded)</code> והוסיפו שורה:</p>
+<pre class="code-block">var result = await _signInManager.PasswordSignInAsync(Input.Email, Input.Password, Input.RememberMe, lockoutOnFailure: false);
+if (result.Succeeded)
+{
+    <span class="change">HttpContext.Session.SetString("Name", Input.Email);</span>
+    _logger.LogInformation("User logged in.");
+    return LocalRedirect(returnUrl);
+}</pre>
+    <div class="explanation">
+        <strong>💡 למה <code class="inline">Input.Email</code> ולא <code class="inline">User.Identity.Name</code>?</strong> ברגע ההתחברות, בבקשה הנוכחית, <code class="inline">User</code> עדיין לא מעודכן (הוא יתעדכן בבקשה הבאה). לכן לוקחים את האימייל ישירות מהטופס.
+    </div>
+
+    <h3>מרוקנים בהתנתקות</h3>
+    <p>ב-<code class="inline">Logout.cshtml.cs</code>, ב-<code class="inline">OnPost</code>, מיד אחרי <code class="inline">await _signInManager.SignOutAsync();</code>, הוסיפו:</p>
+<pre class="code-block"><span class="change">HttpContext.Session.Clear();</span></pre>
+    <p>בלי זה, מי שמתחבר אחריכם באותו דפדפן ימצא ב-Session את מה ששמרתם (ראו האזהרה בסעיף 1).</p>
+    <div class="checkpoint">
+        <ul style="margin:0.3rem 0 0;">
+            <li>התחברו, ובדקו ש-<code class="inline">Context.Session.GetString("Name")</code> מחזיר את האימייל (למשל בתפריט).</li>
+            <li>התנתקו, ובדקו שהוא ריק.</li>
+        </ul>
+    </div>
+
     <!-- ===================== troubleshooting ===================== -->
     <div class="troubleshoot">
         <h3>🔧 אם זה לא עובד</h3>
@@ -212,6 +250,7 @@ else
             <li><strong>האתר לא זוכר את השם:</strong> בדקו ש-<code class="inline">app.UseSession()</code> נמצא <strong>אחרי</strong> <code class="inline">app.UseRouting()</code>, ושאתם שומרים עם <code class="inline">SetString</code> לפני ה-<code class="inline">RedirectToAction</code>.</li>
             <li><strong><code class="inline">GetString</code> מסומן באדום:</strong> שמו את הסמן עליו ולחצו <span class="keyboard">Ctrl+.</span> כדי להוסיף <code class="inline">using Microsoft.AspNetCore.Http;</code>.</li>
             <li><strong>העוגייה לא נשמרת:</strong> בדקו שכתבתם <code class="inline">Response.Cookies.Append</code> (ולא Request), ושהפעולה עושה Redirect אחרי השמירה. העוגייה מגיעה לדפדפן רק עם התשובה, ונקראת רק בבקשה הבאה.</li>
+            <li><strong>אחרי התחברות <code class="inline">Session.GetString("Name")</code> ריק:</strong> בדקו שהוספתם את <code class="inline">SetString</code> בתוך <code class="inline">if (result.Succeeded)</code> ב-<code class="inline">Login.cshtml.cs</code> (סעיף 5), ושהתחברתם אחרי ההוספה. אם עברו יותר מ-20 דקות בלי פעילות, ה-Session התרוקן בעוד ההתחברות נשארה: בשביל השם משתמשים ב-<code class="inline">User.Identity.Name</code>.</li>
             <li><strong>"המבקר האחרון" נעלם:</strong> זה צפוי אחרי שעוצרים ומריצים את האתר מחדש. Application נשמר רק כל עוד השרת רץ.</li>
         </ul>
     </div>
@@ -223,6 +262,7 @@ else
             <li>הציגו גם את השעה שבה המבקר האחרון כתב את שמו (רמז: <code class="inline">DateTime.Now.ToString("HH:mm")</code>, במשתנה <code class="inline">static</code> נוסף).</li>
             <li>הוסיפו לעמוד <code class="inline">Welcome</code> כפתור "זה לא אני", שמוחק את העוגייה.</li>
             <li>מצאו ב-F12 את שלוש העוגיות מסעיף 3, ונסו למחוק את <code class="inline">.AspNetCore.Identity.Application</code>. מה קרה להתחברות?</li>
+            <li>🌟 (סעיף 5) הציגו בתפריט "שלום, [שם]" למחוברים בעזרת <code class="inline">User.Identity.Name</code>, וודאו שהוא נשאר גם אחרי ש-Session התרוקן (אפשר למחוק את עוגיית ה-Session ב-F12).</li>
         </ol>
     </div>
 
@@ -233,6 +273,7 @@ else
             <li><strong>Session</strong>: מגירה בשרת לכל מבקר. מפעילים ב-<code class="inline">Program.cs</code>, ושומרים עם <code class="inline">SetString</code>/<code class="inline">SetInt32</code>.</li>
             <li><strong>Application</strong>: משתנה <code class="inline">static</code> שמשותף לכל המבקרים, כמו "המבקר האחרון".</li>
             <li><strong>עוגייה</strong>: נשמרת בדפדפן. כותבים ב-<code class="inline">Response.Cookies</code> וקוראים מ-<code class="inline">Request.Cookies</code>.</li>
+            <li>🌟 את המשתמש המחובר קוראים עם <code class="inline">User.Identity.Name</code> (לא Session). Session מוסיפים בהתחברות עם <code class="inline">SetString</code>, ומרוקנים בהתנתקות עם <code class="inline">Session.Clear()</code>.</li>
             <li>המשתמש יכול לשנות עוגיות, שדות נסתרים ו-Query String, ולכן לא סומכים עליהם לדברים חשובים.</li>
         </ul>
     </div>
