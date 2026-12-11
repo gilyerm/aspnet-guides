@@ -249,7 +249,7 @@ public async Task&lt;IActionResult&gt; MakeAdmin(string id)
             <li><strong>האתר קורס מיד בהפעלה, עם שגיאה על מסד הנתונים (למשל "Cannot open database"):</strong> הקוד שיוצר את המנהל רץ בהפעלה, ומסד הנתונים עוד לא קיים. הריצו <code class="inline">Update-Database</code> ב-Package Manager Console, והפעילו שוב.</li>
             <li><strong>ב-AdminUsersController, <code class="inline">UserManager</code> באדום:</strong> חסר <code class="inline">using Microsoft.AspNetCore.Identity;</code> בראש הקובץ (<span class="keyboard">Ctrl+.</span>).</li>
             <li><strong>הלחצן "הפוך למנהל" לא עושה כלום, או מקבלים שגיאה 400:</strong> ודאו שהוא בתוך <code class="inline">&lt;form ... method="post"&gt;</code>, ושהפעולה <code class="inline">MakeAdmin</code> היא <code class="inline">[HttpPost]</code>.</li>
-            <li><strong>"No service for type UserManager":</strong> הפרויקט לא נוצר עם Individual Accounts. אם עשיתם את <a href="adv-c-identity.html">מתקדם ג</a>, כתבו <code class="inline">ApplicationUser</code> במקום <code class="inline">IdentityUser</code>.</li>
+            <li><strong>"No service for type UserManager":</strong> הפרויקט לא נוצר עם Individual Accounts. אם עשיתם את <a href="18-login.html#application-user">מדריך 18, סעיף 3</a>, כתבו <code class="inline">ApplicationUser</code> במקום <code class="inline">IdentityUser</code>.</li>
             <li><strong>במחשב אחר המשתמש לא מנהל:</strong> מסד הנתונים שם חדש וריק (מדריך 13). הירשמו שם עם אותו אימייל, והקוד ייתן לו את התפקיד בהפעלה הבאה.</li>
         </ul>
     </div>
