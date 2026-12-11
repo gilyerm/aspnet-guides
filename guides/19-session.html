@@ -236,7 +236,8 @@ if (result.Succeeded)
 {
     <span class="change">var user = await _signInManager.UserManager.FindByEmailAsync(Input.Email);
     HttpContext.Session.SetString("FullName", user.FullName);
-    HttpContext.Session.SetString("Email", user.Email);</span>
+    HttpContext.Session.SetString("Email", user.Email);
+    HttpContext.Session.SetString("UserId", user.Id);</span>
     _logger.LogInformation("User logged in.");
     return LocalRedirect(returnUrl);
 }</pre>
@@ -251,6 +252,23 @@ HttpContext.Session.GetString("FullName")   // ב-Controller</pre>
     </div>
     <div class="explanation">
         <strong>💡 ומה אם המשתמש משנה את השם שלו אחר כך?</strong> ב-Session נשאר השם הישן עד ההתחברות הבאה. אם המידע משתנה, עדיף להביא אותו מהמסד בכל פעם, עם <code class="inline">await UserManager.GetUserAsync(User)</code> (כמו ב<a href="adv-c-identity.html#full-name-menu">מתקדם ג, סעיף 7</a>), ולא להעתיק אותו ל-Session.
+    </div>
+
+    <div class="explanation">
+        <strong>💡 האם שווה לשמור את ה-Id?</strong> כן, כשרוצים לקשר מידע למשתמש (הזמנות, עגלה, "המוצרים שלי"): בטבלה של ההזמנות שומרים <code class="inline">UserId</code> (טקסט, לא מספר), ולפיו שולפים. אבל אפשר גם בלי Session: <code class="inline">User.FindFirstValue(ClaimTypes.NameIdentifier)</code> מחזיר את ה-Id של המחובר בכל Controller (עם <code class="inline">using System.Security.Claims;</code>), והוא תמיד נכון.
+    </div>
+
+    <h3>גם בעמוד ההרשמה</h3>
+    <p>אחרי הרשמה מוצלחת האתר מתחבר אוטומטית (כי ב<a href="18-login.html">מדריך 18</a> כיבינו את <code class="inline">RequireConfirmedAccount</code>), בלי לעבור דרך עמוד ה-Login. לכן צריך לשמור ב-Session גם שם. ב-<code class="inline">Register.cshtml.cs</code>, בתוך <code class="inline">OnPostAsync</code>, מצאו את השורה <code class="inline">await _signInManager.SignInAsync(user, isPersistent: false);</code> והוסיפו לפניה:</p>
+<pre class="code-block"><span class="change">HttpContext.Session.SetString("FullName", user.FullName);
+HttpContext.Session.SetString("UserId", user.Id);</span>
+await _signInManager.SignInAsync(user, isPersistent: false);
+return LocalRedirect(returnUrl);</pre>
+    <div class="explanation">
+        <strong>💡 למה אין צורך לחפש את המשתמש במסד?</strong> בעמוד ההרשמה המשתנה <code class="inline">user</code> כבר קיים: זה ה-<code class="inline">ApplicationUser</code> שהרגע נוצר, עם ה-Id שהוא קיבל וכל השדות שמילאתם. (אם אין לכם <code class="inline">FullName</code>, השאירו רק את ה-<code class="inline">UserId</code>.)
+    </div>
+    <div class="warning">
+        <strong>⚠️ אם הפעלתם אישור במייל</strong> (<code class="inline">RequireConfirmedAccount = true</code>), אחרי ההרשמה המשתמש עדיין לא מחובר, ולכן לא שומרים ב-Session. הוא יתחבר בהמשך דרך עמוד ה-Login, ושם נשמר ה-Session.
     </div>
 
     <h3>מרוקנים בהתנתקות</h3>
