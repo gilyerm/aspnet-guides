@@ -248,18 +248,18 @@ string userId = user.Id;</pre>
 
     <h3>דרך 3 (אופציונלי, לבגרות): פרטי המשתמש ב-Session</h3>
     <p>אם בכל זאת רוצים לשמור פרטי משתמש ב-Session (למשל כי מבקשים בבחינה), עושים את זה בעמוד ההתחברות, ורק את מה שצריך להציג. בקובץ <code class="inline">Areas/Identity/Pages/Account/Login.cshtml.cs</code>, בתוך <code class="inline">OnPostAsync</code>, מצאו את הבדיקה <code class="inline">if (result.Succeeded)</code>.</p>
-    <p><strong>הגרסה הפשוטה: האימייל.</strong> הוא כבר בטופס, ולכן אין צורך לפנות למסד:</p>
+    <p><strong>הגרסה הפשוטה: האימייל.</strong> הוא כבר בטופס, ולכן אין צורך לפנות למסד. שימו לב לשם המפתח: קוראים לו <code class="inline">"Email"</code> ולא <code class="inline">"Name"</code>, כי זה מה ששמור בו (שם המפתח צריך להתאים לתוכן):</p>
 <pre class="code-block">var result = await _signInManager.PasswordSignInAsync(Input.Email, Input.Password, Input.RememberMe, lockoutOnFailure: false);
 if (result.Succeeded)
 {
-    <span class="change">HttpContext.Session.SetString("Name", Input.Email);</span>
+    <span class="change">HttpContext.Session.SetString("Email", Input.Email);</span>
     _logger.LogInformation("User logged in.");
     return LocalRedirect(returnUrl);
 }</pre>
     <div class="explanation">
         <strong>💡 למה <code class="inline">Input.Email</code> ולא <code class="inline">User.Identity.Name</code>?</strong> ברגע ההתחברות, בבקשה הנוכחית, <code class="inline">User</code> עדיין לא מעודכן (הוא יתעדכן בבקשה הבאה). לכן לוקחים את האימייל ישירות מהטופס.
     </div>
-    <p><strong>שם מלא ופרטים נוספים.</strong> הכתובת והסיסמה לא מספיקות כשרוצים את <code class="inline">FullName</code> (<a href="adv-c-identity.html">מתקדם ג</a>), ולכן מביאים את המשתמש מהמסד:</p>
+    <p><strong>שם מלא ופרטים נוספים.</strong> הכתובת והסיסמה לא מספיקות כשרוצים את <code class="inline">FullName</code> (<a href="adv-c-identity.html">מתקדם ג</a>), ולכן מביאים את המשתמש מהמסד. (זה בא <strong>במקום</strong> השורה הפשוטה למעלה: שורת ה-<code class="inline">Email</code> כבר כלולה.)</p>
 <pre class="code-block">if (result.Succeeded)
 {
     <span class="change">var user = await _signInManager.UserManager.FindByEmailAsync(Input.Email);
