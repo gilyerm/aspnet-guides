@@ -287,7 +287,7 @@ HttpContext.Session.SetString("FullName", user.FullName);
 HttpContext.Session.SetString("UserId", user.Id);</span>
 await _signInManager.SignInAsync(user, isPersistent: false);
 return LocalRedirect(returnUrl);</pre>
-    <p>כאן המשתנה <code class="inline">user</code> כבר קיים, וזה ה-<code class="inline">ApplicationUser</code> שהרגע נוצר (בלי <code class="inline">FullName</code>, השאירו רק את <code class="inline">UserId</code>). אם הפעלתם אישור במייל (<code class="inline">RequireConfirmedAccount = true</code>), אחרי ההרשמה המשתמש עדיין לא מחובר, ולכן לא שומרים כאן.</p>
+    <p>כאן המשתנה <code class="inline">user</code> כבר קיים, וזה ה-<code class="inline">ApplicationUser</code> שהרגע נוצר (אם עשיתם רק את הגרסה הפשוטה בהתחברות, השאירו רק את שורת ה-<code class="inline">Email</code> ומחקו את השתיים האחרות). אם הפעלתם אישור במייל (<code class="inline">RequireConfirmedAccount = true</code>), אחרי ההרשמה המשתמש עדיין לא מחובר, ולכן לא שומרים כאן.</p>
 
     <h3>מרוקנים בהתנתקות</h3>
     <p>ב-<code class="inline">Logout.cshtml.cs</code>, ב-<code class="inline">OnPost</code>, מיד אחרי <code class="inline">await _signInManager.SignOutAsync();</code>, הוסיפו:</p>
