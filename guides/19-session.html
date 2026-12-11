@@ -205,89 +205,76 @@ else
 
     <!-- ===================== 5 ===================== -->
     <h2 id="with-login">5. 🌟 מחברים את זה להתחברות (Identity)</h2>
-    <p>ההתחברות שבנינו במדריך 18 ו-Session הם שני דברים נפרדים. Identity שומר שהמשתמש מחובר בעוגייה משלו (<code class="inline">.AspNetCore.Identity.Application</code>, ראיתם אותה בסעיף 3), ו-Session הוא מגירה שאתם ממלאים בעצמכם. הנה איך משתמשים בשניים יחד.</p>
-
+    <p>ההתחברות שבנינו במדריך 18 ו-Session הם שני דברים נפרדים. Identity שומר שהמשתמש מחובר בעוגייה משלו (<code class="inline">.AspNetCore.Identity.Application</code>, ראיתם אותה בסעיף 3), ו-Session הוא מגירה שאתם ממלאים בעצמכם. כלל אצבע:</p>
+    <table class="simple">
+        <tr><th>מה צריך</th><th>מאיפה לקחת</th></tr>
+        <tr><td>מי המשתמש המחובר: אימייל, שם מלא, Id</td><td><strong>מ-Identity</strong> (דרך 1)</td></tr>
+        <tr><td>מידע זמני: עגלה, "המוצר האחרון שצפיתי בו", שלב בטופס</td><td><strong>מ-Session</strong> (דרך 2)</td></tr>
+    </table>
     <div class="explanation">
-        <strong>💡 למה בכלל Session, אם Identity כבר יודע מי מחובר?</strong> ספר הלימוד והבחינה בנויים על Session, ולכן חשוב לדעת להשתמש בו. ובפרויקט אמיתי הוא מתאים למידע זמני שלא שייך למשתמש עצמו (עגלה, שלב בטופס). <strong>את זהות המשתמש עצמה</strong> עדיף לקחת מ-Identity (דרך 1), כי היא תמיד נכונה, וב-Session רק לשמור מה שצריך להציג במהירות.
+        <strong>💡 למה בכלל Session, אם Identity כבר יודע מי מחובר?</strong> כי Session הוא כלי לזיכרון זמני של המבקר, ובפרויקט אמיתי יש לו הרבה שימושים שלא קשורים למשתמש עצמו. וגם כי ספר הלימוד והבחינה בנויים עליו.
     </div>
 
-    <h3>דרך 1: שם המשתמש, בלי Session</h3>
-    <p>אם המשתמש מחובר, שם המשתמש שלו (אצלנו: האימייל) כבר זמין בכל Controller ו-View:</p>
+    <h3>דרך 1 (מומלצת): לוקחים את המשתמש מ-Identity</h3>
+    <p><strong>האימייל</strong> (שם המשתמש) זמין בכל Controller ו-View:</p>
 <pre class="code-block">@if (User.Identity?.IsAuthenticated == true)
 {
     &lt;p&gt;ברוכים השבים, @User.Identity.Name!&lt;/p&gt;
 }</pre>
+    <p><strong>שם מלא ושאר הפרטים</strong> (שדות ש-<a href="adv-c-identity.html">מתקדם ג</a> הוסיף) מביאים מהמסד עם <code class="inline">GetUserAsync</code>. ב-<code class="inline">_LoginPartial.cshtml</code> כבר יש <code class="inline">UserManager</code> מוזרק:</p>
+<pre class="code-block">@{ var user = await UserManager.GetUserAsync(User); }
+&lt;span&gt;שלום, @user?.FullName&lt;/span&gt;</pre>
+    <p>וב-Controller מזריקים <code class="inline">UserManager&lt;ApplicationUser&gt;</code> בבנאי (כמו <code class="inline">_context</code>), ואז:</p>
+<pre class="code-block">var user = await _userManager.GetUserAsync(User);
+string fullName = user.FullName;
+string userId = user.Id;</pre>
+    <div class="explanation">
+        <strong>💡 ה-Id של המשתמש:</strong> כשרוצים לקשר מידע למשתמש (הזמנות, "המוצרים שלי"), שומרים בטבלה <code class="inline">UserId</code> מסוג <strong>טקסט</strong> (לא מספר). את ה-Id של המחובר אפשר לקבל גם בלי לגשת למסד: <code class="inline">User.FindFirstValue(ClaimTypes.NameIdentifier)</code> (עם <code class="inline">using System.Security.Claims;</code>).
+    </div>
     <div class="warning">
-        <strong>⚠️ למה עדיף ככה:</strong> Session נמחק אחרי כ-20 דקות בלי פעילות, אבל ההתחברות של Identity נשארת. אם שומרים את השם רק ב-Session, יכול לקרות שהמשתמש עדיין מחובר, והשם נעלם. <code class="inline">User.Identity.Name</code> תמיד נכון.
-    </div>
-    <div class="explanation">
-        <strong>💡 ושם מלא?</strong> <code class="inline">User.Identity.Name</code> הוא האימייל, לא <code class="inline">FullName</code>. שם מלא אפשר להביא מהמסד בכל בקשה עם <code class="inline">await UserManager.GetUserAsync(User)</code> (<a href="adv-c-identity.html#full-name-menu">מתקדם ג, סעיף 7</a>), או לשמור ב-Session בזמן ההתחברות (דרך 3 למטה).
+        <strong>⚠️ למה לא להעתיק את פרטי המשתמש ל-Session:</strong> Session נמחק אחרי כ-20 דקות בלי פעילות, אבל ההתחברות של Identity נשארת, ולכן אפשר להיות מחובר בלי שם ב-Session. וגם אם המשתמש משנה את השם, ב-Session נשאר השם הישן. <code class="inline">GetUserAsync</code> תמיד נכון. המחיר הוא פנייה קטנה למסד בכל בקשה, וזה זניח באתר כזה.
     </div>
 
-    <h3>דרך 2: שומרים ב-Session בזמן ההתחברות</h3>
-    <p>מתאים כשרוצים לשמור משהו נוסף בהתחברות (למשל התחלת עגלה). בקובץ <code class="inline">Areas/Identity/Pages/Account/Login.cshtml.cs</code>, בתוך <code class="inline">OnPostAsync</code>, מצאו את הבדיקה <code class="inline">if (result.Succeeded)</code> והוסיפו שורה:</p>
-<pre class="code-block">var result = await _signInManager.PasswordSignInAsync(Input.Email, Input.Password, Input.RememberMe, lockoutOnFailure: false);
-if (result.Succeeded)
+    <h3>דרך 2: Session למידע זמני</h3>
+    <p>לדוגמה, "המוצר האחרון שצפיתם בו". ב-<code class="inline">ProductsController</code>, בתחילת הפעולה <code class="inline">Details</code> (ה-<code class="inline">id</code> שם הוא <code class="inline">int?</code>, ולכן <code class="inline">.Value</code>):</p>
+<pre class="code-block">HttpContext.Session.SetInt32("LastProductId", id.Value);</pre>
+    <p>ובפעולה <code class="inline">Index</code>, לפני ה-<code class="inline">return View</code>:</p>
+<pre class="code-block">ViewBag.LastProductId = HttpContext.Session.GetInt32("LastProductId");</pre>
+    <p>ובעמוד <code class="inline">Index.cshtml</code>:</p>
+<pre class="code-block">@if (ViewBag.LastProductId != null)
 {
-    <span class="change">HttpContext.Session.SetString("Name", Input.Email);</span>
-    _logger.LogInformation("User logged in.");
-    return LocalRedirect(returnUrl);
+    &lt;a asp-action="Details" asp-route-id="@ViewBag.LastProductId"&gt;המוצר האחרון שצפיתם בו&lt;/a&gt;
 }</pre>
-    <div class="explanation">
-        <strong>💡 למה <code class="inline">Input.Email</code> ולא <code class="inline">User.Identity.Name</code>?</strong> ברגע ההתחברות, בבקשה הנוכחית, <code class="inline">User</code> עדיין לא מעודכן (הוא יתעדכן בבקשה הבאה). לכן לוקחים את האימייל ישירות מהטופס.
-    </div>
+    <div class="checkpoint">היכנסו לפרטים של מוצר, וחזרו לרשימה: מופיע הקישור למוצר האחרון. בחלון InPrivate (מבקר אחר) הוא לא מופיע.</div>
 
-    <h3>דרך 3: שומרים כמה פרטים של המשתמש (למשל שם מלא)</h3>
-    <p>הכתובת והסיסמה מהטופס לא מספיקות כשרוצים את <code class="inline">FullName</code> (<a href="adv-c-identity.html">מתקדם ג</a>). צריך להביא את המשתמש מהמסד. ב-<code class="inline">Login.cshtml.cs</code>, בתוך <code class="inline">if (result.Succeeded)</code>:</p>
+    <h3>דרך 3 (אופציונלי, לבגרות): פרטי המשתמש ב-Session</h3>
+    <p>אם בכל זאת רוצים לשמור פרטי משתמש ב-Session (למשל כי מבקשים בבחינה), עושים את זה בעמוד ההתחברות, ורק את מה שצריך להציג.</p>
+    <p>ב-<code class="inline">Areas/Identity/Pages/Account/Login.cshtml.cs</code>, בתוך <code class="inline">OnPostAsync</code>, בתוך <code class="inline">if (result.Succeeded)</code>:</p>
 <pre class="code-block">if (result.Succeeded)
 {
     <span class="change">var user = await _signInManager.UserManager.FindByEmailAsync(Input.Email);
     HttpContext.Session.SetString("FullName", user.FullName);
-    HttpContext.Session.SetString("Email", user.Email);
     HttpContext.Session.SetString("UserId", user.Id);</span>
     _logger.LogInformation("User logged in.");
     return LocalRedirect(returnUrl);
 }</pre>
-    <p>וכך קוראים ב-View או ב-Controller:</p>
-<pre class="code-block">@Context.Session.GetString("FullName")      // ב-View
-HttpContext.Session.GetString("FullName")   // ב-Controller</pre>
-    <div class="explanation">
-        <strong>💡 מה הקוד עושה?</strong> <code class="inline">_signInManager.UserManager</code> הוא ה-<code class="inline">UserManager</code> של Identity, ו-<code class="inline">FindByEmailAsync</code> מביא את המשתמש מהמסד כ-<code class="inline">ApplicationUser</code>, עם כל השדות שהוספתם לו. אחר כך שומרים ב-Session רק מה שצריך, כל פרט במפתח משלו.
-    </div>
+    <p>קוראים אותם עם <code class="inline">@Context.Session.GetString("FullName")</code> ב-View, או <code class="inline">HttpContext.Session.GetString("FullName")</code> ב-Controller. אחרי התחברות, מדוע מביאים את המשתמש מהמסד ולא משתמשים ב-<code class="inline">User.Identity.Name</code>? כי ברגע ההתחברות <code class="inline">User</code> עוד לא מעודכן (הוא יתעדכן בבקשה הבאה).</p>
     <div class="warning">
-        <strong>⚠️ לא שומרים את כל המשתמש.</strong> ל-<code class="inline">ApplicationUser</code> יש גם <code class="inline">PasswordHash</code> ושדות פנימיים, ו-Session יכול לשמור רק טקסט ומספרים. שומרים שדה אחד ב-<code class="inline">SetString</code>, או כמה שדות יחד כ-JSON (כמו שראינו בסעיף 1 לגבי רשימות). אבל גם אז רק מה שצריך להציג.
-    </div>
-    <div class="explanation">
-        <strong>💡 ומה אם המשתמש משנה את השם שלו אחר כך?</strong> ב-Session נשאר השם הישן עד ההתחברות הבאה. אם המידע משתנה, עדיף להביא אותו מהמסד בכל פעם, עם <code class="inline">await UserManager.GetUserAsync(User)</code> (כמו ב<a href="adv-c-identity.html#full-name-menu">מתקדם ג, סעיף 7</a>), ולא להעתיק אותו ל-Session.
-    </div>
-
-    <div class="explanation">
-        <strong>💡 האם שווה לשמור את ה-Id?</strong> כן, כשרוצים לקשר מידע למשתמש (הזמנות, עגלה, "המוצרים שלי"): בטבלה של ההזמנות שומרים <code class="inline">UserId</code> (טקסט, לא מספר), ולפיו שולפים. אבל אפשר גם בלי Session: <code class="inline">User.FindFirstValue(ClaimTypes.NameIdentifier)</code> מחזיר את ה-Id של המחובר בכל Controller (עם <code class="inline">using System.Security.Claims;</code>), והוא תמיד נכון.
+        <strong>⚠️ לא שומרים את כל ה-<code class="inline">ApplicationUser</code>.</strong> יש בו גם <code class="inline">PasswordHash</code>, ו-Session יכול לשמור רק טקסט ומספרים. שומרים שדה אחד בכל מפתח (<code class="inline">SetString</code>), או כמה שדות כ-JSON.
     </div>
 
     <h3>גם בעמוד ההרשמה</h3>
-    <p>אחרי הרשמה מוצלחת האתר מתחבר אוטומטית (כי ב<a href="18-login.html">מדריך 18</a> כיבינו את <code class="inline">RequireConfirmedAccount</code>), בלי לעבור דרך עמוד ה-Login. לכן צריך לשמור ב-Session גם שם. ב-<code class="inline">Register.cshtml.cs</code>, בתוך <code class="inline">OnPostAsync</code>, מצאו את השורה <code class="inline">await _signInManager.SignInAsync(user, isPersistent: false);</code> והוסיפו לפניה:</p>
+    <p>אחרי הרשמה מוצלחת האתר מתחבר אוטומטית (כי ב<a href="18-login.html">מדריך 18</a> כיבינו את <code class="inline">RequireConfirmedAccount</code>), בלי לעבור דרך Login. לכן שומרים ב-Session גם ב-<code class="inline">Register.cshtml.cs</code>, בתוך <code class="inline">OnPostAsync</code>, לפני <code class="inline">await _signInManager.SignInAsync(user, isPersistent: false);</code>:</p>
 <pre class="code-block"><span class="change">HttpContext.Session.SetString("FullName", user.FullName);
 HttpContext.Session.SetString("UserId", user.Id);</span>
 await _signInManager.SignInAsync(user, isPersistent: false);
 return LocalRedirect(returnUrl);</pre>
-    <div class="explanation">
-        <strong>💡 למה אין צורך לחפש את המשתמש במסד?</strong> בעמוד ההרשמה המשתנה <code class="inline">user</code> כבר קיים: זה ה-<code class="inline">ApplicationUser</code> שהרגע נוצר, עם ה-Id שהוא קיבל וכל השדות שמילאתם. (אם אין לכם <code class="inline">FullName</code>, השאירו רק את ה-<code class="inline">UserId</code>.)
-    </div>
-    <div class="warning">
-        <strong>⚠️ אם הפעלתם אישור במייל</strong> (<code class="inline">RequireConfirmedAccount = true</code>), אחרי ההרשמה המשתמש עדיין לא מחובר, ולכן לא שומרים ב-Session. הוא יתחבר בהמשך דרך עמוד ה-Login, ושם נשמר ה-Session.
-    </div>
+    <p>כאן המשתנה <code class="inline">user</code> כבר קיים, וזה ה-<code class="inline">ApplicationUser</code> שהרגע נוצר (בלי <code class="inline">FullName</code>, השאירו רק את <code class="inline">UserId</code>). אם הפעלתם אישור במייל (<code class="inline">RequireConfirmedAccount = true</code>), אחרי ההרשמה המשתמש עדיין לא מחובר, ולכן לא שומרים כאן.</p>
 
     <h3>מרוקנים בהתנתקות</h3>
     <p>ב-<code class="inline">Logout.cshtml.cs</code>, ב-<code class="inline">OnPost</code>, מיד אחרי <code class="inline">await _signInManager.SignOutAsync();</code>, הוסיפו:</p>
 <pre class="code-block"><span class="change">HttpContext.Session.Clear();</span></pre>
-    <p>בלי זה, מי שמתחבר אחריכם באותו דפדפן ימצא ב-Session את מה ששמרתם (ראו האזהרה בסעיף 1).</p>
-    <div class="checkpoint">
-        <ul style="margin:0.3rem 0 0;">
-            <li>התחברו, ובדקו ש-<code class="inline">Context.Session.GetString("Name")</code> מחזיר את האימייל (למשל בתפריט).</li>
-            <li>התנתקו, ובדקו שהוא ריק.</li>
-        </ul>
-    </div>
+    <p>בלי זה, מי שמתחבר אחריכם באותו דפדפן ימצא ב-Session את מה ששמרתם (ראו האזהרה בסעיף 1). זה נכון לכל שימוש ב-Session, גם לעגלה מדרך 2.</p>
 
     <!-- ===================== troubleshooting ===================== -->
     <div class="troubleshoot">
@@ -298,7 +285,7 @@ return LocalRedirect(returnUrl);</pre>
             <li><strong>האתר לא זוכר את השם:</strong> בדקו ש-<code class="inline">app.UseSession()</code> נמצא <strong>אחרי</strong> <code class="inline">app.UseRouting()</code>, ושאתם שומרים עם <code class="inline">SetString</code> לפני ה-<code class="inline">RedirectToAction</code>.</li>
             <li><strong><code class="inline">GetString</code> מסומן באדום:</strong> שמו את הסמן עליו ולחצו <span class="keyboard">Ctrl+.</span> כדי להוסיף <code class="inline">using Microsoft.AspNetCore.Http;</code>.</li>
             <li><strong>העוגייה לא נשמרת:</strong> בדקו שכתבתם <code class="inline">Response.Cookies.Append</code> (ולא Request), ושהפעולה עושה Redirect אחרי השמירה. העוגייה מגיעה לדפדפן רק עם התשובה, ונקראת רק בבקשה הבאה.</li>
-            <li><strong>אחרי התחברות <code class="inline">Session.GetString("Name")</code> ריק:</strong> בדקו שהוספתם את <code class="inline">SetString</code> בתוך <code class="inline">if (result.Succeeded)</code> ב-<code class="inline">Login.cshtml.cs</code> (סעיף 5), ושהתחברתם אחרי ההוספה. אם עברו יותר מ-20 דקות בלי פעילות, ה-Session התרוקן בעוד ההתחברות נשארה: בשביל השם משתמשים ב-<code class="inline">User.Identity.Name</code>.</li>
+            <li><strong>אחרי התחברות <code class="inline">Session.GetString("FullName")</code> ריק:</strong> בדקו שהוספתם את <code class="inline">SetString</code> בתוך <code class="inline">if (result.Succeeded)</code> ב-<code class="inline">Login.cshtml.cs</code> (סעיף 5, דרך 3), ושהתחברתם אחרי ההוספה. אם עברו יותר מ-20 דקות בלי פעילות, ה-Session התרוקן בעוד ההתחברות נשארה: לפרטי המשתמש עדיף <code class="inline">GetUserAsync</code> (דרך 1).</li>
             <li><strong>"המבקר האחרון" נעלם:</strong> זה צפוי אחרי שעוצרים ומריצים את האתר מחדש. Application נשמר רק כל עוד השרת רץ.</li>
         </ul>
     </div>
@@ -310,7 +297,7 @@ return LocalRedirect(returnUrl);</pre>
             <li>הציגו גם את השעה שבה המבקר האחרון כתב את שמו (רמז: <code class="inline">DateTime.Now.ToString("HH:mm")</code>, במשתנה <code class="inline">static</code> נוסף).</li>
             <li>הוסיפו לעמוד <code class="inline">Welcome</code> כפתור "זה לא אני", שמוחק את העוגייה.</li>
             <li>מצאו ב-F12 את שלוש העוגיות מסעיף 3, ונסו למחוק את <code class="inline">.AspNetCore.Identity.Application</code>. מה קרה להתחברות?</li>
-            <li>🌟 (סעיף 5) הציגו בתפריט "שלום, [שם]" למחוברים בעזרת <code class="inline">User.Identity.Name</code>, וודאו שהוא נשאר גם אחרי ש-Session התרוקן (אפשר למחוק את עוגיית ה-Session ב-F12).</li>
+            <li>🌟 (סעיף 5) הציגו בתפריט "שלום, [שם מלא]" למחוברים בעזרת <code class="inline">GetUserAsync</code>, וודאו שהוא נשאר גם אחרי שמוחקים את עוגיית ה-Session ב-F12.</li>
         </ol>
     </div>
 
@@ -321,7 +308,7 @@ return LocalRedirect(returnUrl);</pre>
             <li><strong>Session</strong>: מגירה בשרת לכל מבקר. מפעילים ב-<code class="inline">Program.cs</code>, ושומרים עם <code class="inline">SetString</code>/<code class="inline">SetInt32</code>.</li>
             <li><strong>Application</strong>: משתנה <code class="inline">static</code> שמשותף לכל המבקרים, כמו "המבקר האחרון".</li>
             <li><strong>עוגייה</strong>: נשמרת בדפדפן. כותבים ב-<code class="inline">Response.Cookies</code> וקוראים מ-<code class="inline">Request.Cookies</code>.</li>
-            <li>🌟 את המשתמש המחובר קוראים עם <code class="inline">User.Identity.Name</code> (לא Session). Session מוסיפים בהתחברות עם <code class="inline">SetString</code>, ומרוקנים בהתנתקות עם <code class="inline">Session.Clear()</code>.</li>
+            <li>🌟 את פרטי המשתמש המחובר מביאים מ-Identity (<code class="inline">User.Identity.Name</code> לאימייל, <code class="inline">GetUserAsync</code> לשאר), ו-Session משאירים למידע זמני כמו עגלה. מרוקנים אותו בהתנתקות עם <code class="inline">Session.Clear()</code>.</li>
             <li>המשתמש יכול לשנות עוגיות, שדות נסתרים ו-Query String, ולכן לא סומכים עליהם לדברים חשובים.</li>
         </ul>
     </div>
