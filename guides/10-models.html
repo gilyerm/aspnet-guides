@@ -59,7 +59,7 @@ public string? Description { get; set; }</pre>
 
     <table class="simple">
         <tr><th>שורה</th><th>הסבר</th></tr>
-        <tr><td><code class="inline">int Id</code></td><td>מספר שלם שמזהה כל מוצר. לכל מוצר מספר אחר. כמו תעודת זהות.</td></tr>
+        <tr><td><code class="inline">int Id</code></td><td>מספר שלם שמזהה כל מוצר. לכל מוצר מספר אחר. כמו תעודת זהות. כשיהיה לנו מסד נתונים, השם <code class="inline">Id</code> יהפוך אותו למזהה אוטומטי (<a href="13-database.html#model">מדריך 13</a>).</td></tr>
         <tr><td><code class="inline">string Name ... = ""</code></td><td>טקסט. ה-<code class="inline">= ""</code> נותן ערך התחלתי ריק, כדי שהשם לא יהיה "כלום".</td></tr>
         <tr><td><code class="inline">decimal Price</code></td><td>מספר עשרוני (כמו 12.90). משתמשים ב-decimal לכסף.</td></tr>
         <tr><td><code class="inline">string? Description</code></td><td>טקסט. סימן השאלה אומר "מותר שלא יהיה תיאור בכלל".</td></tr>

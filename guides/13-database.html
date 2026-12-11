@@ -40,7 +40,7 @@
     </div>
 
     <!-- ===================== 2 ===================== -->
-    <h2>2. מכינים את המודל</h2>
+    <h2 id="model">2. מכינים את המודל</h2>
     <p>מסד הנתונים צריך לדעת כמה ספרות לשמור למחיר. ב-<code class="inline">Models/Product.cs</code>:</p>
     <ul class="step-list">
         <li>בראש הקובץ הוסיפו:
@@ -68,6 +68,11 @@ namespace <span class="change">MyProject</span>.Models
     }
 }</pre>
     <div class="checkpoint">בדקו את עצמכם: ה-<code class="inline">using</code> בראש הקובץ, לפני <code class="inline">namespace</code>. ה-<code class="inline">[Column(...)]</code> ישר מעל <code class="inline">Price</code>, בלי שורה ריקה ביניהם. אם הקובץ שלכם כולל עוד שדות, השאירו אותם כמו שהם.</div>
+    <div class="explanation">
+        <strong>💡 איך Entity Framework יודע ש-<code class="inline">Id</code> הוא המזהה?</strong> הוא לא "מבין" את המשמעות. יש לו <strong>כלל קבוע</strong>, ואין צורך לכתוב שום דבר בשבילו: כשהוא בונה טבלה מהמחלקה <code class="inline">Product</code>, הוא מחפש מאפיין בשם <code class="inline">Id</code> (או <code class="inline">ProductId</code>, שם המחלקה ועוד Id). את המאפיין שהוא מוצא הוא הופך ל<strong>מפתח ראשי</strong>: עמודה שהערך שלה שונה בכל שורה. ואם הסוג הוא <code class="inline">int</code>, המסד גם נותן את המספר לבד: 1, 2, 3 וכן הלאה, ולכן לא כותבים <code class="inline">Id</code> בטופס.
+        <br><br>
+        <strong>מה זה אומר בפועל?</strong> אם קוראים למאפיין בשם אחר, למשל <code class="inline">Code</code>, הכלל לא יפעל וה-Migration ייכשל. אז או משאירים <code class="inline">Id</code>, או מוסיפים מעליו <code class="inline">[Key]</code> (דורש <code class="inline">using System.ComponentModel.DataAnnotations;</code>). בפרויקט שלכם פשוט משאירים <code class="inline">Id</code>.
+    </div>
 
     <!-- ===================== 3 ===================== -->
     <h2 id="dbset">3. מוסיפים DbSet</h2>
