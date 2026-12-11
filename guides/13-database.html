@@ -82,6 +82,9 @@ namespace <span class="change">MyProject</span>.Models
         <br><br>
         <strong>ואם קוראים למאפיין בשם אחר,</strong> למשל <code class="inline">Code</code>? הכלל לא יפעל, וה-Migration ייכשל. לכן אז <code class="inline">[Key]</code> הוא חובה. בפרויקט שלכם משאירים <code class="inline">Id</code>.
     </div>
+    <div class="explanation">
+        <strong>💡 ומה אם המחיר גדול מ-<code class="inline">decimal(10,2)</code>?</strong> זה נותן 8 ספרות לפני הנקודה, כלומר עד 99,999,999.99. מחיר גדול יותר גורם לשגיאה ב-<code class="inline">SaveChanges</code> (<code class="inline">Arithmetic overflow</code>), כי ה-<code class="inline">[Column]</code> רק קובע איך העמודה נוצרת ולא בודק קלט. ואם יש יותר מ-2 ספרות אחרי הנקודה, המסד לא מתלונן אלא מעגל (12.999 נשמר כ-13.00). בפרויקט זה לא יקרה, כי ב<a href="12-validation.html#rules">מדריך 12</a> מגבילים את המחיר ל-<code class="inline">[Range]</code>, והטופס דוחה ערך גדול מדי עוד לפני שהוא מגיע למסד.
+    </div>
 
     <!-- ===================== 3 ===================== -->
     <h2 id="dbset">3. מוסיפים DbSet</h2>
