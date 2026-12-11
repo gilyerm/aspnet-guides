@@ -38,17 +38,19 @@
         <li><strong>עצרו את האתר</strong>, ולחצו <span class="keyboard">Ctrl+Shift+B</span> (Build). ודאו שאין שגיאות ב-Error List. Scaffolding לא יעבוד אם יש שגיאות בקוד.</li>
         <li>ב-Solution Explorer, קליק ימני על <strong>Controllers</strong> ← <strong>Add</strong> ← <strong>New Scaffolded Item</strong>.</li>
         <li>בצד, בחרו <strong>MVC</strong>, ובמרכז בחרו <strong>MVC Controller with views, using Entity Framework</strong>. לחצו <strong>Add</strong>.</li>
-        <li>בחלון שנפתח:
+        <li>בחלון שנפתח, ממלאים את החמישה (המספרים מתאימים לצילום למטה):
             <ul>
-                <li><strong>Model class:</strong> בחרו <code class="inline">Category</code>.</li>
-                <li><strong>DbContext class:</strong> בחרו <code class="inline">ApplicationDbContext</code>.</li>
-                <li>השאירו מסומנים את <strong>Generate views</strong>, <strong>Reference script libraries</strong> ו-<strong>Use a layout page</strong>.</li>
-                <li><strong>Controller name:</strong> יופיע <code class="inline">CategoriesController</code>. השאירו אותו.</li>
+                <li><strong>1. Model class:</strong> בחרו <code class="inline">Category</code>.</li>
+                <li><strong>2. DbContext class:</strong> בחרו <code class="inline">ApplicationDbContext</code>.</li>
+                <li><strong>3. Database provider:</strong> בחרו <strong>SQL Server</strong>.</li>
+                <li><strong>4. Generate views:</strong> השאירו מסומן.</li>
+                <li><strong>5. Controller name:</strong> יופיע <code class="inline">CategoriesController</code>. השאירו אותו.</li>
             </ul>
         </li>
-        <li>לחצו <strong>Add</strong>. בפעם הראשונה Visual Studio עשויה להתקין חבילות NuGet. זה לוקח קצת זמן, חכו בסבלנות.</li>
+        <li>לחצו <strong>Add</strong> (לא Add with Copilot). הכפתור פעיל רק אחרי שמילאתם את השדות שכתוב בהם &lt;Required&gt;. בפעם הראשונה Visual Studio עשויה להתקין חבילות NuGet. זה לוקח קצת זמן, חכו בסבלנות.</li>
     </ul>
-    <div class="screenshot">כאן תבוא תמונה של חלון Add MVC Controller with views, using Entity Framework, עם השדות ממולאים</div>
+    <div class="screenshot"><img src="../assets/images/vs/scaffold-controller-dialog.webp" alt="חלון Add MVC Controller with views, using Entity Framework, עם חמשת השדות מסומנים במספרים" style="max-width:640px"></div>
+    <p>בצילום החלון עוד ריק, ובכל שדה כתוב <code class="inline">&lt;Required&gt;</code>. אלה השדות שממלאים.</p>
 
     <div class="checkpoint">נוצרו: הקובץ <code class="inline">Controllers/CategoriesController.cs</code>, והתיקייה <code class="inline">Views/Categories</code> עם חמישה קבצים: Index, Details, Create, Edit, Delete.</div>
 
