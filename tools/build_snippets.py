@@ -539,7 +539,7 @@ using (var scope = app.Services.CreateScope())
         await userManager.AddToRoleAsync(admin, "Admin");
     }
 }''')],
-            change='החליפו את האימייל. אם עשיתם את מתקדם ג, כתבו <code class="inline">ApplicationUser</code> במקום <code class="inline">IdentityUser</code>.',
+            change='החליפו את האימייל. אם עשיתם את ' + G('18-login#application-user', 'מדריך 18, סעיף 3') + ' (Add Identity), כתבו <code class="inline">ApplicationUser</code> במקום <code class="inline">IdentityUser</code>.',
             guide=G('17-users#first-admin', 'מדריך 17, סעיף 4 (כל השלבים)'),
             sid='first-admin'),
 
@@ -620,7 +620,7 @@ public async Task<IActionResult> MakeAdmin(string id)
         </tr>
     }
 </table>''')],
-            change='אם עשיתם את מתקדם ג, החליפו כל <code class="inline">IdentityUser</code> ב-<code class="inline">ApplicationUser</code>.',
+            change='אם עשיתם את ' + G('18-login#application-user', 'מדריך 18, סעיף 3') + ' (Add Identity), החליפו כל <code class="inline">IdentityUser</code> ב-<code class="inline">ApplicationUser</code>.',
             guide=G('17-users', 'מדריך 17')),
 
     snippet('עמוד "הפרופיל שלי"',
