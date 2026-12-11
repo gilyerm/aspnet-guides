@@ -63,6 +63,10 @@ namespace <span class="change">MyProject</span>.Models
         <li><strong>בכל מקום אחר:</strong> חפשו בכל הפרויקט (<span class="keyboard">Ctrl+Shift+F</span>) את המילה <code class="inline">IdentityUser</code>. אם עשיתם את מדריך 17, היא תופיע גם בקוד שיוצר את המנהל הראשון ב-<code class="inline">Program.cs</code> (<code class="inline">UserManager&lt;IdentityUser&gt;</code>). החליפו בכל מקום ל-<code class="inline">ApplicationUser</code>, <strong>חוץ</strong> מהשורה <code class="inline">: IdentityUser</code> בקובץ <code class="inline">ApplicationUser.cs</code> עצמו.</li>
     </ul>
 
+    <div class="explanation">
+        <strong>💡 למה בכל המקומות האלה?</strong> Identity עובד עם סוג אחד של משתמש, והסוגריים <code class="inline">&lt;...&gt;</code> אומרים לו איזה. ב-<code class="inline">Program.cs</code> מגדירים מי "המשתמש" של האתר. ב-<code class="inline">ApplicationDbContext</code> מגדירים ממה לבנות את הטבלה <code class="inline">AspNetUsers</code> (לכן ה-Migration הבא מוסיף לה עמודה). וכל מקום שמבקש <code class="inline">UserManager</code> או <code class="inline">SignInManager</code> צריך לציין את אותו סוג. אם נשאר אחד עם <code class="inline">IdentityUser</code>, המערכת לא מוצאת אותו.
+    </div>
+
     <!-- ===================== 3 ===================== -->
     <h2>3. Migration</h2>
     <p>עשו Build (<span class="keyboard">Ctrl+Shift+B</span>) וודאו שאין שגיאות. אחר כך, עם האתר עצור, ב-Package Manager Console:</p>
@@ -126,6 +130,7 @@ public string FullName { get; set; } = "";</pre>
         <ol>
             <li>הוסיפו למשתמש גם שדה "כיתה" (<code class="inline">public string? ClassName { get; set; }</code>), עם Migration, שדה בהרשמה, והצגה בתפריט.</li>
             <li>תרגמו לעברית את כל הטקסטים ושמות השדות בעמוד ההתחברות.</li>
+            <li>רוצים שם פרטי ושם משפחה בנפרד? זה אותו תהליך עם שני שדות: <code class="inline">FirstName</code> ו-<code class="inline">LastName</code> במקום <code class="inline">FullName</code> (במחלקה, ב-<code class="inline">InputModel</code>, ב-<code class="inline">OnPostAsync</code> ובעמוד).</li>
         </ol>
     </div>
 
