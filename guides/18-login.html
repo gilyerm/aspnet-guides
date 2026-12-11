@@ -108,6 +108,7 @@
         </li>
         <li><strong><code class="inline">Data/ApplicationDbContext.cs</code>:</strong> מוסיפים את הסוג אחרי <code class="inline">IdentityDbContext</code>:
 <pre class="code-block">public class ApplicationDbContext(DbContextOptions&lt;ApplicationDbContext&gt; options) : IdentityDbContext&lt;<span class="change">ApplicationUser</span>&gt;(options)</pre>
+            <p class="change-note">זה השלב הכי קל לפספס: בלי <code class="inline">&lt;ApplicationUser&gt;</code> האתר מתקמפל ועולה, אבל ברגע שמנסים להתחבר מתקבלת השגיאה <code class="inline">Cannot create a DbSet for 'ApplicationUser' because this type is not included in the model</code>.</p>
         </li>
         <li><strong><code class="inline">Views/Shared/_LoginPartial.cshtml</code>:</strong> בראש הקובץ, כך (שימו לב לשורת ה-<code class="inline">@using</code> עם שם הפרויקט שלכם):
 <pre class="code-block">@using Microsoft.AspNetCore.Identity
@@ -178,6 +179,7 @@ public string Email { get; set; }</pre>
     <div class="troubleshoot">
         <h3>🔧 אם זה לא עובד</h3>
         <ul>
+            <li><strong>"Cannot create a DbSet for 'ApplicationUser' because this type is not included in the model", בשורה של <code class="inline">PasswordSignInAsync</code> או <code class="inline">CreateAsync</code>:</strong> ב-<code class="inline">Data/ApplicationDbContext.cs</code> חסר <code class="inline">&lt;ApplicationUser&gt;</code> אחרי <code class="inline">IdentityDbContext</code>. הוסיפו אותו (<a href="#application-user">סעיף 3</a>), עשו Build והריצו מחדש.</li>
             <li><strong>"Unable to resolve service for type SignInManager&lt;...ApplicationUser&gt;" או "No service for type UserManager&lt;IdentityUser&gt;":</strong> נשאר מקום אחד שלא הוחלף. חזרו ל<a href="#application-user">ההחלפה בסעיף 3</a>, ובדקו את ארבעת המקומות. השגיאה יכולה להופיע בכל עמוד, כי התפריט (<code class="inline">_LoginPartial</code>) נטען בכולם.</li>
             <li><strong>אחרי השינוי ב-Program.cs יש קו אדום:</strong> בדקו את הסוגריים: <code class="inline">(options =&gt; {</code> בהתחלה, ו-<code class="inline">})</code> לפני <code class="inline">.AddRoles</code> או <code class="inline">.AddEntityFrameworkStores</code>. כל שורה בפנים מסתיימת ב-<code class="inline">;</code>.</li>
             <li><strong>משתמשים ישנים לא מצליחים להתחבר אחרי השינוי:</strong> משתמש שנרשם קודם ולא אישר את החשבון עדיין לא מאושר. הירשמו עם משתמש חדש, או מחקו את הישן מהטבלה <code class="inline">AspNetUsers</code>.</li>
