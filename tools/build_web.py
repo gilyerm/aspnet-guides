@@ -1020,7 +1020,28 @@ pic.addEventListener("mouseover", showNight);
 pic.addEventListener("mouseout", showDay);''', title='נסו: העבירו את העכבר על התמונה, והחליפו את הכתובות בתמונות משלכם', height=230),
              '<div class="explanation"><strong>📝 בספר הלימוד</strong> מחברים אירוע ישר בתוך התגית: ' + c('<img onmouseover="showNight()" onmouseout="showDay()">') + '. זה עובד בדיוק אותו דבר. ' + c('addEventListener') + ' שומר את ה-HTML נקי, אבל כדאי להכיר את שתי הדרכים.</div>',
          ]),
-         ('8. רשימות ולולאות {#loops}', [
+         ('8. כשמשהו לא עובד', [
+             '<p>ב-JavaScript, שגיאה אחת עוצרת את כל הקוד שאחריה, ובדרך כלל <strong>לא רואים אותה בעמוד</strong>. איפה מוצאים אותה:</p>',
+             '<ul><li><strong>בעמוד הזה:</strong> שגיאה תופיע בפס אדום מתחת לתוצאה. נסו לכתוב בדוגמה ' + c('getElementByid') + ' (עם d קטנה).</li><li><strong>באתר שלכם:</strong> F12 ← Console. השגיאה מופיעה שם באדום, עם הקובץ ומספר השורה.</li><li><strong>אין שגיאה, אבל זה לא עובד?</strong> הוסיפו ' + c('console.log') + ' (סעיף 2) כדי לראות עד איפה הקוד מגיע ומה הערכים.</li></ul>',
+             table(['שגיאה נפוצה', 'הסיבה'], [
+                 [c("Cannot read properties of null"), 'ה-id בקוד לא זהה ל-id בתגית, או שהסקריפט רץ לפני שהתגית קיימת.'],
+                 [c('... is not a function'), 'טעות כתיב בשם פונקציה. JavaScript רגיש לאותיות גדולות: ' + c('getElementById') + ' ולא ' + c('getElementByid') + '.'],
+                 [c('... is not defined'), 'משתנה שלא הוגדר, או טעות כתיב בשם שלו.'],
+             ]),
+         ]),
+     ],
+     ['מוצאים אלמנט (getElementById / querySelector), מחכים לאירוע (addEventListener), ומשנים משהו (textContent, classList).',
+      'console.log (וגם warn, error, table) כותב הודעות לעצמכם ב-Console.',
+      'משתנים עם let ו-const.',
+      'hidden מסתיר, classList.toggle מחליף עיצוב.',
+      'שגיאות רואים ב-F12 ← Console.'],
+     'ההמשך: <a href="web-js-forms.html">JavaScript: רשימות, בדיקת טופס ותנאים</a>.')
+
+
+page('web-js-forms', 'JavaScript: רשימות, בדיקת טופס ותנאים', 'מערכים ולולאות, בדיקת טופס לפני שליחה, חלונות קופצים ותנאים',
+     '<strong>💡 על מה העמוד הזה?</strong> ממשיכים מ<a href="web-js.html">יסודות JavaScript</a>: רשימות ולולאות, <strong>בדיקת טופס לפני שליחה</strong> (חובה בפרויקט לבגרות), חלונות קופצים, ותנאים. <strong>מה צריך לפני:</strong> היסודות: לחיצה על כפתור, משתנים ומציאת אלמנטים.',
+     [
+         ('1. רשימות ולולאות {#loops}', [
              '<p>מערך (' + c('[ ]') + ') הוא רשימה. לולאה עוברת עליו ובונה HTML לכל פריט:</p>',
              pg('''
 <input type="text" id="newItem" placeholder="משימה חדשה">
@@ -1055,7 +1076,7 @@ showTasks();''', title='נסו: הוסיפו משימות, או שנו את המ
                  [c('function showTasks() { ... }'), 'פונקציה משלנו, שאפשר לקרוא לה כמה פעמים.'],
              ]),
          ]),
-         ('9. בדיקת טופס לפני שליחה', [
+         ('2. בדיקת טופס לפני שליחה', [
              pg('''
 <form id="signup">
     <input type="text" id="user" placeholder="שם משתמש">
@@ -1117,7 +1138,7 @@ function checkForm() {
              ]),
              '<div class="warning"><strong>⚠️ חשוב:</strong> בדיקה ב-JavaScript היא רק לנוחות. משתמש יכול לעקוף אותה, ולכן תמיד בודקים <strong>גם בשרת</strong>. בפרויקט, ASP.NET עושה את שתי הבדיקות בשבילכם (מדריך 12).</div>',
          ]),
-         ('10. חלונות קופצים', [
+         ('3. חלונות קופצים', [
              table(['פונקציה', 'מה היא עושה'], [
                  [c('alert("טקסט")'), 'הודעה עם כפתור "אישור".'],
                  [c('confirm("בטוחים?")'), 'שאלה עם "אישור" ו"ביטול". מחזירה ' + c('true') + ' או ' + c('false') + '.'],
@@ -1145,7 +1166,7 @@ document.getElementById("ask").addEventListener("click", function () {
              '<div class="explanation"><strong>💡 מתי להשתמש בהם?</strong> הם נוחים לבדיקות ולדברים קטנים (כמו "בטוחים שרוצים למחוק?"). באתר מעוצב עדיף להציג הודעות בתוך העמוד, או בחלון קופץ של Bootstrap (בספריית קטעי הקוד: "חלון קופץ").</div>',
              '<div class="explanation"><strong>💡 בפרויקט:</strong> חלון אישור לפני מחיקה, בשורה אחת: בספריית קטעי הקוד, "חלון אישור לפני מחיקה". ו-JavaScript שמדבר עם השרת בלי לטעון את העמוד: מתקדם ד.</div>',
          ]),
-         ('11. תנאים, טקסט ומספרים {#strings-numbers}', [
+         ('4. תנאים, טקסט ומספרים {#strings-numbers}', [
              '<p>ב-JavaScript כמעט הכול הוא <strong>אובייקט</strong>: יש לו <strong>תכונות</strong> (מידע, בלי סוגריים) ו<strong>פעולות</strong> (פקודות, עם סוגריים). למשל, לטקסט יש תכונה ' + c('length') + ' (כמה תווים) ופעולה ' + c('toUpperCase()') + ' (הופך לאותיות גדולות).</p>',
              table(['מה כותבים', 'מה מקבלים', 'סוג'], [
                  [c('"שלום".length'), c('4'), 'תכונה של String'],
@@ -1185,23 +1206,12 @@ document.getElementById("check").addEventListener("click", function () {
                  [c('&&') + ', ' + c('||') + ', ' + c('!'), 'וגם, או, לא'],
              ]),
          ]),
-         ('12. כשמשהו לא עובד', [
-             '<p>ב-JavaScript, שגיאה אחת עוצרת את כל הקוד שאחריה, ובדרך כלל <strong>לא רואים אותה בעמוד</strong>. איפה מוצאים אותה:</p>',
-             '<ul><li><strong>בעמוד הזה:</strong> שגיאה תופיע בפס אדום מתחת לתוצאה. נסו לכתוב בדוגמה ' + c('getElementByid') + ' (עם d קטנה).</li><li><strong>באתר שלכם:</strong> F12 ← Console. השגיאה מופיעה שם באדום, עם הקובץ ומספר השורה.</li><li><strong>אין שגיאה, אבל זה לא עובד?</strong> הוסיפו ' + c('console.log') + ' (סעיף 2) כדי לראות עד איפה הקוד מגיע ומה הערכים.</li></ul>',
-             table(['שגיאה נפוצה', 'הסיבה'], [
-                 [c("Cannot read properties of null"), 'ה-id בקוד לא זהה ל-id בתגית, או שהסקריפט רץ לפני שהתגית קיימת.'],
-                 [c('... is not a function'), 'טעות כתיב בשם פונקציה. JavaScript רגיש לאותיות גדולות: ' + c('getElementById') + ' ולא ' + c('getElementByid') + '.'],
-                 [c('... is not defined'), 'משתנה שלא הוגדר, או טעות כתיב בשם שלו.'],
-             ]),
-         ]),
      ],
-     ['מוצאים אלמנט (getElementById / querySelector), מחכים לאירוע (addEventListener), ומשנים משהו (textContent, classList).',
-      'console.log (וגם warn, error, table) כותב הודעות לעצמכם ב-Console. alert, confirm ו-prompt מדברים עם המשתמש.',
-      'משתנים עם let ו-const. מערכים עם [ ], ו-forEach עובר עליהם.',
-      'hidden מסתיר, classList.toggle מחליף עיצוב.',
+     ['מערכים עם [ ], ו-forEach עובר עליהם.',
+      'alert, confirm ו-prompt מדברים עם המשתמש.',
       'בדיקה ב-JavaScript היא לנוחות. הבדיקה האמיתית בשרת.',
-      'שגיאות רואים ב-F12 ← Console.'],
-     'ההמשך באתר: <a href="web-js2.html">JavaScript חלק ב\'</a> (אובייקטים, טיימרים, משחקים קטנים ו-localStorage). מדריך מלא: <a href="https://www.w3schools.com/js/" target="_blank">w3schools JavaScript</a>, או <a href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript" target="_blank">MDN</a> (באנגלית).')
+      'if / else if / else ואופרטורי השוואה מחליטים מה לעשות.'],
+     'ההמשך באתר: <a href="web-js2.html">JavaScript מתקדם</a> (אובייקטים, טיימרים, משחקים קטנים ו-localStorage). מדריך מלא: <a href="https://www.w3schools.com/js/" target="_blank">w3schools JavaScript</a>, או <a href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript" target="_blank">MDN</a> (באנגלית).')
 
 
 

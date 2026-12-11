@@ -157,148 +157,7 @@ pic.addEventListener(&quot;mouseover&quot;, showNight);
 pic.addEventListener(&quot;mouseout&quot;, showDay);</textarea>
 </div>
 <div class="explanation"><strong>📝 בספר הלימוד</strong> מחברים אירוע ישר בתוך התגית: <code class="inline">&lt;img onmouseover=&quot;showNight()&quot; onmouseout=&quot;showDay()&quot;&gt;</code>. זה עובד בדיוק אותו דבר. <code class="inline">addEventListener</code> שומר את ה-HTML נקי, אבל כדאי להכיר את שתי הדרכים.</div>
-    <h2 id="loops">8. רשימות ולולאות</h2>
-<p>מערך (<code class="inline">[ ]</code>) הוא רשימה. לולאה עוברת עליו ובונה HTML לכל פריט:</p>
-<div class="playground" data-title="נסו: הוסיפו משימות, או שנו את המשימות ההתחלתיות" data-height="220">
-<textarea data-lang="html">&lt;input type=&quot;text&quot; id=&quot;newItem&quot; placeholder=&quot;משימה חדשה&quot;&gt;
-&lt;button id=&quot;add&quot;&gt;הוסף&lt;/button&gt;
-&lt;ul id=&quot;list&quot;&gt;&lt;/ul&gt;</textarea>
-<textarea data-lang="js">let tasks = [&quot;לקנות חלב&quot;, &quot;לעשות שיעורי בית&quot;];
-
-function showTasks() {
-    var list = document.getElementById(&quot;list&quot;);
-    list.innerHTML = &quot;&quot;;
-    tasks.forEach(function (task) {
-        var li = document.createElement(&quot;li&quot;);
-        li.textContent = task;
-        list.appendChild(li);
-    });
-}
-
-document.getElementById(&quot;add&quot;).addEventListener(&quot;click&quot;, function () {
-    var input = document.getElementById(&quot;newItem&quot;);
-    if (input.value !== &quot;&quot;) {
-        tasks.push(input.value);
-        input.value = &quot;&quot;;
-        showTasks();
-    }
-});
-
-showTasks();</textarea>
-</div>
-<table class="simple"><tr><th>קוד</th><th>מה הוא עושה</th></tr><tr><td><code class="inline">tasks.push(x)</code></td><td>מוסיף פריט לסוף המערך.</td></tr><tr><td><code class="inline">document.createElement(&quot;li&quot;)</code></td><td>יוצר תגית חדשה (עוד לא בעמוד).</td></tr><tr><td><code class="inline">list.appendChild(li)</code></td><td>מכניס אותה לעמוד, בסוף הרשימה.</td></tr><tr><td><code class="inline">function showTasks() { ... }</code></td><td>פונקציה משלנו, שאפשר לקרוא לה כמה פעמים.</td></tr></table>
-    <h2>9. בדיקת טופס לפני שליחה</h2>
-<div class="playground" data-title="נסו: שלחו עם שם קצר, ואז עם שם ארוך" data-height="150">
-<textarea data-lang="html">&lt;form id=&quot;signup&quot;&gt;
-    &lt;input type=&quot;text&quot; id=&quot;user&quot; placeholder=&quot;שם משתמש&quot;&gt;
-    &lt;button type=&quot;submit&quot;&gt;הרשמה&lt;/button&gt;
-    &lt;p id=&quot;error&quot; style=&quot;color:red&quot;&gt;&lt;/p&gt;
-&lt;/form&gt;</textarea>
-<textarea data-lang="js">document.getElementById(&quot;signup&quot;).addEventListener(&quot;submit&quot;, function (event) {
-    var user = document.getElementById(&quot;user&quot;).value;
-
-    if (user.length &lt; 3) {
-        event.preventDefault();   // עוצר את שליחת הטופס
-        document.getElementById(&quot;error&quot;).textContent = &quot;שם המשתמש חייב להיות לפחות 3 תווים&quot;;
-    } else {
-        event.preventDefault();   // (רק בדוגמה הזאת, כדי לא לצאת מהעמוד)
-        document.getElementById(&quot;error&quot;).textContent = &quot;&quot;;
-        alert(&quot;נשלח! 🎉&quot;);
-    }
-});</textarea>
-</div>
-<h3 id="onsubmit">הדרך של ספר הלימוד: onsubmit עם return</h3>
-<p>אפשר לחבר את הבדיקה ישר בתגית ה-<code class="inline">&lt;form&gt;</code>: <code class="inline">onsubmit=&quot;return checkForm()&quot;</code>. אם הפונקציה מחזירה <code class="inline">false</code>, הטופס לא נשלח. אם היא מחזירה <code class="inline">true</code>, הוא נשלח. בדוגמה בודקים גם רשימה נפתחת (select), כפתורי בחירה (radio) ותיבת סימון (checkbox):</p>
-<div class="playground" data-title="נסו: שלחו בלי למלא, ומלאו שדה אחרי שדה" data-height="200">
-<textarea data-lang="html">&lt;form onsubmit=&quot;return checkForm()&quot;&gt;
-    &lt;select id=&quot;grade&quot;&gt;
-        &lt;option value=&quot;&quot;&gt;בחרו כיתה&lt;/option&gt;
-        &lt;option&gt;י&lt;/option&gt;&lt;option&gt;יא&lt;/option&gt;&lt;option&gt;יב&lt;/option&gt;
-    &lt;/select&gt;
-    &lt;p&gt;
-        &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;track&quot; id=&quot;cs&quot;&gt; מדעי המחשב&lt;/label&gt;
-        &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;track&quot; id=&quot;other&quot;&gt; אחר&lt;/label&gt;
-    &lt;/p&gt;
-    &lt;label&gt;&lt;input type=&quot;checkbox&quot; id=&quot;agree&quot;&gt; אני מסכים/ה לתקנון&lt;/label&gt;
-    &lt;p&gt;&lt;button type=&quot;submit&quot;&gt;שליחה&lt;/button&gt;&lt;/p&gt;
-    &lt;p id=&quot;msg&quot; style=&quot;color:red&quot;&gt;&lt;/p&gt;
-&lt;/form&gt;</textarea>
-<textarea data-lang="js">function checkForm() {
-    var msg = document.getElementById(&quot;msg&quot;);
-
-    if (document.getElementById(&quot;grade&quot;).value == &quot;&quot;) {
-        msg.textContent = &quot;בחרו כיתה&quot;;
-        return false;
-    }
-    if (!document.getElementById(&quot;cs&quot;).checked &amp;&amp; !document.getElementById(&quot;other&quot;).checked) {
-        msg.textContent = &quot;בחרו מגמה&quot;;
-        return false;
-    }
-    if (!document.getElementById(&quot;agree&quot;).checked) {
-        msg.textContent = &quot;צריך להסכים לתקנון&quot;;
-        return false;
-    }
-
-    msg.textContent = &quot;&quot;;
-    alert(&quot;נשלח! 🎉&quot;);
-    return false;   // (רק בדוגמה הזאת, כדי לא לצאת מהעמוד. בטופס אמיתי: return true)
-}</textarea>
-</div>
-<table class="simple"><tr><th>שדה</th><th>איך בודקים</th></tr><tr><td>תיבת טקסט, textarea</td><td><code class="inline">.value</code> (הטקסט), <code class="inline">.value.length</code> (כמה תווים)</td></tr><tr><td>רשימה נפתחת (select)</td><td><code class="inline">.value</code> של האפשרות שנבחרה</td></tr><tr><td>radio, checkbox</td><td><code class="inline">.checked</code> הוא <code class="inline">true</code> אם מסומן</td></tr></table>
-<div class="warning"><strong>⚠️ חשוב:</strong> בדיקה ב-JavaScript היא רק לנוחות. משתמש יכול לעקוף אותה, ולכן תמיד בודקים <strong>גם בשרת</strong>. בפרויקט, ASP.NET עושה את שתי הבדיקות בשבילכם (מדריך 12).</div>
-    <h2>10. חלונות קופצים</h2>
-<table class="simple"><tr><th>פונקציה</th><th>מה היא עושה</th></tr><tr><td><code class="inline">alert(&quot;טקסט&quot;)</code></td><td>הודעה עם כפתור "אישור".</td></tr><tr><td><code class="inline">confirm(&quot;בטוחים?&quot;)</code></td><td>שאלה עם "אישור" ו"ביטול". מחזירה <code class="inline">true</code> או <code class="inline">false</code>.</td></tr><tr><td><code class="inline">prompt(&quot;איך קוראים לך?&quot;)</code></td><td>שאלה עם תיבת טקסט. מחזירה את מה שהמשתמש הקליד (או <code class="inline">null</code> אם ביטל).</td></tr></table>
-<div class="playground" data-title="נסו: לחצו, ובחרו פעם &quot;אישור&quot; ופעם &quot;ביטול&quot;" data-height="120">
-<textarea data-lang="html">&lt;button id=&quot;del&quot;&gt;מחיקה&lt;/button&gt;
-&lt;p id=&quot;status&quot;&gt;&lt;/p&gt;</textarea>
-<textarea data-lang="js">document.getElementById(&quot;del&quot;).addEventListener(&quot;click&quot;, function () {
-    if (confirm(&quot;בטוחים שרוצים למחוק?&quot;)) {
-        document.getElementById(&quot;status&quot;).textContent = &quot;נמחק ✔&quot;;
-    } else {
-        document.getElementById(&quot;status&quot;).textContent = &quot;בוטל&quot;;
-    }
-});</textarea>
-</div>
-<div class="playground" data-title="נסו: prompt" data-height="110">
-<textarea data-lang="html">&lt;button id=&quot;ask&quot;&gt;הכירו אותי&lt;/button&gt;
-&lt;p id=&quot;hello&quot;&gt;&lt;/p&gt;</textarea>
-<textarea data-lang="js">document.getElementById(&quot;ask&quot;).addEventListener(&quot;click&quot;, function () {
-    var name = prompt(&quot;איך קוראים לך?&quot;);
-    if (name) {
-        document.getElementById(&quot;hello&quot;).textContent = &quot;נעים מאוד, &quot; + name + &quot;! 👋&quot;;
-    }
-});</textarea>
-</div>
-<div class="explanation"><strong>💡 מתי להשתמש בהם?</strong> הם נוחים לבדיקות ולדברים קטנים (כמו "בטוחים שרוצים למחוק?"). באתר מעוצב עדיף להציג הודעות בתוך העמוד, או בחלון קופץ של Bootstrap (בספריית קטעי הקוד: "חלון קופץ").</div>
-<div class="explanation"><strong>💡 בפרויקט:</strong> חלון אישור לפני מחיקה, בשורה אחת: בספריית קטעי הקוד, "חלון אישור לפני מחיקה". ו-JavaScript שמדבר עם השרת בלי לטעון את העמוד: מתקדם ד.</div>
-    <h2 id="strings-numbers">11. תנאים, טקסט ומספרים</h2>
-<p>ב-JavaScript כמעט הכול הוא <strong>אובייקט</strong>: יש לו <strong>תכונות</strong> (מידע, בלי סוגריים) ו<strong>פעולות</strong> (פקודות, עם סוגריים). למשל, לטקסט יש תכונה <code class="inline">length</code> (כמה תווים) ופעולה <code class="inline">toUpperCase()</code> (הופך לאותיות גדולות).</p>
-<table class="simple"><tr><th>מה כותבים</th><th>מה מקבלים</th><th>סוג</th></tr><tr><td><code class="inline">&quot;שלום&quot;.length</code></td><td><code class="inline">4</code></td><td>תכונה של String</td></tr><tr><td><code class="inline">&quot;hello&quot;.toUpperCase()</code></td><td><code class="inline">&quot;HELLO&quot;</code></td><td>פעולה של String</td></tr><tr><td><code class="inline">&quot;dana@mail.com&quot;.indexOf(&quot;@&quot;)</code></td><td><code class="inline">4</code> (המקום של @, או <code class="inline">-1</code> אם אין)</td><td>פעולה של String</td></tr><tr><td><code class="inline">&quot;שלום עולם&quot;.includes(&quot;עולם&quot;)</code></td><td><code class="inline">true</code></td><td>פעולה של String</td></tr><tr><td><code class="inline">Number(&quot;12&quot;)</code></td><td><code class="inline">12</code> (מטקסט למספר)</td><td>Number</td></tr><tr><td><code class="inline">parseInt(&quot;12.7&quot;)</code></td><td><code class="inline">12</code> (מספר שלם)</td><td>פונקציה גלובלית (Global)</td></tr><tr><td><code class="inline">isNaN(&quot;abc&quot;)</code></td><td><code class="inline">true</code> ("זה לא מספר")</td><td>פונקציה גלובלית (Global)</td></tr><tr><td><code class="inline">(9.5).toFixed(2)</code></td><td><code class="inline">&quot;9.50&quot;</code> (שתי ספרות אחרי הנקודה)</td><td>פעולה של Number</td></tr></table>
-<p>ו-<code class="inline">if</code> / <code class="inline">else if</code> / <code class="inline">else</code> מחליטים מה לעשות לפי תנאי. כאן כולם יחד: בודקים שהגיל הוא מספר, ומגיבים לפי הטווח:</p>
-<div class="playground" data-title="נסו: כתבו גיל, טקסט, או השאירו ריק" data-height="130">
-<textarea data-lang="html">&lt;input type=&quot;text&quot; id=&quot;age&quot; placeholder=&quot;בן/בת כמה את/ה?&quot;&gt;
-&lt;button id=&quot;check&quot;&gt;בדיקה&lt;/button&gt;
-&lt;p id=&quot;answer&quot;&gt;&lt;/p&gt;</textarea>
-<textarea data-lang="js">document.getElementById(&quot;check&quot;).addEventListener(&quot;click&quot;, function () {
-    var text = document.getElementById(&quot;age&quot;).value;
-    var answer = document.getElementById(&quot;answer&quot;);
-
-    if (text.length == 0) {
-        answer.textContent = &quot;לא כתבת כלום&quot;;
-    } else if (isNaN(text)) {
-        answer.textContent = text + &quot; זה לא מספר&quot;;
-    } else {
-        var age = Number(text);
-        if (age &lt; 18) {
-            answer.textContent = &quot;עוד &quot; + (18 - age) + &quot; שנים לרישיון נהיגה 🚗&quot;;
-        } else {
-            answer.textContent = &quot;אפשר כבר לנהוג!&quot;;
-        }
-    }
-});</textarea>
-</div>
-<table class="simple"><tr><th>אופרטור</th><th>פירוש</th></tr><tr><td><code class="inline">==</code>, <code class="inline">!=</code></td><td>שווה, שונה</td></tr><tr><td><code class="inline">&lt;</code>, <code class="inline">&gt;</code>, <code class="inline">&lt;=</code>, <code class="inline">&gt;=</code></td><td>קטן, גדול, קטן-שווה, גדול-שווה</td></tr><tr><td><code class="inline">&amp;&amp;</code>, <code class="inline">||</code>, <code class="inline">!</code></td><td>וגם, או, לא</td></tr></table>
-    <h2>12. כשמשהו לא עובד</h2>
+    <h2>8. כשמשהו לא עובד</h2>
 <p>ב-JavaScript, שגיאה אחת עוצרת את כל הקוד שאחריה, ובדרך כלל <strong>לא רואים אותה בעמוד</strong>. איפה מוצאים אותה:</p>
 <ul><li><strong>בעמוד הזה:</strong> שגיאה תופיע בפס אדום מתחת לתוצאה. נסו לכתוב בדוגמה <code class="inline">getElementByid</code> (עם d קטנה).</li><li><strong>באתר שלכם:</strong> F12 ← Console. השגיאה מופיעה שם באדום, עם הקובץ ומספר השורה.</li><li><strong>אין שגיאה, אבל זה לא עובד?</strong> הוסיפו <code class="inline">console.log</code> (סעיף 2) כדי לראות עד איפה הקוד מגיע ומה הערכים.</li></ul>
 <table class="simple"><tr><th>שגיאה נפוצה</th><th>הסיבה</th></tr><tr><td><code class="inline">Cannot read properties of null</code></td><td>ה-id בקוד לא זהה ל-id בתגית, או שהסקריפט רץ לפני שהתגית קיימת.</td></tr><tr><td><code class="inline">... is not a function</code></td><td>טעות כתיב בשם פונקציה. JavaScript רגיש לאותיות גדולות: <code class="inline">getElementById</code> ולא <code class="inline">getElementByid</code>.</td></tr><tr><td><code class="inline">... is not defined</code></td><td>משתנה שלא הוגדר, או טעות כתיב בשם שלו.</td></tr></table>
@@ -306,14 +165,13 @@ showTasks();</textarea>
     <div class="summary">
         <h3>📌 מה למדנו</h3>
         <ul><li>מוצאים אלמנט (getElementById / querySelector), מחכים לאירוע (addEventListener), ומשנים משהו (textContent, classList).</li>
-<li>console.log (וגם warn, error, table) כותב הודעות לעצמכם ב-Console. alert, confirm ו-prompt מדברים עם המשתמש.</li>
-<li>משתנים עם let ו-const. מערכים עם [ ], ו-forEach עובר עליהם.</li>
+<li>console.log (וגם warn, error, table) כותב הודעות לעצמכם ב-Console.</li>
+<li>משתנים עם let ו-const.</li>
 <li>hidden מסתיר, classList.toggle מחליף עיצוב.</li>
-<li>בדיקה ב-JavaScript היא לנוחות. הבדיקה האמיתית בשרת.</li>
 <li>שגיאות רואים ב-F12 ← Console.</li></ul>
     </div>
-    <p style="margin-top:1.5rem">🔎 <strong>רוצים עוד?</strong> ההמשך באתר: <a href="web-js2.html">JavaScript חלק ב'</a> (אובייקטים, טיימרים, משחקים קטנים ו-localStorage). מדריך מלא: <a href="https://www.w3schools.com/js/" target="_blank">w3schools JavaScript</a>, או <a href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript" target="_blank">MDN</a> (באנגלית).</p>
+    <p style="margin-top:1.5rem">🔎 <strong>רוצים עוד?</strong> ההמשך: <a href="web-js-forms.html">JavaScript: רשימות, בדיקת טופס ותנאים</a>.</p>
 </main>
-<script src="../assets/site.js?v=f0676bd9"></script>
+<script src="../assets/site.js?v=9ab56ad6"></script>
 </body>
 </html>

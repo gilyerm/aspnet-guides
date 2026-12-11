@@ -137,7 +137,7 @@ public IActionResult Create(Product product)
     &lt;/select&gt;
 &lt;/div&gt;</pre>
     <div class="checkpoint">בטופס הוספת מוצר יש רשימה נפתחת עם הקטגוריות שהוספתם. הוסיפו מוצר עם קטגוריה, ובדקו ב-View Data של dbo.Products שבעמודה CategoryId נשמר המספר הנכון.</div>
-    <div class="warning"><strong>⚠️ אל תשכחו את העריכה.</strong> אם עשיתם את <a href="13-database.html#edit-delete">עריכה ומחיקה</a> (מדריך 13), הוסיפו את אותה רשימה נפתחת גם ל-<code class="inline">Edit</code>: את שורת ה-<code class="inline">ViewBag.Categories</code> בשני ה-Actions של <code class="inline">Edit</code> (כמו ב-<code class="inline">Create</code>), ואת ה-<code class="inline">&lt;select&gt;</code> ב-<code class="inline">Edit.cshtml</code>. בלי זה, כל עריכה של מוצר תמחק לו את הקטגוריה, כי <code class="inline">Update</code> כותב למסד גם שדות שלא היו בטופס.</div>
+    <div class="warning"><strong>⚠️ אל תשכחו את העריכה.</strong> אם עשיתם את <a href="13b-edit-delete.html">עריכה ומחיקה</a> (מדריך 13ב), הוסיפו את אותה רשימה נפתחת גם ל-<code class="inline">Edit</code>: את שורת ה-<code class="inline">ViewBag.Categories</code> בשני ה-Actions של <code class="inline">Edit</code> (כמו ב-<code class="inline">Create</code>), ואת ה-<code class="inline">&lt;select&gt;</code> ב-<code class="inline">Edit.cshtml</code>. בלי זה, כל עריכה של מוצר תמחק לו את הקטגוריה, כי <code class="inline">Update</code> כותב למסד גם שדות שלא היו בטופס.</div>
 
     <!-- ===================== 5 ===================== -->
     <h2>5. מציגים את שם הקטגוריה ברשימה</h2>
@@ -224,6 +224,6 @@ public IActionResult Create(Product product)
         </ul>
     </div>
 </main>
-<script src="../assets/site.js?v=f0676bd9"></script>
+<script src="../assets/site.js?v=9ab56ad6"></script>
 </body>
 </html>

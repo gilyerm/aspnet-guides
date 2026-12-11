@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מדריך 13ב: עריכה ומחיקה</title>
+    <script src="../assets/theme-init.js?v=ac928c4e"></script>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="../assets/style.css?v=63d3947d">
+</head>
+<body data-guide="13b-edit-delete">
+<main>
+    <h1>מדריך 13ב: עריכה ומחיקה</h1>
+    <div class="subtitle">משלימים את ארבע הפעולות: משנים מוצר קיים ומוחקים מוצר</div>
+
+    <div class="explanation">
+        <strong>💡 על מה המדריך הזה?</strong> עד עכשיו יש הצגה (Index, Details) והוספה (Create). חסרות שתי הפעולות האחרות של <a href="data-crud.html">CRUD</a>: עריכה ומחיקה. שתיהן עובדות באותה צורה כמו ה-<code class="inline">Create</code> ממדריך 11: <strong>Action אחד מציג (GET), ו-Action שני מקבל ושומר (POST)</strong>.
+        <br><br>
+        <strong>מה צריך לפני:</strong> <a href="13-database.html">מדריך 13</a> (מסד נתונים) הוא תנאי מקדים: צריך את <code class="inline">ProductsController</code> שעובד עם <code class="inline">_context</code>.
+    </div>
+
+    <!-- ===================== 1 ===================== -->
+    <h2 id="edit">1. עריכה</h2>
+    <p>ב-<code class="inline">ProductsController</code>, הוסיפו:</p>
+<pre class="code-block">[HttpGet]
+public IActionResult Edit(int id)
+{
+    var product = _context.Products.Find(id);
+    if (product == null)
+    {
+        return NotFound();
+    }
+    return View(product);
+}
+
+[HttpPost]
+[ValidateAntiForgeryToken]
+public IActionResult Edit(Product product)
+{
+    if (!ModelState.IsValid)
+    {
+        return View(product);
+    }
+    _context.Products.Update(product);
+    _context.SaveChanges();
+    return RedirectToAction("Index");
+}</pre>
+    <table class="simple">
+        <tr><th>מה כתוב</th><th>הסבר</th></tr>
+        <tr><td><code class="inline">Edit(int id)</code> (הראשון)</td><td>מביא את המוצר מהמסד ושולח אותו לטופס, כדי שהטופס יופיע <strong>מלא</strong> בנתונים הקיימים.</td></tr>
+        <tr><td><code class="inline">[HttpGet]</code></td><td>"ה-Action הזה מטפל רק בפתיחת עמוד". כמו ש-<code class="inline">[HttpPost]</code> מטפל רק בשליחת טופס.</td></tr>
+        <tr><td><code class="inline">Update(product)</code></td><td>כמו <code class="inline">Add</code>, אבל למוצר שכבר קיים: "שנה את השורה הזאת במסד לפי הנתונים החדשים". כמו תמיד, בלי <code class="inline">SaveChanges</code> שום דבר לא נשמר.</td></tr>
+    </table>
+    <p>הטופס: קליק ימני על <code class="inline">Edit</code> (הראשון) ← <strong>Add View</strong> ← <strong>Razor View - Empty</strong> ← <code class="inline">Edit.cshtml</code>. הדביקו בו את כל התוכן של <code class="inline">Create.cshtml</code>, ושנו שלושה דברים:</p>
+    <ul class="step-list">
+        <li>את הכותרת ב-<code class="inline">ViewData["Title"]</code> וב-<code class="inline">&lt;h1&gt;</code> ל-<strong>עריכת מוצר</strong>.</li>
+        <li>את <code class="inline">asp-action="Create"</code> בתגית <code class="inline">&lt;form&gt;</code> ל-<code class="inline">asp-action="Edit"</code>.</li>
+        <li>מיד אחרי תגית ה-<code class="inline">&lt;form&gt;</code>, הוסיפו שדה נסתר:
+<pre class="code-block">&lt;input type="hidden" asp-for="Id" /&gt;</pre>
+        </li>
+    </ul>
+    <div class="explanation"><strong>💡 למה צריך שדה נסתר ל-Id?</strong> השרת מקבל מהטופס רק מה שיש בו. בלי השדה הנסתר, ה-<code class="inline">Product</code> שמגיע ל-<code class="inline">Edit</code> יקבל <code class="inline">Id = 0</code>, והמסד לא ידע איזו שורה לעדכן. השדה הנסתר מעביר את ה-Id בלי שהמשתמש רואה אותו (<a href="11-forms.html#hidden">מדריך 11, שדה נסתר</a>).</div>
+    <div class="warning"><strong>⚠️ שדה שלא בטופס, מתאפס.</strong> <code class="inline">Update</code> כותב למסד את <strong>כל</strong> העמודות של המוצר, גם אלה שלא הופיעו בטופס. לכן כל פעם שמוסיפים שדה ל-<code class="inline">Product</code>, מוסיפים אותו גם ל-<code class="inline">Edit.cshtml</code> (בשדה רגיל, או בשדה נסתר אם לא רוצים שישנו אותו). בהמשך זה יהיה נכון לקטגוריה (מדריך 14) ולתמונה (מדריך 16).</div>
+
+    <!-- ===================== 2 ===================== -->
+    <h2 id="delete">2. מחיקה</h2>
+    <p>מחיקה אי אפשר לבטל, ולכן עושים אותה בשני שלבים: עמוד ששואל "בטוחים?", ורק לחיצה על הכפתור שם מוחקת. הוסיפו ל-<code class="inline">ProductsController</code>:</p>
+<pre class="code-block">[HttpGet]
+public IActionResult Delete(int id)
+{
+    var product = _context.Products.Find(id);
+    if (product == null)
+    {
+        return NotFound();
+    }
+    return View(product);
+}
+
+[HttpPost, ActionName("Delete")]
+[ValidateAntiForgeryToken]
+public IActionResult DeleteConfirmed(int id)
+{
+    var product = _context.Products.Find(id);
+    if (product != null)
+    {
+        _context.Products.Remove(product);
+        _context.SaveChanges();
+    }
+    return RedirectToAction("Index");
+}</pre>
+    <div class="explanation"><strong>💡 למה <code class="inline">DeleteConfirmed</code> ו-<code class="inline">[ActionName("Delete")]</code>?</strong> שני ה-Actions צריכים את אותה כתובת (<code class="inline">/Products/Delete</code>), אבל ב-C# אי אפשר לכתוב שתי פונקציות עם אותו שם ואותם פרמטרים (<code class="inline">int id</code>). לכן לשנייה קוראים <code class="inline">DeleteConfirmed</code>, וה-<code class="inline">[ActionName("Delete")]</code> אומר "ובכל זאת, הכתובת שלי היא Delete". הדפדפן מבדיל ביניהם לפי GET או POST.</div>
+    <p>העמוד ששואל: קליק ימני על <code class="inline">Delete</code> (הראשון) ← Add View ← Razor View - Empty ← <code class="inline">Delete.cshtml</code>:</p>
+<pre class="code-block">@model Product
+@{
+    ViewData["Title"] = "מחיקת מוצר";
+}
+
+&lt;h1&gt;מחיקת מוצר&lt;/h1&gt;
+&lt;p&gt;בטוחים שרוצים למחוק את &lt;strong&gt;@Model.Name&lt;/strong&gt;?&lt;/p&gt;
+
+&lt;form asp-action="Delete" method="post"&gt;
+    &lt;input type="hidden" asp-for="Id" /&gt;
+    &lt;button type="submit" class="btn btn-danger"&gt;כן, למחוק&lt;/button&gt;
+    &lt;a asp-action="Index" class="btn btn-secondary"&gt;ביטול&lt;/a&gt;
+&lt;/form&gt;</pre>
+
+    <!-- ===================== 3 ===================== -->
+    <h2 id="links">3. הקישורים ברשימה</h2>
+    <p>ב-<code class="inline">Views/Products/Index.cshtml</code>, החליפו את התא שיש בו את הקישור "פרטים" (<code class="inline">&lt;td&gt;</code> אחרון בשורה) ב:</p>
+<pre class="code-block">&lt;td&gt;
+    &lt;a asp-action="Details" asp-route-id="@product.Id"&gt;פרטים&lt;/a&gt; |
+    &lt;a asp-action="Edit" asp-route-id="@product.Id"&gt;עריכה&lt;/a&gt; |
+    &lt;a asp-action="Delete" asp-route-id="@product.Id"&gt;מחיקה&lt;/a&gt;
+&lt;/td&gt;</pre>
+    <div class="checkpoint">הריצו. ערכו מחיר של מוצר ובדקו שהוא השתנה ברשימה (וגם ב-<code class="inline">View Data</code> של <code class="inline">dbo.Products</code>). מחקו מוצר ובדקו שהוא נעלם. נסו להיכנס ל-<code class="inline">/Products/Edit/999</code>: תקבלו 404.</div>
+    <p>לא חייבים לכתוב את כל זה בכל פרויקט: Visual Studio יודעת לייצר את הכול בלחיצת כפתור, כמו שנראה ב<a href="15-scaffolding.html">מדריך 15</a>. אבל עכשיו, כשתראו את הקוד שנוצר, תזהו כל חלק בו.</p>
+
+    <!-- ===================== troubleshooting ===================== -->
+    <div class="troubleshoot">
+        <h3>🔧 אם זה לא עובד</h3>
+        <ul>
+            <li><strong>לוחצים "שמירה" בעריכה ונוצר מוצר חדש, או שאין שינוי:</strong> חסר <code class="inline">&lt;input type="hidden" asp-for="Id" /&gt;</code> ב-<code class="inline">Edit.cshtml</code>. בלעדיו ה-<code class="inline">Id</code> מגיע כ-0.</li>
+            <li><strong>"The request matched multiple endpoints" או שני Actions באותו שם:</strong> אחד מה-<code class="inline">Edit</code> חסר <code class="inline">[HttpPost]</code>, או שה-<code class="inline">Delete</code> השני לא נקרא <code class="inline">DeleteConfirmed</code> עם <code class="inline">[ActionName("Delete")]</code>.</li>
+            <li><strong>לוחצים "כן, למחוק" ומקבלים 404 או 405:</strong> ב-<code class="inline">Delete.cshtml</code> בדקו ש-<code class="inline">asp-action="Delete"</code> ו-<code class="inline">method="post"</code>.</li>
+            <li><strong>אחרי עריכה, שדה שלא היה בטופס התאפס:</strong> <code class="inline">Update</code> כותב את כל העמודות. הוסיפו את השדה לטופס (או שדה נסתר).</li>
+        </ul>
+    </div>
+
+    <div class="exercise">
+        <h3>✏️ תרגיל</h3>
+        <ol>
+            <li>הוסיפו לעמוד הפרטים (<code class="inline">Details</code>) קישורים "עריכה" ו"מחיקה" למוצר שמוצג.</li>
+            <li>מחקו מ-<code class="inline">Edit.cshtml</code> את השדה הנסתר של ה-<code class="inline">Id</code> ונסו לערוך מוצר. מה קורה במסד הנתונים? החזירו את השדה.</li>
+            <li>בעמוד המחיקה, הציגו גם את המחיר של המוצר, כדי שיהיה ברור מה מוחקים.</li>
+        </ol>
+    </div>
+
+    <div class="summary">
+        <h3>📌 מה למדנו</h3>
+        <ul>
+            <li>עריכה ומחיקה עובדות כמו הוספה: Action שמציג (GET) ו-Action שמקבל (POST).</li>
+            <li>עריכה: <code class="inline">Find</code> מביא את המוצר לטופס, ו-<code class="inline">Update</code> ואחריו <code class="inline">SaveChanges</code> שומר. הטופס צריך שדה נסתר ל-<code class="inline">Id</code>.</li>
+            <li>מחיקה בשני שלבים: עמוד שואל "בטוחים?", ו-<code class="inline">DeleteConfirmed</code> (עם <code class="inline">[ActionName("Delete")]</code>) מוחק עם <code class="inline">Remove</code> ו-<code class="inline">SaveChanges</code>.</li>
+            <li>כל שדה חדש במודל צריך להיכנס גם ל-<code class="inline">Edit.cshtml</code>, אחרת הוא יתאפס בכל עריכה.</li>
+        </ul>
+    </div>
+    <p style="margin-top:1.5rem">🔎 <strong>רוצים עוד?</strong> Visual Studio יודעת ליצור את כל זה בלחיצת כפתור: <a href="15-scaffolding.html">מדריך 15</a>. ולפני זה, <a href="14-relationships.html">מדריך 14</a> מוסיף קטגוריות.</p>
+</main>
+<script src="../assets/site.js?v=9ab56ad6"></script>
+</body>
+</html>

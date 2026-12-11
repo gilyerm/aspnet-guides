@@ -19,7 +19,7 @@
         '00-install-vs': [1, 'must'], '01-create-project': [1, 'must'], '02-visual-studio': [1, 'must'], '03-git-github': [1, 'must'], 'tool-planning': [1, 'must'],
         'web-intro': [2, 'must'], 'web-html': [2, 'must'], 'web-css': [2, 'must'],
         '04-how-mvc-works': [3, 'must'], '05-cshtml': [3, 'must'], '06-layout': [3, 'must'], '07-new-pages': [3, 'must'], '08-css-js': [3, 'must'], '09-bootstrap': [3, 'must'],
-        '10-models': [4, 'must'], '11-forms': [4, 'must'], '12-validation': [4, 'must'], 'web-js': [4, 'must'], '13-database': [4, 'must'], '14-relationships': [4, 'must'], '15-scaffolding': [4, 'must'],
+        '10-models': [4, 'must'], '11-forms': [4, 'must'], '12-validation': [4, 'must'], 'web-js': [4, 'must'], 'web-js-forms': [4, 'must'], '02b-vs-tools': [4, 'must'], '13b-edit-delete': [4, 'must'], '13-database': [4, 'must'], '14-relationships': [4, 'must'], '15-scaffolding': [4, 'must'],
         '17-users': [5, 'bagrut'], '18-login': [5, 'bagrut'], '19-session': [5, 'bagrut'],
         'data-crud': [5, 'bagrut'], 'data-sql': [5, 'bagrut'], 'data-linq': [5, 'bagrut'], 'data-xml': [5, 'bagrut'],
         '09b-bootstrap-components': [0, 'bonus'], '16-images': [0, 'bonus'], 'web-design': [0, 'bonus'], 'web-css2': [0, 'bonus'], 'web-js2': [0, 'bonus'],
@@ -29,7 +29,7 @@
         { n: '1', title: 'מתחילים', slugs: ['00-install-vs', '01-create-project', '02-visual-studio', '03-git-github', 'tool-planning'], win: 'האתר רץ בדפדפן, הפרויקט מגובה ב-GitHub, ובחרתם נושא משלכם.' },
         { n: '2', title: 'מכירים את הווב', slugs: ['web-intro', 'web-html', 'web-css'], win: 'דף HTML שלכם, עם צבעים וטבלה.' },
         { n: '3', title: 'האתר הראשון', slugs: ['04-how-mvc-works', '05-cshtml', '06-layout', '07-new-pages', '08-css-js', '09-bootstrap'], win: 'אתר עם תפריט, כמה עמודים ועיצוב נקי.' },
-        { n: '4', title: 'נתונים', slugs: ['10-models', '11-forms', '12-validation', 'web-js', '13-database', '14-relationships', '15-scaffolding'], win: 'אתר שמוסיף, עורך ומוחק, והנתונים נשארים אחרי שסוגרים אותו.' },
+        { n: '4', title: 'נתונים', slugs: ['10-models', '11-forms', '12-validation', 'web-js', 'web-js-forms', '02b-vs-tools', '13-database', '13b-edit-delete', '14-relationships', '15-scaffolding'], win: 'אתר שמוסיף, עורך ומוחק, והנתונים נשארים אחרי שסוגרים אותו.' },
         { n: '5', title: 'משתמשים (לבגרות)', slugs: ['17-users', '18-login', '19-session', 'data-crud', 'data-sql', 'data-linq', 'data-xml'], win: 'אתר עם התחברות, עמוד למנהל בלבד ו"שלום, [שם]".' },
         { n: '+', title: 'בונוס', slugs: ['09b-bootstrap-components', '16-images', 'adv-a-partial-views', 'adv-b-search', 'adv-c-identity', 'adv-d-fetch', 'adv-e-cart', 'web-design', 'web-css2', 'web-js2'], win: 'למי שסיים ורוצה להרחיב.' }
     ];
@@ -39,8 +39,10 @@
           keywords: 'התקנה Install Community Workloads ASP.NET and web development Installer Modify Repair Sign in' },
         { num: '1', slug: '01-create-project', section: 'start', title: 'יצירת פרויקט', desc: 'פרויקט MVC עם מערכת משתמשים, מבנה התיקיות והרצה ראשונה', ready: true,
           keywords: 'Individual Accounts תבנית wwwroot Controllers Models Views Program.cs appsettings תיקיות SSL אישור' },
-        { num: '2', slug: '02-visual-studio', section: 'start', title: 'עבודה ב-Visual Studio', desc: 'הכרת המסך, הרצה, קיצורים, NuGet וצפייה במסד הנתונים', ready: true,
-          keywords: 'Solution Explorer Error List Output localhost Hot Reload IntelliSense קיצורי מקלדת NuGet חבילה Package Manager Console SQL Server Object Explorer Apply Migrations Register LocalDB דיבאג הרצה עצירה' },
+        { num: '2', slug: '02-visual-studio', section: 'start', title: 'עבודה ב-Visual Studio', desc: 'הכרת המסך, הרצה ועצירה, Hot Reload ועזרה בכתיבה', ready: true,
+          keywords: 'Solution Explorer Error List Output localhost Hot Reload IntelliSense דיבאג הרצה עצירה' },
+        { num: '2ב', slug: '02b-vs-tools', section: 'start', title: 'כלים שימושיים ב-Visual Studio', desc: 'קיצורי מקלדת, חבילות NuGet וצפייה במסד הנתונים', ready: true,
+          keywords: 'קיצורי מקלדת NuGet חבילה Package Manager Console SQL Server Object Explorer Apply Migrations Register LocalDB' },
         { num: '3', slug: '03-git-github', section: 'start', title: 'Git ו-GitHub', desc: 'גיבוי ב-GitHub ומעבר בין מחשבים, הכול בכפתורים של Visual Studio', ready: true,
           keywords: 'Commit Push Pull Clone מאגר Repository גיבוי בית בית ספר Update-Database gitignore Conflict Account Settings חשבון GitHub Create Git Repository Public Visibility Git Changes Clone a repository סוף שיעור' },
 
@@ -50,14 +52,16 @@
           keywords: 'תגית tag h1 p a img ul li table tr td form input label select textarea div span class id' },
         { num: 'CSS', slug: 'web-css', section: 'web', title: 'יסודות CSS', desc: 'צבעים, רווחים (Box Model), Flexbox, hover, התאמה לטלפון ו-Bootstrap', ready: true,
           keywords: 'עיצוב color background margin padding border flex flexbox hover media query responsive selector סלקטור rem px' },
-        { num: 'JS', slug: 'web-js', section: 'web', title: 'יסודות JavaScript', desc: 'לחיצות, הקלדה, הצגה והסתרה, רשימות ובדיקת טופס, עם דוגמאות חיות', ready: true,
-          keywords: 'getElementById querySelector addEventListener click textContent classList toggle hidden let const forEach alert confirm' },
+        { num: 'JS', slug: 'web-js', section: 'web', title: 'יסודות JavaScript', desc: 'לחיצות, הקלדה, הצגה והסתרה ושגיאות, עם דוגמאות חיות', ready: true,
+          keywords: 'getElementById querySelector addEventListener click textContent classList toggle hidden let const console.log' },
+        { num: 'JS 2', slug: 'web-js-forms', section: 'web', title: 'JavaScript: רשימות, בדיקת טופס ותנאים', desc: 'מערכים ולולאות, בדיקת טופס לפני שליחה, חלונות קופצים ותנאים', ready: true,
+          keywords: 'forEach מערך לולאה for onsubmit בדיקת טופס return false alert confirm prompt if else switch String Number isNaN' },
 
         { num: '🎨', slug: 'web-design', section: 'web', title: 'עיצוב שנראה מקצועי', desc: 'גופנים בעברית, אייקונים, סרטונים ומפות, וכללי עיצוב', ready: true,
           keywords: 'Google Fonts גופן Rubik Heebo אייקונים Bootstrap Icons YouTube מפה iframe embed צבעים פלטה ניגודיות favicon אייקון לשונית כרטיסייה' },
         { num: 'CSS 2', slug: 'web-css2', section: 'web', title: "CSS חלק ב'", desc: 'משתני צבע, position, Grid ואנימציות', ready: true,
           keywords: 'var משתנים root position sticky fixed absolute relative grid keyframes animation אנימציה' },
-        { num: 'JS 2', slug: 'web-js2', section: 'web', title: "JavaScript חלק ב'", desc: 'פונקציות, אובייקטים, טיימרים, משחקים קטנים ו-localStorage', ready: true,
+        { num: 'JS 3', slug: 'web-js2', section: 'web', title: 'JavaScript מתקדם', desc: 'פונקציות, אובייקטים, טיימרים, משחקים קטנים ו-localStorage', ready: true,
           keywords: 'function return object template literal setTimeout setInterval Math.random random data- dataset localStorage שעון משחק' },
         { num: '4', slug: '04-how-mvc-works', section: 'pages', title: 'איך אתר MVC עובד', desc: 'התמונה הכללית: כתובת, Controller, View ודפדפן', ready: true,
           keywords: 'HTTP HTTPS DNS IP TCP FTP URL פרוטוקול Request Response 404 500 Stateless סטטי דינמי Network Model View Controller Action בקשה כתובת URL ניתוב Routing return View' },
@@ -90,6 +94,8 @@
           keywords: 'xml json element attribute namespace well-formed valid xdocument serialize אלמנט תכונה' },
         { num: '13', slug: '13-database', section: 'data', title: 'מסד נתונים', desc: 'טבלה משלכם, DbContext ו-Migrations', ready: true,
           keywords: 'DbContext DbSet Migration Add-Migration Update-Database LocalDB טבלה' },
+        { num: '13ב', slug: '13b-edit-delete', section: 'data', title: 'עריכה ומחיקה', desc: 'משלימים CRUD: עריכת מוצר ומחיקה בשני שלבים', ready: true,
+          keywords: 'Edit Delete DeleteConfirmed Update Remove HttpGet HttpPost ActionName עריכה מחיקה' },
         { num: '14', slug: '14-relationships', section: 'data', title: 'קשרים בין טבלאות', desc: 'קטגוריה עם הרבה מוצרים, משתמש עם הרבה הזמנות', ready: true,
           keywords: 'Foreign Key מפתח זר Include אחד לרבים' },
         { num: '15', slug: '15-scaffolding', section: 'data', title: 'הכול בלחיצת כפתור', desc: 'עמודי הצגה, הוספה, עריכה ומחיקה שנוצרים לבד', ready: true,
@@ -765,7 +771,7 @@
             var links = st.slugs.map(function (slug) {
                 var g = guideBySlug[slug];
                 if (!g) return '';
-                var label = /^\d+$/.test(g.num) ? '<bdi>' + g.num + '.</bdi> ' + g.title : g.title;
+                var label = /^\d+[א-ת]?$/.test(g.num) ? '<bdi>' + g.num + '.</bdi> ' + g.title : g.title;
                 return '<a href="' + guideUrl(g) + '">' + label + '</a>';
             }).filter(Boolean).join(' · ');
             var li = el('li', { 'class': 'path-step' + (st.n === '+' ? ' bonus' : '') });

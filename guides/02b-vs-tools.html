@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מדריך 2ב: כלים שימושיים ב-Visual Studio</title>
+    <script src="../assets/theme-init.js?v=ac928c4e"></script>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="../assets/style.css?v=63d3947d">
+</head>
+<body data-guide="02b-vs-tools">
+<main>
+    <h1>מדריך 2ב: כלים שימושיים ב-Visual Studio</h1>
+    <div class="subtitle">קיצורי מקלדת, חבילות NuGet וצפייה במסד הנתונים</div>
+
+    <div class="explanation">
+        <strong>💡 על מה המדריך הזה?</strong> המשך של <a href="02-visual-studio.html">מדריך 2</a>: שלושה כלים שלא צריך ביום הראשון, אבל תצטרכו ברגע שמתחילים לעבוד עם מסד נתונים: קיצורי מקלדת שחוסכים זמן, התקנת חבילות (NuGet), ופתיחת מסד הנתונים כדי לראות מה נשמר בו. כדאי לעשות אותו לפני <a href="13-database.html">מדריך 13</a>.
+        <br><br>
+        <strong>מה צריך לפני:</strong> מדריך 2, ופרויקט שיצרתם במדריך 1.
+    </div>
+
+    <!-- ===================== 1 ===================== -->
+    <h2>1. קיצורי מקלדת שכדאי להכיר</h2>
+    <table class="simple">
+        <tr><th>קיצור</th><th>מה הוא עושה</th></tr>
+        <tr><td><span class="keyboard">Ctrl+S</span></td><td>שמירת הקובץ הנוכחי</td></tr>
+        <tr><td><span class="keyboard">Ctrl+Shift+S</span></td><td>שמירת כל הקבצים הפתוחים</td></tr>
+        <tr><td><span class="keyboard">Ctrl+K</span> ואז <span class="keyboard">Ctrl+D</span></td><td>סידור הקוד: מיישר רווחים והזחות, כדי שהקוד יהיה קריא</td></tr>
+        <tr><td><span class="keyboard">Ctrl+K</span> ואז <span class="keyboard">Ctrl+C</span></td><td>הפיכת השורות המסומנות להערה (ו-<span class="keyboard">Ctrl+K</span> ואז <span class="keyboard">Ctrl+U</span> מבטל)</td></tr>
+        <tr><td><span class="keyboard">Ctrl+Z</span></td><td>ביטול הפעולה האחרונה</td></tr>
+        <tr><td><span class="keyboard">Ctrl+F</span></td><td>חיפוש בקובץ הנוכחי</td></tr>
+        <tr><td><span class="keyboard">Ctrl+Shift+F</span></td><td>חיפוש בכל הפרויקט</td></tr>
+        <tr><td><span class="keyboard">F12</span></td><td>קפיצה למקום שבו מוגדר הדבר שעליו עומדים (מחלקה, פונקציה)</td></tr>
+        <tr><td><span class="keyboard">Ctrl+R</span> ואז <span class="keyboard">Ctrl+R</span></td><td>שינוי שם של משתנה או מחלקה בכל הפרויקט בבת אחת</td></tr>
+        <tr><td><span class="keyboard">Ctrl+Shift+B</span></td><td>בנייה (Build): בדיקה שהקוד מתקמפל, בלי להריץ</td></tr>
+    </table>
+
+    <!-- ===================== 2 ===================== -->
+    <h2 id="nuget">2. התקנת חבילות NuGet</h2>
+    <div class="concept">
+        <span class="concept-title">📖 מושג: חבילה (NuGet)</span>
+        קוד מוכן שמישהו אחר כתב, ואפשר להוסיף לפרויקט בלחיצה, במקום לכתוב הכול לבד. NuGet היא "החנות" שממנה מתקינים חבילות.
+        <span class="example">דוגמה: כמו אפליקציה שמתקינים בטלפון. במדריכים הבאים נתקין חבילות למשל כדי ליצור עמודים אוטומטית.</span>
+    </div>
+    <ul class="step-list">
+        <li>עצרו את האתר אם הוא רץ.</li>
+        <li>ב-Solution Explorer, לחצו קליק ימני על <strong>שם הפרויקט</strong> (השורה המודגשת, לא השורה העליונה של ה-Solution) ובחרו <strong>Manage NuGet Packages</strong>.</li>
+        <li>עברו ללשונית <strong>Browse</strong> והקלידו את שם החבילה שהמדריך אומר לכם.</li>
+        <li>בחרו את החבילה מהרשימה. מצד ימין, ב-<strong>Version</strong>, ודאו שהגרסה מתחילה באותו מספר כמו גרסת ה-.NET של הפרויקט (למשל <strong>10.x.x</strong> לפרויקט ב-.NET 10).</li>
+        <li>לחצו <strong>Install</strong> ואשרו את החלונות שקופצים (<strong>OK</strong>, ואחר כך <strong>I Accept</strong> אם מופיע).</li>
+    </ul>
+    <div class="screenshot">כאן תבוא תמונה של חלון NuGet, עם סימון של Browse, Version ו-Install</div>
+    <div class="checkpoint">עברו ללשונית <strong>Installed</strong> באותו חלון. החבילה שהתקנתם אמורה להופיע ברשימה.</div>
+
+    <h3>Package Manager Console</h3>
+    <p>חלון שבו כותבים פקודות לפרויקט. נשתמש בו בעיקר במדריך מסד הנתונים. פותחים אותו מהתפריט: <strong>Tools ← NuGet Package Manager ← Package Manager Console</strong>. החלון נפתח בתחתית המסך, ושם מקלידים פקודה ולוחצים <span class="keyboard">Enter</span>.</p>
+
+    <!-- ===================== 3 ===================== -->
+    <h2 id="view-database">3. צפייה במידע שבמסד הנתונים</h2>
+    <div class="concept">
+        <span class="concept-title">📖 מושג: מסד נתונים (Database)</span>
+        המקום שבו האתר שומר מידע לאורך זמן, כמו משתמשים שנרשמו. המידע מסודר בטבלאות, כמו בגיליון אקסל: כל שורה היא פריט אחד, וכל עמודה היא פרט עליו.
+        <span class="example">דוגמה: בטבלת המשתמשים, כל שורה היא משתמש אחד, ויש עמודות כמו אימייל ושם משתמש.</span>
+    </div>
+
+    <div class="warning">
+        <strong>⚠️ איפה מסד הנתונים נמצא?</strong> הוא <strong>לא</strong> נמצא בתיקיית הפרויקט, אלא בתוכנה בשם <strong>LocalDB</strong> שמותקנת על המחשב עצמו. לכן אם תעבירו את הפרויקט למחשב אחר, מסד הנתונים לא יעבור איתו (במדריך 3 נראה מה עושים במקרה כזה).
+    </div>
+
+    <h3>שלב א: יצירת מסד הנתונים (פעם אחת)</h3>
+    <p>מסד הנתונים לא קיים עד שיוצרים אותו בפעם הראשונה. הדרך הכי פשוטה:</p>
+    <ul class="step-list">
+        <li>הריצו את האתר ולחצו על <strong>Register</strong> בתפריט העליון. הזינו אימייל וסיסמה ולחצו <strong>Register</strong>.</li>
+        <li>בפעם הראשונה יופיע דף שגיאה שכתוב בו שפעולה על מסד הנתונים נכשלה. <strong>זה תקין!</strong> בדף יש כפתור כחול <strong>Apply Migrations</strong>. לחצו עליו.</li>
+        <li>כשמופיעה הודעה שהפעולה הצליחה, רעננו את העמוד (<span class="keyboard">F5</span> בדפדפן). אם הדפדפן שואל אם לשלוח שוב את הטופס, אשרו.</li>
+        <li>יופיע עמוד שמבקש לאשר את החשבון. מכיוון שהאתר לא באמת שולח מיילים, יש בעמוד קישור <strong>Click here to confirm your account</strong>. לחצו עליו, ואחר כך תוכלו להתחבר עם <strong>Login</strong>.</li>
+    </ul>
+    <div class="screenshot">כאן תבוא תמונה של דף השגיאה עם הכפתור Apply Migrations</div>
+
+    <h3>שלב ב: פתיחת הטבלאות ב-Visual Studio</h3>
+    <ul class="step-list">
+        <li>בתפריט העליון בחרו <strong>View ← SQL Server Object Explorer</strong>.</li>
+        <li>בחלון שנפתח, פתחו (לחיצה על החץ הקטן): <strong>SQL Server ← (localdb)\MSSQLLocalDB ← Databases</strong>.</li>
+        <li>מצאו את מסד הנתונים של הפרויקט. השם שלו מתחיל ב-<code class="inline">aspnet-</code> ואחריו שם הפרויקט. פתחו אותו, ואז את התיקייה <strong>Tables</strong>.</li>
+        <li>לחצו קליק ימני על הטבלה <strong>dbo.AspNetUsers</strong> ובחרו <strong>View Data</strong>.</li>
+    </ul>
+    <div class="screenshot">כאן תבוא תמונה של SQL Server Object Explorer עם העץ פתוח עד הטבלה</div>
+    <div class="checkpoint">נפתחה טבלה, ובה שורה עם האימייל שנרשמתם איתו. זה המשתמש שלכם, שמור במסד הנתונים!</div>
+
+    <div class="warning">
+        <strong>⚠️ כלל ברזל:</strong> מותר להסתכל על הנתונים, ואפילו לשנות או למחוק שורות. אבל <strong>לא משנים כאן את מבנה הטבלאות</strong> (עמודות). את המבנה קובע קוד ה-C# שלכם, ושינוי כאן ישבור את האתר.
+    </div>
+
+    <!-- ===================== troubleshooting ===================== -->
+    <div class="troubleshoot">
+        <h3>🔧 אם זה לא עובד</h3>
+        <ul>
+            <li><strong>"The process cannot access the file... because it is being used":</strong> האתר רץ בזמן שניסיתם להתקין חבילה או לבנות. עצרו אותו ונסו שוב.</li>
+            <li><strong>לא מוצאים את מסד הנתונים ב-SQL Server Object Explorer:</strong> כנראה עוד לא יצרתם אותו. חזרו לשלב א. אם כבר יצרתם, לחצו על כפתור הרענון (🔄) בראש החלון.</li>
+        </ul>
+    </div>
+
+    <div class="exercise">
+        <h3>✏️ תרגיל</h3>
+        <ol>
+            <li>הירשמו לאתר עם משתמש נוסף (אימייל אחר).</li>
+            <li>פתחו שוב את הטבלה <strong>dbo.AspNetUsers</strong> ובדקו שיש בה עכשיו שתי שורות. אם לא רואים את החדשה, לחצו על כפתור הרענון בחלון הטבלה.</li>
+            <li>מצאו בטבלה את העמודה שבה שמורה הסיסמה. האם רואים בה את הסיסמה שהקלדתם? (רמז: לא, והסיבה טובה. האתר שומר סיסמאות בצורה מוצפנת כדי שאף אחד לא יוכל לקרוא אותן.)</li>
+        </ol>
+    </div>
+
+    <div class="summary">
+        <h3>📌 מה למדנו</h3>
+        <ul>
+            <li>כמה קיצורים שווים לזכור: <span class="keyboard">Ctrl+S</span> שומר, <span class="keyboard">Ctrl+.</span> מתקן, <span class="keyboard">Ctrl+K</span> ואז <span class="keyboard">Ctrl+D</span> מסדר את הקוד.</li>
+            <li>מתקינים חבילות דרך Manage NuGet Packages, ותמיד עוצרים את האתר לפני.</li>
+            <li>מסד הנתונים נמצא ב-LocalDB על המחשב, ורואים אותו ב-SQL Server Object Explorer.</li>
+        </ul>
+    </div>
+    <p style="margin-top:1.5rem">🔎 <strong>ממשיכים?</strong> חזרה למסלול: <a href="../index.html">איפה מתחילים?</a> בדף הבית</p>
+</main>
+<script src="../assets/site.js?v=9ab56ad6"></script>
+</body>
+</html>
