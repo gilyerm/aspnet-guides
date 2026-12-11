@@ -41,10 +41,15 @@
 
     <!-- ===================== 2 ===================== -->
     <h2 id="model">2. מכינים את המודל</h2>
-    <p>מסד הנתונים צריך לדעת כמה ספרות לשמור למחיר. ב-<code class="inline">Models/Product.cs</code>:</p>
+    <p>מסד הנתונים צריך לדעת שני דברים על המודל: איזה שדה הוא המזהה של כל שורה, וכמה ספרות לשמור למחיר. ב-<code class="inline">Models/Product.cs</code>:</p>
     <ul class="step-list">
-        <li>בראש הקובץ הוסיפו:
-<pre class="code-block">using System.ComponentModel.DataAnnotations.Schema;</pre>
+        <li>בראש הקובץ הוסיפו שתי שורות:
+<pre class="code-block">using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;</pre>
+        </li>
+        <li>מעל השורה <code class="inline">public int Id { get; set; }</code> הוסיפו:
+<pre class="code-block">[Key]</pre>
+            זה אומר: "זה המפתח הראשי": העמודה שהערך שלה שונה בכל שורה, ולפיה מזהים שורה אחת.
         </li>
         <li>מעל השורה <code class="inline">public decimal Price { get; set; }</code> הוסיפו:
 <pre class="code-block">[Column(TypeName = "decimal(10,2)")]</pre>
@@ -52,12 +57,14 @@
         </li>
     </ul>
     <p>הקובץ <code class="inline">Models/Product.cs</code> המלא ייראה כך (השורות החדשות מסומנות; השם שאחרי <code class="inline">namespace</code> הוא שם הפרויקט שלכם, ואותו לא משנים):</p>
-<pre class="code-block"><span class="change">using System.ComponentModel.DataAnnotations.Schema;</span>
+<pre class="code-block"><span class="change">using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;</span>
 
 namespace <span class="change">MyProject</span>.Models
 {
     public class Product
     {
+        <span class="change">[Key]</span>
         public int Id { get; set; }
         public string Name { get; set; } = "";
 
@@ -67,11 +74,13 @@ namespace <span class="change">MyProject</span>.Models
         public string? Description { get; set; }
     }
 }</pre>
-    <div class="checkpoint">בדקו את עצמכם: ה-<code class="inline">using</code> בראש הקובץ, לפני <code class="inline">namespace</code>. ה-<code class="inline">[Column(...)]</code> ישר מעל <code class="inline">Price</code>, בלי שורה ריקה ביניהם. אם הקובץ שלכם כולל עוד שדות, השאירו אותם כמו שהם.</div>
+    <div class="checkpoint">בדקו את עצמכם: שני ה-<code class="inline">using</code> בראש הקובץ, לפני <code class="inline">namespace</code>. ה-<code class="inline">[Key]</code> ישר מעל <code class="inline">Id</code>, וה-<code class="inline">[Column(...)]</code> ישר מעל <code class="inline">Price</code>, בלי שורה ריקה ביניהם. אם הקובץ שלכם כולל עוד שדות, השאירו אותם כמו שהם.</div>
     <div class="explanation">
-        <strong>💡 איך Entity Framework יודע ש-<code class="inline">Id</code> הוא המזהה?</strong> הוא לא "מבין" את המשמעות. יש לו <strong>כלל קבוע</strong>, ואין צורך לכתוב שום דבר בשבילו: כשהוא בונה טבלה מהמחלקה <code class="inline">Product</code>, הוא מחפש מאפיין בשם <code class="inline">Id</code> (או <code class="inline">ProductId</code>, שם המחלקה ועוד Id). את המאפיין שהוא מוצא הוא הופך ל<strong>מפתח ראשי</strong>: עמודה שהערך שלה שונה בכל שורה. ואם הסוג הוא <code class="inline">int</code>, המסד גם נותן את המספר לבד: 1, 2, 3 וכן הלאה, ולכן לא כותבים <code class="inline">Id</code> בטופס.
+        <strong>💡 איך Entity Framework יודע ש-<code class="inline">Id</code> הוא המזהה?</strong> ה-<code class="inline">[Key]</code> אומר לו את זה במפורש. אבל גם בלעדיו זה היה עובד: יש לו <strong>כלל קבוע</strong>, שמאפיין בשם <code class="inline">Id</code> (או <code class="inline">ProductId</code>, שם המחלקה ועוד Id) הופך למפתח ראשי. כתבנו <code class="inline">[Key]</code> בכל זאת כדי שיהיה ברור בקוד מה המזהה.
         <br><br>
-        <strong>מה זה אומר בפועל?</strong> אם קוראים למאפיין בשם אחר, למשל <code class="inline">Code</code>, הכלל לא יפעל וה-Migration ייכשל. אז או משאירים <code class="inline">Id</code>, או מוסיפים מעליו <code class="inline">[Key]</code> (דורש <code class="inline">using System.ComponentModel.DataAnnotations;</code>). בפרויקט שלכם פשוט משאירים <code class="inline">Id</code>.
+        ואם הסוג הוא <code class="inline">int</code>, המסד גם נותן את המספר לבד: 1, 2, 3 וכן הלאה, ולכן לא כותבים <code class="inline">Id</code> בטופס.
+        <br><br>
+        <strong>ואם קוראים למאפיין בשם אחר,</strong> למשל <code class="inline">Code</code>? הכלל לא יפעל, וה-Migration ייכשל. לכן אז <code class="inline">[Key]</code> הוא חובה. בפרויקט שלכם משאירים <code class="inline">Id</code>.
     </div>
 
     <!-- ===================== 3 ===================== -->
