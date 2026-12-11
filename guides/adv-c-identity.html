@@ -32,21 +32,30 @@
         מחלקה שמקבלת את כל מה שיש במחלקה אחרת, ומוסיפה משהו משלה. נכתב עם נקודתיים: <code class="inline">class ApplicationUser : IdentityUser</code>.
         <span class="example">דוגמה: <code class="inline">IdentityUser</code> כבר כולל אימייל, סיסמה ועוד. <code class="inline">ApplicationUser</code> יקבל את כל אלה, ועוד שדה אחד: שם מלא. (ראינו את זה כבר: <code class="inline">HomeController : Controller</code>.)</span>
     </div>
-    <div class="explanation"><strong>💡 כבר יש לכם את המחלקה?</strong> אם עשיתם את <a href="18-login.html#application-user">מדריך 18, סעיף 3</a>, Visual Studio כבר יצרה את <code class="inline">Data/ApplicationUser.cs</code>, ובשביל הסעיפים 1 ו-2 מספיק לפתוח אותו ולהוסיף בו את השדה <code class="inline">FullName</code> (ההחלפה של <code class="inline">IdentityUser</code> בכל האתר כבר בוצעה שם). אם עוד לא, המשיכו כאן.</div>
-    <p>קליק ימני על <strong>Models</strong> ← <strong>Add</strong> ← <strong>Class</strong> ← <code class="inline">ApplicationUser.cs</code>. החליפו את כל התוכן ב:</p>
-<pre class="code-block">using Microsoft.AspNetCore.Identity;
-
-namespace <span class="change">MyProject</span>.Models
+    <p>אחרי <a href="18-login.html#application-user">מדריך 18, סעיף 3</a> יש בפרויקט את הקובץ <code class="inline">Data/ApplicationUser.cs</code>, וכך הוא נראה (ריק, בלי שום שדה):</p>
+<pre class="code-block">public class ApplicationUser : IdentityUser
 {
-    public class ApplicationUser : IdentityUser
-    {
-        public string FullName { get; set; } = "";
-    }
 }</pre>
-    <p class="change-note">שנו את <code class="inline">MyProject</code> לשם הפרויקט שלכם (כמו שכתוב בשורת ה-namespace בקבצים האחרים).</p>
+    <p>פותחים אותו ומוסיפים את השדה שרוצים:</p>
+<pre class="code-block">public class ApplicationUser : IdentityUser
+{
+    <span class="change">public string FullName { get; set; } = "";</span>
+}</pre>
+    <div class="explanation">
+        <strong>💡 מה קורה כשמוסיפים שדה?</strong>
+        <ul>
+            <li>ה-<code class="inline">ApplicationUser</code> מקבל את כל מה שיש ב-<code class="inline">IdentityUser</code> (אימייל, סיסמה ועוד), ובנוסף את השדה החדש.</li>
+            <li>בסעיף 3 ה-Migration מוסיף עמודה חדשה לטבלה <code class="inline">AspNetUsers</code>.</li>
+            <li><strong>משתמשים שכבר נרשמו לא נמחקים.</strong> השדה שלהם יהיה ריק (<code class="inline">""</code>), והם ימשיכו להתחבר כרגיל, רק בלי שם. כדי שמשתמשים ישנים יוכלו להשלים אותו, אפשר להוסיף את השדה גם לעמוד הפרופיל של Identity (<code class="inline">Manage/Index</code>).</li>
+            <li><strong>למה <code class="inline">= ""</code>?</strong> בלי ערך התחלתי, השדה יכול להיות <code class="inline">null</code>, ואז הרשמה בלי למלא אותו תיכשל עם שגיאת מסד נתונים (<code class="inline">Cannot insert the value NULL</code>). עם <code class="inline">= ""</code> ההרשמה תעבור גם אם הטופס לא מילא אותו.</li>
+            <li><strong>שדה חובה באמת:</strong> <code class="inline">[Required]</code> על המחלקה לא בודק את טופס ההרשמה. את הבדיקה כותבים ב-<code class="inline">InputModel</code> של <code class="inline">Register.cshtml.cs</code> (סעיף 5).</li>
+        </ul>
+    </div>
+    <div class="explanation"><strong>💡 אין עדיין את הקובץ?</strong> אם דילגתם על מדריך 18, קליק ימני על התיקייה <strong>Data</strong> ← <strong>Add</strong> ← <strong>Class</strong> ← <code class="inline">ApplicationUser.cs</code>, והדביקו את הקוד למעלה (עם <code class="inline">using Microsoft.AspNetCore.Identity;</code> ו-namespace כמו בשאר קבצי התיקייה).</div>
 
     <!-- ===================== 2 ===================== -->
     <h2>2. מחליפים IdentityUser ב-ApplicationUser</h2>
+    <div class="checkpoint">עשיתם את <a href="18-login.html#application-user">מדריך 18, סעיף 3</a>? אז כל ההחלפות האלה כבר בוצעו שם. בדקו שהאתר עולה, ודלגו לסעיף 3.</div>
     <p>עכשיו צריך להגיד לכל האתר להשתמש במחלקה החדשה. זה ב<strong>ארבעה</strong> מקומות:</p>
     <ul class="step-list">
         <li><strong><code class="inline">Data/ApplicationDbContext.cs</code>:</strong> בשורה של המחלקה, הוסיפו <code class="inline">&lt;ApplicationUser&gt;</code> מיד אחרי <code class="inline">IdentityDbContext</code>:
