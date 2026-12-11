@@ -42,25 +42,40 @@ builder.Services.AddSession();</pre>
         </li>
     </ul>
 
-    <h3 id="counter">דוגמה: מונה ביקורים אישי</h3>
-    <p>ב-<code class="inline">HomeController</code>, הוסיפו Action:</p>
-<pre class="code-block">public IActionResult Counter()
+    <h3 id="hello">דוגמה: ברוכים השבים, [שם]</h3>
+    <p>האתר שואל איך קוראים לכם, ומרגע זה, בכל ביקור בעמוד, הוא מברך אתכם בשם. ב-<code class="inline">HomeController</code>, הוסיפו:</p>
+<pre class="code-block">public IActionResult Hello()
 {
-    // קוראים מהמגירה. אם עוד אין שם כלום, מתחילים מ-0
-    int visits = HttpContext.Session.GetInt32("Visits") ?? 0;
-
-    visits++;
-
-    // שומרים בחזרה במגירה
-    HttpContext.Session.SetInt32("Visits", visits);
-
-    ViewBag.Visits = visits;
+    // קוראים מהמגירה. אם עוד אין שם, מקבלים null
+    ViewBag.Name = HttpContext.Session.GetString("Name");
     return View();
+}
+
+[HttpPost]
+[ValidateAntiForgeryToken]
+public IActionResult Hello(string name)
+{
+    if (!string.IsNullOrWhiteSpace(name))
+    {
+        // שומרים במגירה
+        HttpContext.Session.SetString("Name", name);
+    }
+    return RedirectToAction("Hello");
 }</pre>
-    <p>וצרו לו View (קליק ימני על <code class="inline">Counter</code> ← Add View ← Razor View - Empty):</p>
-<pre class="code-block" data-preview>&lt;h1&gt;מונה ביקורים&lt;/h1&gt;
-&lt;p&gt;נכנסת לעמוד הזה @ViewBag.Visits פעמים.&lt;/p&gt;</pre><template class="code-sample"><h1>מונה ביקורים</h1><p>נכנסת לעמוד הזה 3 פעמים.</p></template>
-    <div class="checkpoint">היכנסו ל-<code class="inline">/Home/Counter</code> ורעננו כמה פעמים: המספר עולה. עכשיו פתחו חלון InPrivate (<span class="keyboard">Ctrl+Shift+N</span>) באותה כתובת: שם המונה מתחיל מ-1, כי זה "מבקר אחר" עם מגירה אחרת.</div>
+    <p>וה-View, <code class="inline">Views/Home/Hello.cshtml</code> (קליק ימני על <code class="inline">Hello</code> ← Add View ← Razor View - Empty):</p>
+<pre class="code-block" data-preview>@if (ViewBag.Name != null)
+{
+    &lt;h1&gt;ברוכים השבים, @ViewBag.Name!&lt;/h1&gt;
+}
+else
+{
+    &lt;h1&gt;שלום! איך קוראים לך?&lt;/h1&gt;
+    &lt;form asp-action="Hello" method="post" class="d-flex gap-2"&gt;
+        &lt;input name="name" placeholder="השם שלך" class="form-control w-25" /&gt;
+        &lt;button type="submit" class="btn btn-primary"&gt;שמירה&lt;/button&gt;
+    &lt;/form&gt;
+}</pre><template class="code-sample"><h1>ברוכים השבים, דנה!</h1><hr><p class="text-muted small mb-1">ובפעם הראשונה:</p><h1>שלום! איך קוראים לך?</h1><form class="d-flex gap-2" onsubmit="return false"><input placeholder="השם שלך" class="form-control w-25"><button class="btn btn-primary">שמירה</button></form></template>
+    <div class="checkpoint">היכנסו ל-<code class="inline">/Home/Hello</code>, כתבו שם ושמרו: מופיע "ברוכים השבים". עברו לעמוד אחר באתר וחזרו ל-<code class="inline">/Home/Hello</code>: האתר עדיין זוכר. עכשיו פתחו חלון InPrivate (<span class="keyboard">Ctrl+Shift+N</span>) באותה כתובת: שם האתר שואל שוב איך קוראים לכם, כי זה "מבקר אחר" עם מגירה אחרת.</div>
 
     <h3 id="session-methods">כל הפעולות</h3>
     <table class="simple">
@@ -86,71 +101,38 @@ builder.Services.AddSession();</pre>
     <div class="concept">
         <span class="concept-title">📖 מושג: Application</span>
         מידע שנשמר בשרת <strong>פעם אחת לכל האתר</strong>, וכל המבקרים רואים ומשנים את אותו ערך.
-        <span class="example">דוגמה: מונה "כמה ביקורים היו באתר בסך הכול". דנה נכנסת, המונה עולה. יוסי נכנס, הוא עולה שוב, ושניהם רואים את אותו מספר.</span>
+        <span class="example">דוגמה: "המבקר האחרון שהציג את שמו". דנה כותבת את שמה, ויוסי, שנכנס אחריה מהמחשב שלו, רואה "המבקר האחרון: דנה". זה אותו ערך לכולם.</span>
     </div>
-    <p>ב-ASP.NET Core עושים את זה עם משתנה <code class="inline">static</code>: משתנה ששייך למחלקה עצמה, ולא נוצר מחדש בכל בקשה. ב-<code class="inline">HomeController</code>, נשדרג את המונה:</p>
-<pre class="code-block">// בראש המחלקה, מחוץ ל-Actions: משותף לכולם
-private static int totalVisits = 0;
+    <p>ב-ASP.NET Core עושים את זה עם משתנה <code class="inline">static</code>: משתנה ששייך למחלקה עצמה, ולא נוצר מחדש בכל בקשה. נוסיף אותו לדוגמה הקודמת. ב-<code class="inline">HomeController</code>:</p>
+<pre class="code-block">// בראש המחלקה, מחוץ ל-Actions: משותף לכל המבקרים
+private static string lastVisitor = "";
 
-public IActionResult Counter()
+public IActionResult Hello()
 {
-    int visits = HttpContext.Session.GetInt32("Visits") ?? 0;
-    visits++;
-    HttpContext.Session.SetInt32("Visits", visits);
-
-    totalVisits++;
-
-    ViewBag.Visits = visits;
-    ViewBag.TotalVisits = totalVisits;
+    ViewBag.Name = HttpContext.Session.GetString("Name");
+    ViewBag.LastVisitor = lastVisitor;
     return View();
-}</pre>
-    <p>וב-View הוסיפו שורה:</p>
-<pre class="code-block">&lt;p&gt;בסך הכול היו באתר @ViewBag.TotalVisits ביקורים.&lt;/p&gt;</pre>
-    <div class="checkpoint">רעננו בחלון הרגיל ובחלון ה-InPrivate לסירוגין. המונה האישי שונה בכל חלון, אבל המונה הכללי עולה בשניהם יחד.</div>
+}
 
-    <h3 id="chat">דוגמה: צ'אט קטן</h3>
-    <p>הדוגמה הקלאסית ל-Application: כל ההודעות משותפות לכל המבקרים. צרו <code class="inline">ChatController</code> (<a href="07-new-pages.html#new-controller">מדריך 7</a>):</p>
-<pre class="code-block">public class ChatController : Controller
+[HttpPost]
+[ValidateAntiForgeryToken]
+public IActionResult Hello(string name)
 {
-    // ההודעות של כל המבקרים, משותפות לכולם
-    private static List&lt;string&gt; messages = new List&lt;string&gt;();
-
-    public IActionResult Index()
+    if (!string.IsNullOrWhiteSpace(name))
     {
-        return View(messages);
+        HttpContext.Session.SetString("Name", name);
+        lastVisitor = name;
     }
-
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public IActionResult Send(string name, string text)
-    {
-        if (!string.IsNullOrWhiteSpace(text))
-        {
-            messages.Add(name + ": " + text);
-        }
-        return RedirectToAction("Index");
-    }
+    return RedirectToAction("Hello");
 }</pre>
-    <p>וה-View שלו, <code class="inline">Views/Chat/Index.cshtml</code>:</p>
-<pre class="code-block" data-preview>@model List&lt;string&gt;
-
-&lt;h1&gt;צ'אט&lt;/h1&gt;
-
-&lt;ul class="list-group mb-3"&gt;
-    @foreach (var message in Model)
-    {
-        &lt;li class="list-group-item"&gt;@message&lt;/li&gt;
-    }
-&lt;/ul&gt;
-
-&lt;form asp-action="Send" method="post" class="d-flex gap-2"&gt;
-    &lt;input name="name" placeholder="שם" class="form-control w-25" /&gt;
-    &lt;input name="text" placeholder="הודעה" class="form-control" /&gt;
-    &lt;button type="submit" class="btn btn-primary"&gt;שליחה&lt;/button&gt;
-&lt;/form&gt;</pre><template class="code-sample"><h1>צ'אט</h1><ul class="list-group mb-3"><li class="list-group-item">דנה: מישהו סיים את התרגיל?</li><li class="list-group-item">יוסי: כמעט!</li></ul><form class="d-flex gap-2" onsubmit="return false"><input placeholder="שם" class="form-control w-25"><input placeholder="הודעה" class="form-control"><button class="btn btn-primary">שליחה</button></form></template>
-    <div class="checkpoint">שלחו הודעה מהחלון הרגיל, ורעננו את חלון ה-InPrivate: ההודעה מופיעה גם שם.</div>
-    <div class="warning"><strong>⚠️ Application נמחק כשהשרת נעצר.</strong> כשעוצרים את האתר ב-Visual Studio, כל ההודעות והמונים מתאפסים. לשמירה לתמיד צריך מסד נתונים.</div>
-    <div class="explanation"><strong>📝 בספר הלימוד:</strong> שם כותבים <code class="inline">Application["Visits"]</code> ו-<code class="inline">Session["Name"]</code>. ב-ASP.NET Core אין <code class="inline">Application</code>, ומשתנה <code class="inline">static</code> עושה את אותה עבודה. במקום <code class="inline">Session["Name"]</code> כותבים <code class="inline">HttpContext.Session.GetString("Name")</code>.</div>
+    <p>וב-<code class="inline">Hello.cshtml</code>, הוסיפו בסוף הקובץ:</p>
+<pre class="code-block" data-preview>@if (!string.IsNullOrEmpty(ViewBag.LastVisitor))
+{
+    &lt;p class="text-muted"&gt;המבקר האחרון שהציג את שמו: @ViewBag.LastVisitor&lt;/p&gt;
+}</pre><template class="code-sample"><p class="text-muted">המבקר האחרון שהציג את שמו: דנה</p></template>
+    <div class="checkpoint">בחלון הרגיל כתבו "דנה". בחלון ה-InPrivate (מבקר אחר) האתר שואל איך קוראים לכם, כי ה-Session שלו ריק, אבל מתחת כתוב "המבקר האחרון: דנה". כתבו שם "יוסי" ורעננו את החלון הרגיל: עדיין "ברוכים השבים, דנה" (Session אישי), אבל המבקר האחרון הוא עכשיו יוסי (Application משותף).</div>
+    <div class="warning"><strong>⚠️ Application נמחק כשהשרת נעצר.</strong> כשעוצרים את האתר ב-Visual Studio, כל מה שנשמר ב-<code class="inline">static</code> מתאפס. לשמירה לתמיד צריך מסד נתונים.</div>
+    <div class="explanation"><strong>📝 בספר הלימוד:</strong> שם כותבים <code class="inline">Application["Visits"]</code> ו-<code class="inline">Session["Name"]</code>. ב-ASP.NET Core אין <code class="inline">Application</code>, ומשתנה <code class="inline">static</code> עושה את אותה עבודה. בבחינה עשויים לבקש "מונה ביקורים" או "צ'אט": זה אותו רעיון. מונה הוא <code class="inline">private static int totalVisits = 0;</code> ו-<code class="inline">totalVisits++;</code> בכל כניסה לעמוד, וצ'אט הוא <code class="inline">private static List&lt;string&gt; messages</code> שמוסיפים אליו הודעה בכל שליחה. במקום <code class="inline">Session["Name"]</code> כותבים <code class="inline">HttpContext.Session.GetString("Name")</code>.</div>
 
     <!-- ===================== 3 ===================== -->
     <h2 id="cookies">3. עוגיות (Cookies)</h2>
@@ -215,7 +197,7 @@ else
         <tr><th>דרך</th><th>איפה המידע</th><th>של מי</th><th>כמה זמן</th><th>מתאים ל...</th></tr>
         <tr><td>שדה נסתר / Query String</td><td>בטופס או בכתובת</td><td>בקשה אחת</td><td>עד הבקשה הבאה</td><td>איזה מוצר עורכים, מיון (<a href="11-forms.html#query-string">מדריך 11</a>)</td></tr>
         <tr><td><strong>Session</strong></td><td>בשרת</td><td>מבקר אחד</td><td>עד 20 דקות בלי פעילות</td><td>עגלה של אורח, שלב בטופס</td></tr>
-        <tr><td><strong>Application</strong> (static)</td><td>בשרת</td><td>כולם יחד</td><td>עד שהשרת נעצר</td><td>מונה כללי, צ'אט</td></tr>
+        <tr><td><strong>Application</strong> (static)</td><td>בשרת</td><td>כולם יחד</td><td>עד שהשרת נעצר</td><td>מידע משותף: המבקר האחרון, הודעה לכולם</td></tr>
         <tr><td><strong>עוגייה</strong></td><td>בדפדפן</td><td>מבקר אחד</td><td>כמה שקובעים</td><td>העדפות, "זכור אותי"</td></tr>
         <tr><td>TempData</td><td>בעוגייה</td><td>מבקר אחד</td><td>עמוד אחד</td><td>הודעת "נשמר!" (<a href="snippets.html#saved-message">קטעי קוד</a>)</td></tr>
         <tr><td>מסד נתונים</td><td>בשרת</td><td>לפי מה שבונים</td><td>לתמיד</td><td>מוצרים, הזמנות, משתמשים (<a href="13-database.html">מדריך 13</a>)</td></tr>
@@ -227,18 +209,18 @@ else
         <ul>
             <li><strong>"Session has not been configured for this application":</strong> חסר <code class="inline">AddSession</code> או <code class="inline">app.UseSession()</code> ב-<code class="inline">Program.cs</code> (סעיף 1).</li>
             <li><strong>"Unable to resolve service for type IDistributedCache":</strong> חסרה השורה <code class="inline">builder.Services.AddDistributedMemoryCache();</code>.</li>
-            <li><strong>המונה תמיד 1:</strong> בדקו ש-<code class="inline">app.UseSession()</code> נמצא <strong>אחרי</strong> <code class="inline">app.UseRouting()</code>, ושאתם שומרים עם <code class="inline">SetInt32</code> אחרי שהגדלתם את המספר.</li>
-            <li><strong><code class="inline">GetInt32</code> מסומן באדום:</strong> שמו את הסמן עליו ולחצו <span class="keyboard">Ctrl+.</span> כדי להוסיף <code class="inline">using Microsoft.AspNetCore.Http;</code>.</li>
+            <li><strong>האתר לא זוכר את השם:</strong> בדקו ש-<code class="inline">app.UseSession()</code> נמצא <strong>אחרי</strong> <code class="inline">app.UseRouting()</code>, ושאתם שומרים עם <code class="inline">SetString</code> לפני ה-<code class="inline">RedirectToAction</code>.</li>
+            <li><strong><code class="inline">GetString</code> מסומן באדום:</strong> שמו את הסמן עליו ולחצו <span class="keyboard">Ctrl+.</span> כדי להוסיף <code class="inline">using Microsoft.AspNetCore.Http;</code>.</li>
             <li><strong>העוגייה לא נשמרת:</strong> בדקו שכתבתם <code class="inline">Response.Cookies.Append</code> (ולא Request), ושהפעולה עושה Redirect אחרי השמירה. העוגייה מגיעה לדפדפן רק עם התשובה, ונקראת רק בבקשה הבאה.</li>
-            <li><strong>הצ'אט התרוקן:</strong> זה צפוי אחרי שעוצרים ומריצים את האתר מחדש. Application נשמר רק כל עוד השרת רץ.</li>
+            <li><strong>"המבקר האחרון" נעלם:</strong> זה צפוי אחרי שעוצרים ומריצים את האתר מחדש. Application נשמר רק כל עוד השרת רץ.</li>
         </ul>
     </div>
 
     <div class="exercise">
         <h3>✏️ תרגיל</h3>
         <ol>
-            <li>הוסיפו למונה האישי כפתור "איפוס" שמוחק את <code class="inline">Visits</code> מה-Session.</li>
-            <li>שמרו בצ'אט גם את השעה של כל הודעה (רמז: <code class="inline">DateTime.Now.ToString("HH:mm")</code>).</li>
+            <li>הוסיפו ל-<code class="inline">Hello</code> כפתור "התנתקות" שמוחק את השם מה-Session (<code class="inline">Session.Remove("Name")</code>). האם "המבקר האחרון" נמחק גם הוא? למה?</li>
+            <li>הציגו גם את השעה שבה המבקר האחרון כתב את שמו (רמז: <code class="inline">DateTime.Now.ToString("HH:mm")</code>, במשתנה <code class="inline">static</code> נוסף).</li>
             <li>הוסיפו לעמוד <code class="inline">Welcome</code> כפתור "זה לא אני", שמוחק את העוגייה.</li>
             <li>מצאו ב-F12 את שלוש העוגיות מסעיף 3, ונסו למחוק את <code class="inline">.AspNetCore.Identity.Application</code>. מה קרה להתחברות?</li>
         </ol>
@@ -249,7 +231,7 @@ else
         <ul>
             <li>השרת שוכח כל בקשה (Stateless), ולכן צריך דרכים לזכור.</li>
             <li><strong>Session</strong>: מגירה בשרת לכל מבקר. מפעילים ב-<code class="inline">Program.cs</code>, ושומרים עם <code class="inline">SetString</code>/<code class="inline">SetInt32</code>.</li>
-            <li><strong>Application</strong>: משתנה <code class="inline">static</code> שמשותף לכל המבקרים, כמו מונה כללי או צ'אט.</li>
+            <li><strong>Application</strong>: משתנה <code class="inline">static</code> שמשותף לכל המבקרים, כמו "המבקר האחרון".</li>
             <li><strong>עוגייה</strong>: נשמרת בדפדפן. כותבים ב-<code class="inline">Response.Cookies</code> וקוראים מ-<code class="inline">Request.Cookies</code>.</li>
             <li>המשתמש יכול לשנות עוגיות, שדות נסתרים ו-Query String, ולכן לא סומכים עליהם לדברים חשובים.</li>
         </ul>
