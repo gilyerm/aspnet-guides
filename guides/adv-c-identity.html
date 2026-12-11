@@ -94,6 +94,7 @@ Update-Database</pre>
     <!-- ===================== 5 ===================== -->
     <h2>5. שדה "שם מלא" בהרשמה</h2>
     <h3>בקוד (Register.cshtml.cs)</h3>
+    <p>הקובץ נמצא ב-Solution Explorer בנתיב <code class="inline">Areas</code> ← <code class="inline">Identity</code> ← <code class="inline">Pages</code> ← <code class="inline">Account</code> ← <code class="inline">Register.cshtml</code>. לחצו על החץ שליד <code class="inline">Register.cshtml</code> ופתחו את <code class="inline">Register.cshtml.cs</code> שמתחתיו.</p>
     <ul class="step-list">
         <li>חפשו בקובץ את <code class="inline">public class InputModel</code>. בתוכו, לפני ה-<code class="inline">Email</code>, הוסיפו:
 <pre class="code-block">[Required(ErrorMessage = "נא להזין שם מלא")]
@@ -106,6 +107,7 @@ public string FullName { get; set; } = "";</pre>
     </ul>
 
     <h3>בעמוד (Register.cshtml)</h3>
+    <p>אותה תיקייה (<code class="inline">Areas/Identity/Pages/Account</code>), הקובץ <code class="inline">Register.cshtml</code> עצמו, בלי ה-<code class="inline">.cs</code>.</p>
     <p>חפשו את הבלוק של שדה האימייל (מתחיל ב-<code class="inline">&lt;div class="form-floating mb-3"&gt;</code> ובתוכו <code class="inline">Input.Email</code>). <strong>לפניו</strong> הדביקו:</p>
 <pre class="code-block" data-preview>&lt;div class="form-floating mb-3"&gt;
     &lt;input asp-for="Input.FullName" class="form-control" autocomplete="name" aria-required="true" placeholder="שם מלא" /&gt;
