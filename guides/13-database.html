@@ -51,6 +51,23 @@
             זה אומר: עד 10 ספרות, מתוכן 2 אחרי הנקודה (אגורות).
         </li>
     </ul>
+    <p>הקובץ <code class="inline">Models/Product.cs</code> המלא ייראה כך (השורות החדשות מסומנות; השם שאחרי <code class="inline">namespace</code> הוא שם הפרויקט שלכם, ואותו לא משנים):</p>
+<pre class="code-block"><span class="change">using System.ComponentModel.DataAnnotations.Schema;</span>
+
+namespace <span class="change">MyProject</span>.Models
+{
+    public class Product
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = "";
+
+        <span class="change">[Column(TypeName = "decimal(10,2)")]</span>
+        public decimal Price { get; set; }
+
+        public string? Description { get; set; }
+    }
+}</pre>
+    <div class="checkpoint">בדקו את עצמכם: ה-<code class="inline">using</code> בראש הקובץ, לפני <code class="inline">namespace</code>. ה-<code class="inline">[Column(...)]</code> ישר מעל <code class="inline">Price</code>, בלי שורה ריקה ביניהם. אם הקובץ שלכם כולל עוד שדות, השאירו אותם כמו שהם.</div>
 
     <!-- ===================== 3 ===================== -->
     <h2 id="dbset">3. מוסיפים DbSet</h2>
