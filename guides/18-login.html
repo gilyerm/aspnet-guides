@@ -93,26 +93,12 @@
     <ul class="step-list">
         <li>עצרו את האתר. ב-Solution Explorer, קליק ימני על <strong>שם הפרויקט</strong> ← <strong>Add</strong> ← <strong>New Scaffolded Item</strong>.</li>
         <li>בצד בחרו <strong>Identity</strong>, ובמרכז שוב <strong>Identity</strong>. לחצו <strong>Add</strong> (ייתכן שתצטרכו לחכות להתקנת חבילות).</li>
-        <li>בחלון שנפתח, סמנו את <strong>Account\Login</strong>, ‏<strong>Account\Logout</strong> ו-<strong>Account\Register</strong>.</li>
-        <li>ב-<strong>DbContext class</strong> בחרו <code class="inline">ApplicationDbContext</code>, ולחצו <strong>Add</strong>.</li>
+        <li>נפתח חלון <strong>Add Identity</strong>. את השדה העליון (ה-layout) משאירים כמו שהוא. מסמנים <strong>Override all files</strong>: כך נוצרים בפרויקט עותקים של כל עמודי Identity, כולל Login, Logout ו-Register.</li>
+        <li><strong>(1) DbContext class:</strong> בחרו <code class="inline">ApplicationDbContext</code>. <strong>(2) Database provider:</strong> אמור להופיע <strong>SQL Server</strong>, השאירו אותו.</li>
+        <li><strong>(3)</strong> לחצו <strong>Add</strong> (לא Add with Copilot). הכפתור פעיל רק אחרי שבחרתם DbContext.</li>
     </ul>
-    <div class="vsmock" aria-hidden="true">
-        <div class="vsmock-bar">Add Identity</div>
-        <div class="vsmock-body">
-            <div class="vsmock-cap">Choose files to override</div>
-            <div class="vsmock-tools" style="flex-wrap:wrap;gap:4px 18px">
-                <span>☐ Account\ForgotPassword</span>
-                <span class="vsmock-hl">☑ Account\Login</span>
-                <span class="vsmock-hl">☑ Account\Logout</span>
-                <span>☐ Account\Manage\Index</span>
-                <span class="vsmock-hl">☑ Account\Register</span>
-                <span>☐ Account\ResetPassword</span>
-            </div>
-            <label class="vsmock-cap">DbContext class</label>
-            <div class="vsmock-field vsmock-hl">ApplicationDbContext (MyShop.Data) ▾</div>
-        </div>
-        <div class="vsmock-foot"><span class="vsmock-btn vsmock-primary">Add</span><span class="vsmock-btn">Cancel</span></div>
-    </div>
+    <div class="screenshot"><img src="../assets/images/vs/add-identity-dialog.webp" alt="חלון Add Identity, עם DbContext class מסומן ב-1, Database provider ב-2 וכפתור Add ב-3" style="max-width:640px"></div>
+    <p>בצילום עוד לא נבחר DbContext, ולכן Add אפור. כדאי לדעת: Override all files יוצר הרבה קבצים בתיקייה <code class="inline">Areas/Identity</code>. אנחנו נערוך רק את Login, Register ו-Logout, ואת האחרים אפשר להשאיר כמו שהם.</p>
     <div class="checkpoint">נוצרה התיקייה <code class="inline">Areas/Identity/Pages/Account</code>, ובה <code class="inline">Login.cshtml</code>, ‏<code class="inline">Logout.cshtml</code> ו-<code class="inline">Register.cshtml</code>. לכל אחד יש גם קובץ <code class="inline">.cshtml.cs</code> (לחצו על החץ שלידו ב-Solution Explorer). הריצו את האתר: הכול עובד כמו קודם.</div>
     <div class="concept">
         <span class="concept-title">📖 מה זה ‎.cshtml.cs?</span>
