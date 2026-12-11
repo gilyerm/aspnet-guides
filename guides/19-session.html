@@ -230,6 +230,29 @@ if (result.Succeeded)
         <strong>💡 למה <code class="inline">Input.Email</code> ולא <code class="inline">User.Identity.Name</code>?</strong> ברגע ההתחברות, בבקשה הנוכחית, <code class="inline">User</code> עדיין לא מעודכן (הוא יתעדכן בבקשה הבאה). לכן לוקחים את האימייל ישירות מהטופס.
     </div>
 
+    <h3>דרך 3: שומרים כמה פרטים של המשתמש (למשל שם מלא)</h3>
+    <p>הכתובת והסיסמה מהטופס לא מספיקות כשרוצים את <code class="inline">FullName</code> (<a href="adv-c-identity.html">מתקדם ג</a>). צריך להביא את המשתמש מהמסד. ב-<code class="inline">Login.cshtml.cs</code>, בתוך <code class="inline">if (result.Succeeded)</code>:</p>
+<pre class="code-block">if (result.Succeeded)
+{
+    <span class="change">var user = await _signInManager.UserManager.FindByEmailAsync(Input.Email);
+    HttpContext.Session.SetString("FullName", user.FullName);
+    HttpContext.Session.SetString("Email", user.Email);</span>
+    _logger.LogInformation("User logged in.");
+    return LocalRedirect(returnUrl);
+}</pre>
+    <p>וכך קוראים ב-View או ב-Controller:</p>
+<pre class="code-block">@Context.Session.GetString("FullName")      // ב-View
+HttpContext.Session.GetString("FullName")   // ב-Controller</pre>
+    <div class="explanation">
+        <strong>💡 מה הקוד עושה?</strong> <code class="inline">_signInManager.UserManager</code> הוא ה-<code class="inline">UserManager</code> של Identity, ו-<code class="inline">FindByEmailAsync</code> מביא את המשתמש מהמסד כ-<code class="inline">ApplicationUser</code>, עם כל השדות שהוספתם לו. אחר כך שומרים ב-Session רק מה שצריך, כל פרט במפתח משלו.
+    </div>
+    <div class="warning">
+        <strong>⚠️ לא שומרים את כל המשתמש.</strong> ל-<code class="inline">ApplicationUser</code> יש גם <code class="inline">PasswordHash</code> ושדות פנימיים, ו-Session יכול לשמור רק טקסט ומספרים. שומרים שדה אחד ב-<code class="inline">SetString</code>, או כמה שדות יחד כ-JSON (כמו שראינו בסעיף 1 לגבי רשימות). אבל גם אז רק מה שצריך להציג.
+    </div>
+    <div class="explanation">
+        <strong>💡 ומה אם המשתמש משנה את השם שלו אחר כך?</strong> ב-Session נשאר השם הישן עד ההתחברות הבאה. אם המידע משתנה, עדיף להביא אותו מהמסד בכל פעם, עם <code class="inline">await UserManager.GetUserAsync(User)</code> (כמו ב<a href="adv-c-identity.html#full-name-menu">מתקדם ג, סעיף 7</a>), ולא להעתיק אותו ל-Session.
+    </div>
+
     <h3>מרוקנים בהתנתקות</h3>
     <p>ב-<code class="inline">Logout.cshtml.cs</code>, ב-<code class="inline">OnPost</code>, מיד אחרי <code class="inline">await _signInManager.SignOutAsync();</code>, הוסיפו:</p>
 <pre class="code-block"><span class="change">HttpContext.Session.Clear();</span></pre>
