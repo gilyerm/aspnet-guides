@@ -978,3 +978,19 @@ html[data-theme="dark"] .bagrut { --s1: #8E74B8; --s2: #A35BB5; --s3: #3794FF; -
     .bg-rubric .seg b { font-size: 0.9rem; }
 }
 @media (prefers-reduced-motion: reduce) { .bg-bar-fill, .req-item { transition: none; } }
+
+/* ---------- המסלול בדף הבית ---------- */
+.path { margin: 2rem 0 0.5rem; padding: 1.2rem 1.4rem; background: var(--page-2); border: 1px solid var(--line); border-radius: 8px; }
+.path h2 { margin: 0 0 0.2rem; font-size: 1.35rem; }
+.path-steps { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 0.9rem; }
+.path-step { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 0.8rem; align-items: start; }
+.path-n { display: inline-flex; width: 2rem; height: 2rem; border-radius: 50%; background: var(--purple); color: #fff; align-items: center; justify-content: center; font-weight: 600; }
+.path-step.bonus .path-n { background: var(--muted); }
+.path-links { margin: 0.25rem 0; line-height: 1.9; }
+.path-links a { white-space: nowrap; }
+.path-win { color: var(--muted); font-size: 0.92rem; }
+.topic-map { margin-top: 1.2rem; border-top: 1px solid var(--line); padding-top: 0.8rem; }
+.topic-map summary { cursor: pointer; font-weight: 600; }
+.tier { display: inline-block; margin-right: 0.5rem; padding: 0.05rem 0.5rem; border-radius: 999px; font-size: 0.72rem; font-weight: 500; white-space: nowrap; vertical-align: middle; border: 1px solid var(--line-strong); color: var(--muted); }
+.tier-must { border-color: var(--purple); color: var(--purple-ink); }
+html[data-theme="dark"] .tier-must { color: #D9B8E4; }

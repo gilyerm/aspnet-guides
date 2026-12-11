@@ -4,12 +4,34 @@
 (function () {
     var SECTIONS = [
         { id: 'start', title: 'התחלה וכלים', note: 'מכאן מתחילים: הקמת הפרויקט והכלים שנעבוד איתם כל הזמן.' },
-        { id: 'web', title: 'יסודות הווב: HTML, CSS ו-JavaScript', note: 'חומר עזר עם דוגמאות שאפשר לשנות ולראות את התוצאה מיד. חזרו לכאן בכל פעם שמשהו לא ברור.' },
+        { id: 'web', title: 'יסודות הווב: HTML, CSS ו-JavaScript', note: 'דוגמאות שאפשר לשנות ולראות את התוצאה מיד. מי שעוד לא מכיר HTML, מתחיל מכאן (שלב 2 במסלול) לפני מדריך 4, וחוזר לכאן בכל פעם שמשהו לא ברור.' },
         { id: 'pages', title: 'בניית עמודים', note: 'איך אתר MVC עובד, ואיך בונים ומעצבים עמודים.' },
         { id: 'data', title: 'נתונים', note: 'מודלים, טפסים ומסד נתונים.' },
         { id: 'users', title: 'משתמשים, התחברות וזיכרון', note: 'הרשמה והתחברות, הרשאות, ואיך האתר זוכר מבקרים בין עמוד לעמוד.' },
         { id: 'advanced', title: 'רשות למתקדמים', note: 'למי שסיים את המסלול הבסיסי ורוצה להמשיך.' },
         { id: 'tools', title: 'עזרים', note: 'לשימוש בכל שלב.' }
+    ];
+
+    // ---------- המסלול: שלב וסוג לכל מדריך ----------
+    // must = חובה לפרויקט, bagrut = לבגרות, bonus = בונוס
+    var TIERS = { must: 'חובה', bagrut: 'לבגרות', bonus: 'בונוס' };
+    var LEVELS = {
+        '00-install-vs': [1, 'must'], '01-create-project': [1, 'must'], '02-visual-studio': [1, 'must'], '03-git-github': [1, 'must'], 'tool-planning': [1, 'must'],
+        'web-intro': [2, 'must'], 'web-html': [2, 'must'], 'web-css': [2, 'must'],
+        '04-how-mvc-works': [3, 'must'], '05-cshtml': [3, 'must'], '06-layout': [3, 'must'], '07-new-pages': [3, 'must'], '08-css-js': [3, 'must'], '09-bootstrap': [3, 'must'],
+        '10-models': [4, 'must'], '11-forms': [4, 'must'], '12-validation': [4, 'must'], 'web-js': [4, 'must'], '13-database': [4, 'must'], '14-relationships': [4, 'must'], '15-scaffolding': [4, 'must'],
+        '17-users': [5, 'bagrut'], '18-login': [5, 'bagrut'], '19-session': [5, 'bagrut'],
+        'data-crud': [5, 'bagrut'], 'data-sql': [5, 'bagrut'], 'data-linq': [5, 'bagrut'], 'data-xml': [5, 'bagrut'],
+        '09b-bootstrap-components': [0, 'bonus'], '16-images': [0, 'bonus'], 'web-design': [0, 'bonus'], 'web-css2': [0, 'bonus'], 'web-js2': [0, 'bonus'],
+        'adv-a-partial-views': [0, 'bonus'], 'adv-b-search': [0, 'bonus'], 'adv-c-identity': [0, 'bonus'], 'adv-d-fetch': [0, 'bonus'], 'adv-e-cart': [0, 'bonus']
+    };
+    var PATH = [
+        { n: '1', title: 'מתחילים', slugs: ['00-install-vs', '01-create-project', '02-visual-studio', '03-git-github', 'tool-planning'], win: 'האתר רץ בדפדפן, הפרויקט מגובה ב-GitHub, ובחרתם נושא משלכם.' },
+        { n: '2', title: 'מכירים את הווב', slugs: ['web-intro', 'web-html', 'web-css'], win: 'דף HTML שלכם, עם צבעים וטבלה.' },
+        { n: '3', title: 'האתר הראשון', slugs: ['04-how-mvc-works', '05-cshtml', '06-layout', '07-new-pages', '08-css-js', '09-bootstrap'], win: 'אתר עם תפריט, כמה עמודים ועיצוב נקי.' },
+        { n: '4', title: 'נתונים', slugs: ['10-models', '11-forms', '12-validation', 'web-js', '13-database', '14-relationships', '15-scaffolding'], win: 'אתר שמוסיף, עורך ומוחק, והנתונים נשארים אחרי שסוגרים אותו.' },
+        { n: '5', title: 'משתמשים (לבגרות)', slugs: ['17-users', '18-login', '19-session', 'data-crud', 'data-sql', 'data-linq', 'data-xml'], win: 'אתר עם התחברות, עמוד למנהל בלבד ו"שלום, [שם]".' },
+        { n: '+', title: 'בונוס', slugs: ['09b-bootstrap-components', '16-images', 'adv-a-partial-views', 'adv-b-search', 'adv-c-identity', 'adv-d-fetch', 'adv-e-cart', 'web-design', 'web-css2', 'web-js2'], win: 'למי שסיים ורוצה להרחיב.' }
     ];
 
     var GUIDES = [
@@ -728,6 +750,46 @@
         var noResults = el('p', { 'class': 'no-results', hidden: '' }, 'לא נמצא מדריך מתאים. נסו מילה אחרת.');
         index.parentNode.insertBefore(noResults, index.nextSibling);
 
+        function tierBadge(slug) {
+            var l = LEVELS[slug];
+            if (!l) return '';
+            return ' <span class="tier tier-' + l[1] + '" title="' + (l[0] ? 'שלב ' + l[0] + ' במסלול' : 'מחוץ למסלול החובה') + '">' + TIERS[l[1]] + (l[0] ? ' · שלב ' + l[0] : '') + '</span>';
+        }
+        var guideBySlug = {};
+        GUIDES.forEach(function (g) { guideBySlug[g.slug] = g; });
+        var pathSec = el('section', { 'class': 'path', id: 'path' });
+        pathSec.appendChild(el('h2', {}, '🧭 איפה מתחילים?'));
+        pathSec.appendChild(el('p', { 'class': 'section-note' }, 'אין צורך לעשות הכול. המסלול מחולק לשלבים, וכל שלב נגמר במשהו שאפשר לראות רץ. מי שמסיים את שלבים 1 עד 4 יש לו פרויקט שעובד, ושלב 5 משלים את מה שנדרש לבגרות.'));
+        var steps = el('ol', { 'class': 'path-steps' });
+        PATH.forEach(function (st) {
+            var links = st.slugs.map(function (slug) {
+                var g = guideBySlug[slug];
+                if (!g) return '';
+                var label = /^\d+$/.test(g.num) ? '<bdi>' + g.num + '.</bdi> ' + g.title : g.title;
+                return '<a href="' + guideUrl(g) + '">' + label + '</a>';
+            }).filter(Boolean).join(' · ');
+            var li = el('li', { 'class': 'path-step' + (st.n === '+' ? ' bonus' : '') });
+            li.innerHTML = '<span class="path-n">' + st.n + '</span><div><strong>' + st.title + '</strong>' +
+                '<div class="path-links">' + links + '</div>' +
+                '<div class="path-win">' + (st.n === '+' ? '' : '🏁 ניצחון: ') + st.win + '</div></div>';
+            steps.appendChild(li);
+        });
+        pathSec.appendChild(steps);
+        var topic = el('details', { 'class': 'topic-map' });
+        topic.innerHTML = '<summary>🎯 הנושא שלכם: איך מתרגמים את "מוצרים" לספרים, מתכונים או שירים</summary>' +
+            '<p>המדריכים בנויים סביב מוצרים, אבל הפרויקט שלכם יכול להיות על כל נושא ישראלי.</p>' +
+            '<table class="simple"><tr><th>במדריכים</th><th>ספרים</th><th>מתכונים</th><th>שירים</th><th>אירועים</th></tr>' +
+            '<tr><td><code class="inline">Product</code></td><td>Book</td><td>Recipe</td><td>Song</td><td>Event</td></tr>' +
+            '<tr><td><code class="inline">Name</code></td><td>כותרת</td><td>שם המתכון</td><td>שם השיר</td><td>שם האירוע</td></tr>' +
+            '<tr><td><code class="inline">Price</code> (מספר עשרוני)</td><td>מחיר</td><td>מחיר המרכיבים</td><td>אורך בדקות</td><td>מחיר כרטיס</td></tr>' +
+            '<tr><td><code class="inline">Description</code></td><td>תקציר</td><td>אופן הכנה</td><td>מילים</td><td>פרטים</td></tr>' +
+            '<tr><td><code class="inline">Category</code></td><td>ז\'אנר</td><td>סוג מנה</td><td>אמן</td><td>עיר</td></tr></table>' +
+            '<ul><li>מתחילים עם אותו מבנה של המדריך: שם, מספר ותיאור. אחרי שזה עובד, מוסיפים שדות.</li>' +
+            '<li>כשמשנים שם של מודל, משנים אותו <strong>בכל מקום</strong>: במחלקה, ב-<code class="inline">DbSet</code>, ב-Controller, בתיקיית ה-Views ובקישורים.</li>' +
+            '<li>אפשר גם לעשות את המדריכים עם <code class="inline">Product</code>, ולבנות את הנושא שלכם אחר כך.</li></ul>';
+        pathSec.appendChild(topic);
+        index.parentNode.insertBefore(pathSec, index);
+
         SECTIONS.forEach(function (s) {
             var sec = el('section', { 'class': 'home-section' });
             var n = GUIDES.filter(function (g) { return g.section === s.id; }).length;
@@ -736,7 +798,7 @@
             var ul = el('ul', { 'class': 'guide-cards' });
             GUIDES.filter(function (g) { return g.section === s.id; }).forEach(function (g) {
                 var inner = '<span class="num">' + g.num + '</span>' +
-                    '<span class="title">' + g.title + (g.ready ? '' : ' <span class="badge">(בקרוב)</span>') + '</span>' +
+                    '<span class="title">' + g.title + (g.ready ? '' : ' <span class="badge">(בקרוב)</span>') + tierBadge(g.slug) + '</span>' +
                     (visited[g.slug] && g.ready ? '<span class="tick" title="כבר פתחתם את המדריך הזה">✓ נקרא</span>' : '') +
                     '<span class="desc">' + g.desc + '</span>';
                 var li = el('li', { 'class': 'guide-card ' + (g.ready ? 'ready' : 'soon') });
