@@ -207,14 +207,21 @@ else
     <h2 id="with-login">5. 🌟 מחברים את זה להתחברות (Identity)</h2>
     <p>ההתחברות שבנינו במדריך 18 ו-Session הם שני דברים נפרדים. Identity שומר שהמשתמש מחובר בעוגייה משלו (<code class="inline">.AspNetCore.Identity.Application</code>, ראיתם אותה בסעיף 3), ו-Session הוא מגירה שאתם ממלאים בעצמכם. הנה איך משתמשים בשניים יחד.</p>
 
-    <h3>דרך 1: לא צריך Session בשביל השם</h3>
-    <p>אם המשתמש מחובר, השם שלו כבר זמין בכל Controller ו-View:</p>
+    <div class="explanation">
+        <strong>💡 למה בכלל Session, אם Identity כבר יודע מי מחובר?</strong> ספר הלימוד והבחינה בנויים על Session, ולכן חשוב לדעת להשתמש בו. ובפרויקט אמיתי הוא מתאים למידע זמני שלא שייך למשתמש עצמו (עגלה, שלב בטופס). <strong>את זהות המשתמש עצמה</strong> עדיף לקחת מ-Identity (דרך 1), כי היא תמיד נכונה, וב-Session רק לשמור מה שצריך להציג במהירות.
+    </div>
+
+    <h3>דרך 1: שם המשתמש, בלי Session</h3>
+    <p>אם המשתמש מחובר, שם המשתמש שלו (אצלנו: האימייל) כבר זמין בכל Controller ו-View:</p>
 <pre class="code-block">@if (User.Identity?.IsAuthenticated == true)
 {
     &lt;p&gt;ברוכים השבים, @User.Identity.Name!&lt;/p&gt;
 }</pre>
     <div class="warning">
         <strong>⚠️ למה עדיף ככה:</strong> Session נמחק אחרי כ-20 דקות בלי פעילות, אבל ההתחברות של Identity נשארת. אם שומרים את השם רק ב-Session, יכול לקרות שהמשתמש עדיין מחובר, והשם נעלם. <code class="inline">User.Identity.Name</code> תמיד נכון.
+    </div>
+    <div class="explanation">
+        <strong>💡 ושם מלא?</strong> <code class="inline">User.Identity.Name</code> הוא האימייל, לא <code class="inline">FullName</code>. שם מלא אפשר להביא מהמסד בכל בקשה עם <code class="inline">await UserManager.GetUserAsync(User)</code> (<a href="adv-c-identity.html#full-name-menu">מתקדם ג, סעיף 7</a>), או לשמור ב-Session בזמן ההתחברות (דרך 3 למטה).
     </div>
 
     <h3>דרך 2: שומרים ב-Session בזמן ההתחברות</h3>
