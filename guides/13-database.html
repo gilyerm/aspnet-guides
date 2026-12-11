@@ -216,6 +216,7 @@ Update-Database</pre>
     <div class="troubleshoot">
         <h3>🔧 אם זה לא עובד</h3>
         <ul>
+            <li><strong>טקסט אדום ב-Package Manager Console עם <code class="inline">warning NU1608</code>:</strong> אלה אזהרות על גרסאות חבילות, לא שגיאות. הסימן להצלחה הוא השורה האחרונה: <code class="inline">Done.</code></li>
             <li><strong>"Invalid object name 'Products'":</strong> הטבלה לא קיימת במסד הנתונים. שכחתם להריץ <code class="inline">Update-Database</code>.</li>
             <li><strong>"The model for context 'ApplicationDbContext' has pending changes":</strong> שיניתם מודל, אבל לא יצרתם לו Migration. הריצו קודם <code class="inline">Add-Migration</code> עם שם חדש, ורק אחר כך <code class="inline">Update-Database</code>.</li>
             <li><strong>"Build failed":</strong> יש שגיאות בקוד. הפקודות לא ירוצו עד שתתקנו אותן (פתחו את Error List).</li>

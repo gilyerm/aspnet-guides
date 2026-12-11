@@ -86,7 +86,11 @@
         <li>מצאו את מסד הנתונים של הפרויקט. השם שלו מתחיל ב-<code class="inline">aspnet-</code> ואחריו שם הפרויקט. פתחו אותו, ואז את התיקייה <strong>Tables</strong>.</li>
         <li>לחצו קליק ימני על הטבלה <strong>dbo.AspNetUsers</strong> ובחרו <strong>View Data</strong>.</li>
     </ul>
-    <div class="screenshot">כאן תבוא תמונה של SQL Server Object Explorer עם העץ פתוח עד הטבלה</div>
+    <div class="screenshot"><img src="../assets/images/vs/sql-object-explorer.webp" alt="SQL Server Object Explorer עם העץ פתוח: השרת MSSQLLocalDB מסומן ב-1, מסד הנתונים של הפרויקט ב-2 והטבלה dbo.AspNetUsers ב-3" style="max-width:520px"></div>
+    <p><strong>1</strong> השרת (localdb)\MSSQLLocalDB · <strong>2</strong> מסד הנתונים של הפרויקט · <strong>3</strong> הטבלה <code class="inline">dbo.AspNetUsers</code> (קליק ימני ← View Data).</p>
+    <div class="warning">
+        <strong>⚠️ יש אצלכם שני שרתים?</strong> ייתכן שתראו ב-SQL Server Object Explorer גם שרת נוסף, למשל <code class="inline">(localdb)\ProjectModels</code>. פותחים את <strong>MSSQLLocalDB</strong> (השרת שמופיע ב-Connection String ב-<code class="inline">appsettings.json</code>). אם במסד של הפרויקט אין שום טבלה, או שהוא לא מופיע בכלל, הוא עוד לא נוצר: ראו <a href="13-database.html">מדריך 13</a>, <code class="inline">Update-Database</code>.
+    </div>
     <div class="checkpoint">נפתחה טבלה, ובה שורה עם האימייל שנרשמתם איתו. זה המשתמש שלכם, שמור במסד הנתונים!</div>
 
     <div class="warning">
