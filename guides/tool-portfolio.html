@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>איך כותבים את תיק הפרויקט</title>
+    <script src="../assets/theme-init.js?v=ac928c4e"></script>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="../assets/style.css?v=1b8e75a5">
+</head>
+<body data-guide="tool-portfolio">
+<main>
+    <h1>איך כותבים את תיק הפרויקט</h1>
+    <div class="subtitle">מה לכתוב בכל חלק, באיזה סדר, ותיק קטן לדוגמה</div>
+
+    <div class="explanation">
+        <strong>💡 על מה המדריך הזה?</strong> תיק הפרויקט שווה 10 נקודות, והוא החלק היחיד שאפשר להשלים בלי לחץ של זמן. הוא מראה לבוחן שהבנתם מה בניתם. המדריך אומר מה לכתוב בכל חלק ובאיזה סדר, ובסוף יש דוגמה לרמת הפירוט. רשימת הדרישות המלאה: <a href="tool-bagrut.html#book">דרישות הבגרות</a>.
+    </div>
+
+    <!-- ===================== 1 ===================== -->
+    <h2 id="when">1. מתי כותבים מה</h2>
+    <table class="simple">
+        <tr><th>שלב בעבודה</th><th>מה כותבים בתיק</th></tr>
+        <tr><td>לפני שמתחילים לקודד</td><td>תיאור הפרויקט, מפת העמודים, הטבלאות וההרשאות (<a href="tool-planning.html">תכנון הפרויקט</a>)</td></tr>
+        <tr><td>תוך כדי בנייה</td><td>צילומי מסך למדריך למשתמש, כל עמוד כשהוא מוכן</td></tr>
+        <tr><td>כשהאתר גמור</td><td>נספח הקוד</td></tr>
+        <tr><td>אחרון</td><td>הסיכום האישי והעימוד</td></tr>
+    </table>
+    <div class="warning"><strong>⚠️ הטעות הנפוצה:</strong> לכתוב הכול בלילה האחרון. אז כבר אי אפשר לצלם עמוד שהשתנה, והסיכום יוצא של שלוש שורות.</div>
+
+    <h3 id="schedule">לוח זמנים מומלץ: 8 שבועות</h3>
+    <p>הלוח מניח שהאתר נבנה במקביל. אם יש לכם פחות זמן, כווצו את שבועות 3 עד 6.</p>
+    <table class="simple">
+        <tr><th style="width:10%">שבוע</th><th>מה כותבים בתיק</th><th style="width:34%">נקודת ביקורת</th></tr>
+        <tr><td>1</td><td><strong>תיאור הפרויקט</strong> (חמשת המשפטים) ובחירת נושא</td><td>המורה אישר את הנושא</td></tr>
+        <tr><td>2</td><td><strong>מפת עמודים, טבלאות והרשאות</strong> (לפני קוד)</td><td>הטבלאות כתובות וקיימת טבלת הרשאות</td></tr>
+        <tr><td>3</td><td>צילומי מסך של <strong>הרשמה והתחברות</strong> וצעדים כתובים</td><td>אפשר להירשם ולהתחבר באתר</td></tr>
+        <tr><td>4</td><td>מדריך למשתמש: <strong>הצגה וחיפוש</strong> (רשימה, פרטים)</td><td>צילומי מסך סופיים של העמודים האלה</td></tr>
+        <tr><td>5</td><td>מדריך למשתמש: <strong>הוספה, עריכה ומחיקה</strong></td><td>פעולות ה-CRUD עובדות</td></tr>
+        <tr><td>6</td><td>מדריך למשתמש: <strong>עמודי מנהל</strong> והרשאות</td><td>אורח לא נכנס לעמוד מנהל</td></tr>
+        <tr><td>7</td><td><strong>נספח הקוד</strong> והסברים</td><td>כל קובץ בנספח מוסבר בפסקה</td></tr>
+        <tr><td>8</td><td><strong>סיכום אישי</strong>, עימוד, תוכן עניינים ו-PDF</td><td>קראתי הכול, אין "כאן תבוא תמונה"</td></tr>
+    </table>
+    <div class="explanation">
+        <strong>💡 טיפ:</strong> צלמו מסך מיד כשעמוד מוכן, ופעם בשבוע שלחו למורה את מה שכתבתם. תיקון קטן בשבוע 2 עדיף על כתיבה מחדש בשבוע 8.
+    </div>
+
+    <!-- ===================== 2 ===================== -->
+    <h2 id="description">2. תיאור הפרויקט (עמוד אחד לפחות)</h2>
+    <p>השלימו את המשפטים:</p>
+    <ol>
+        <li>שם האתר הוא ______, והוא עוסק ב______.</li>
+        <li>המטרה של האתר: ______.</li>
+        <li>האתר מיועד ל______ (למשל: לקוחות של חנות, חברי מועדון).</li>
+        <li>בעזרת האתר המשתמש יכול ______, ______ ו______.</li>
+        <li>האתר נבנה ב-ASP.NET Core MVC, בשפת C#, עם מסד נתונים SQL Server, בסביבת Visual Studio.</li>
+    </ol>
+    <p><strong>חלש:</strong> "האתר שלי הוא אתר חנות."<br>
+    <strong>טוב:</strong> "האתר 'ספרים וקפה' מאפשר ללקוחות של חנות ספרים שכונתית לעיין בקטלוג ולהזמין, ולמנהל החנות לנהל את הקטלוג ואת ההזמנות."</p>
+
+    <!-- ===================== 3 ===================== -->
+    <h2 id="solution">3. הסבר הפתרון</h2>
+    <p>כאן מראים שתכננתם, ולא רק קודדתם. שלושה חלקים:</p>
+    <ul>
+        <li><strong>מפת העמודים:</strong> תרשים של כל עמוד ושל הקישורים ביניהם. אפשר לצייר ב-Word, ב-Canva או ב-draw.io.</li>
+        <li><strong>הטבלאות:</strong> לכל מודל טבלה של שדה, סוג ותפקיד, ומשפט על הקשרים.</li>
+        <li><strong>הרשאות:</strong> טבלה של מי רשאי לעשות מה.</li>
+    </ul>
+    <p>דוגמה מלאה לשלושתם יש בתיק לדוגמה בסעיף 8.</p>
+
+    <!-- ===================== 4 ===================== -->
+    <h2 id="user-guide">4. מדריך למשתמש</h2>
+    <p>כותבים אותו כאילו הקורא לא יודע כלום על תכנות.</p>
+    <ul>
+        <li><strong>סדר:</strong> לפי תפקיד ופעולה: "איך נרשמים", "איך מזמינים", "איך מנהל מוסיף ספר".</li>
+        <li><strong>כל פעולה:</strong> צעדים ממוספרים, ולכל צעד צילום מסך אחד.</li>
+        <li><strong>סימון:</strong> חץ או עיגול אדום על המקום ללחיצה (<span class="keyboard">Win</span>+<span class="keyboard">Shift</span>+<span class="keyboard">S</span> מצלם אזור, ובכלי הצילום אפשר לסמן).</li>
+        <li><strong>שפה:</strong> "לחצו על הכפתור 'הוספה'", ולא "בצעו POST ל-Create".</li>
+        <li><strong>פרטים אישיים:</strong> אל תכללו בצילום שם אמיתי, אימייל פרטי או נתיבים עם שם המשתמש במחשב. טשטשו אותם.</li>
+    </ul>
+
+    <!-- ===================== 5 ===================== -->
+    <h2 id="code">5. נספח הקוד</h2>
+    <ul>
+        <li><strong>כוללים:</strong> Models, Controllers, ה-Views שכתבתם או שיניתם בעצמכם, ו-<code class="inline">Program.cs</code>.</li>
+        <li><strong>לא כוללים:</strong> קבצים שנוצרו אוטומטית ולא שיניתם (Migrations, <code class="inline">bootstrap</code>, <code class="inline">jquery</code>).</li>
+        <li><strong>מבנה לכל קובץ:</strong> כותרת עם שם הקובץ, אחריה הקוד, ומתחתיו פסקה של 2 עד 4 משפטים: מה הקובץ עושה, ולמה כתבתם אותו כך.</li>
+        <li><strong>הסבר טוב</strong> מתאר את הרעיון, ולא מקריא שורה אחרי שורה.</li>
+        <li><strong>העתקה:</strong> סמנו ב-Visual Studio, העתיקו ל-Word והדביקו בגופן קבוע (Consolas) בגודל 10.</li>
+    </ul>
+    <table class="simple">
+        <tr><th style="width:12%"></th><th>הסבר</th></tr>
+        <tr><td>❌ חלש</td><td>"שורה 1 פותחת פעולה. שורה 2 בודקת אם id ריק. שורה 3 מחזירה NotFound..."</td></tr>
+        <tr><td>✅ טוב</td><td>"הפעולה מקבלת את מזהה הספר מהכתובת, מחפשת אותו במסד ומציגה אותו. אם הספר לא קיים היא מחזירה 'לא נמצא'."</td></tr>
+    </table>
+
+    <!-- ===================== 6 ===================== -->
+    <h2 id="summary">6. סיכום אישי</h2>
+    <p>כתבו שלוש פסקאות קצרות:</p>
+    <ol>
+        <li><strong>מה למדתי:</strong> שלושה דברים שלא ידעתי בתחילת השנה.</li>
+        <li><strong>מה היה קשה:</strong> שגיאה אחת אמיתית שנתקעתי בה, איך הבנתי מה הבעיה ואיך פתרתי.</li>
+        <li><strong>מה הייתי משנה ומה אפשר להוסיף:</strong> שני רעיונות להרחבה.</li>
+    </ol>
+    <p>הפסקה השנייה היא החשובה. בוחן אוהב לקרוא על שגיאה אמיתית ועל הדרך לפתרון. (<a href="tool-errors.html">קריאת שגיאות ושגיאות נפוצות</a> יעזור לכם לנסח אותה.)</p>
+
+    <!-- ===================== 7 ===================== -->
+    <h2 id="submit">7. הגשה: רשימת בדיקה אחרונה</h2>
+    <ul class="step-list">
+        <li>תוכן עניינים ומספרי עמודים</li>
+        <li>כל החלקים בסדר: תיאור, פתרון, מדריך, סיכום, נספח</li>
+        <li>צילומי המסך תואמים לאתר הנוכחי</li>
+        <li>שמות אישיים ונתיבים עם שם המשתמש במחשב מטושטשים</li>
+        <li>PDF שמור בשני מקומות</li>
+        <li>אין "כאן תבוא תמונה" באף עמוד</li>
+    </ul>
+
+    <!-- ===================== 8 ===================== -->
+    <h2 id="example">8. תיק לדוגמה: "ספרים וקפה"</h2>
+    <div class="warning"><strong>⚠️ זו דוגמה לרמת הפירוט, לא תבנית להעתקה.</strong> הנושא שלכם שונה, וגם התוכן. בתיק אמיתי יהיו יותר צילומי מסך וקבצי קוד, וכאן יש רק חלק קטן מכל פרק.</div>
+
+    <h3>תיאור הפרויקט</h3>
+    <p>האתר <strong>"ספרים וקפה"</strong> משרת חנות ספרים שכונתית. מטרתו לאפשר ללקוחות לעיין בקטלוג ולהזמין, ולמנהל החנות לנהל את הקטלוג ואת ההזמנות. האתר מיועד ללקוחות שגרים בשכונה ולמנהל החנות. הוא נבנה ב-ASP.NET Core MVC בשפת C#, עם מסד נתונים SQL Server, בסביבת Visual Studio.</p>
+    <p>באתר שלוש רמות משתמש: אורח (צפייה בקטלוג), משתמש רשום (הזמנות) ומנהל (ניהול).</p>
+
+    <h3>הסבר הפתרון</h3>
+    <p><strong>מפת העמודים</strong></p>
+<pre class="mermaid">
+flowchart RL
+    home["דף הבית"] --> cat["קטלוג"]
+    cat --> det["פרטי ספר"]
+    det --> ord["הזמנה (משתמש רשום)"]
+    home --> login["התחברות / הרשמה"]
+    home --> orders["ההזמנות שלי (משתמש רשום)"]
+    home --> admin["ניהול (מנהל)"]
+    admin --> books["ספרים: הוספה, עריכה, מחיקה"]
+    admin --> appr["אישור הזמנות"]
+</pre>
+
+    <p><strong>הטבלאות והקשרים</strong></p>
+<pre class="mermaid">
+erDiagram
+    Category ||--o{ Book : "מכילה"
+    Book ||--o{ Order : "מוזמן ב"
+    Category {
+        int Id
+        string Name
+    }
+    Book {
+        int Id
+        string Title
+        string Author
+        decimal Price
+        int CategoryId
+    }
+    Order {
+        int Id
+        int BookId
+        string UserId
+        datetime Date
+        bool Approved
+    }
+</pre>
+    <p>לכל קטגוריה יש ספרים רבים, ולכל ספר קטגוריה אחת. ספר אחד יכול להופיע בהזמנות רבות, ולכל הזמנה ספר אחד.</p>
+    <table class="simple">
+        <tr><th>שדה ב-Book</th><th>סוג</th><th>תפקיד</th></tr>
+        <tr><td>Id</td><td>int</td><td>מפתח ראשי</td></tr>
+        <tr><td>Title</td><td>string</td><td>שם הספר, שדה חובה</td></tr>
+        <tr><td>Author</td><td>string</td><td>שם הסופר</td></tr>
+        <tr><td>Price</td><td>decimal</td><td>מחיר בשקלים</td></tr>
+        <tr><td>CategoryId</td><td>int</td><td>מפתח זר ל-Category</td></tr>
+    </table>
+    <p>(בתיק אמיתי כותבים טבלה כזו לכל מודל.)</p>
+
+    <p><strong>הרשאות</strong></p>
+    <table class="simple">
+        <tr><th>פעולה</th><th>אורח</th><th>משתמש רשום</th><th>מנהל</th></tr>
+        <tr><td>לצפות בקטלוג</td><td>✅</td><td>✅</td><td>✅</td></tr>
+        <tr><td>להזמין</td><td>❌</td><td>✅</td><td>✅</td></tr>
+        <tr><td>לראות את ההזמנות שלי</td><td>❌</td><td>✅</td><td>✅</td></tr>
+        <tr><td>להוסיף, לערוך או למחוק ספר</td><td>❌</td><td>❌</td><td>✅</td></tr>
+        <tr><td>לאשר הזמנה</td><td>❌</td><td>❌</td><td>✅</td></tr>
+    </table>
+    <p>ההרשאות ממומשות עם <code class="inline">[Authorize]</code> על פעולות ההזמנה ועם <code class="inline">[Authorize(Roles = "Admin")]</code> על פעולות הניהול.</p>
+
+    <h3>מדריך למשתמש (קטע)</h3>
+    <p><strong>איך מזמינים ספר</strong></p>
+    <ol>
+        <li>היכנסו לדף הבית ולחצו "קטלוג". <em>(צילום 1: הקטלוג, כפתור "קטלוג" מסומן)</em></li>
+        <li>לחצו על שם הספר שרוצים. <em>(צילום 2: רשימת ספרים, ספר מסומן)</em></li>
+        <li>אם לא התחברתם, האתר יפנה אתכם להתחברות. הזינו אימייל וסיסמה ולחצו "התחברות". <em>(צילום 3)</em></li>
+        <li>בעמוד הספר לחצו "הזמנה". תופיע הודעה "ההזמנה נשלחה". <em>(צילום 4)</em></li>
+        <li>כדי לראות את ההזמנות שלכם, לחצו בתפריט "ההזמנות שלי". <em>(צילום 5)</em></li>
+    </ol>
+    <p><strong>איך מנהל מוסיף ספר</strong> (מנהל בלבד)</p>
+    <ol>
+        <li>התחברו עם משתמש מנהל ולחצו בתפריט "ניהול ספרים". <em>(צילום 6)</em></li>
+        <li>לחצו "ספר חדש". <em>(צילום 7)</em></li>
+        <li>מלאו את שם הספר, הסופר והמחיר, ובחרו קטגוריה. אם תשאירו את שם הספר ריק, תופיע הודעת שגיאה. <em>(צילום 8)</em></li>
+        <li>לחצו "שמירה". הספר יופיע בקטלוג. <em>(צילום 9)</em></li>
+    </ol>
+
+    <h3>נספח הקוד (קטע)</h3>
+    <p><strong>Models/Book.cs</strong></p>
+<pre class="code-block">public class Book
+{
+    public int Id { get; set; }
+
+    [Required(ErrorMessage = "חובה להזין שם ספר")]
+    public string Title { get; set; } = "";
+
+    public string Author { get; set; } = "";
+    public decimal Price { get; set; }
+
+    public int CategoryId { get; set; }
+    public Category? Category { get; set; }
+}</pre>
+    <p><strong>הסבר:</strong> המחלקה מגדירה ספר, ו-Entity Framework הופך אותה לטבלה <code class="inline">Books</code>. <code class="inline">[Required]</code> מונע שמירה של ספר בלי שם ומציג את ההודעה בעברית. <code class="inline">CategoryId</code> הוא המפתח הזר, ו-<code class="inline">Category</code> מאפשר להגיע מהספר לקטגוריה שלו בקוד בלי לכתוב שאילתה נוספת.</p>
+
+    <p><strong>Controllers/BooksController.cs, הפעולה Details</strong></p>
+<pre class="code-block">public async Task&lt;IActionResult&gt; Details(int? id)
+{
+    if (id == null) return NotFound();
+
+    var book = await _context.Books
+        .Include(b =&gt; b.Category)
+        .FirstOrDefaultAsync(b =&gt; b.Id == id);
+
+    if (book == null) return NotFound();
+    return View(book);
+}</pre>
+    <p><strong>הסבר:</strong> הפעולה מקבלת את מזהה הספר מהכתובת. אם אין מזהה, או שאין ספר כזה במסד, היא מחזירה "לא נמצא" (404). <code class="inline">Include</code> טוען יחד עם הספר גם את הקטגוריה שלו, כדי שה-View יוכל להציג את שמה. בסוף הספר נשלח ל-View.</p>
+
+    <h3>סיכום אישי</h3>
+    <p><strong>מה למדתי.</strong> בתחילת השנה לא ידעתי שהאתר בנוי משלושה חלקים נפרדים: מודל, בקר ותצוגה. היום אני מבין למה כל חלק קיים. למדתי גם להשתמש ב-Entity Framework כדי לא לכתוב SQL, וכיצד Identity מנהל הרשמה והתחברות.</p>
+    <p><strong>מה היה קשה.</strong> אחרי שהוספתי <code class="inline">ApplicationUser</code> קיבלתי את השגיאה <code class="inline">Unable to resolve service for type SignInManager</code> ולא הבנתי מה לא בסדר. חיפשתי את שם המחלקה בכל הפרויקט, ומצאתי שב-<code class="inline">Program.cs</code> נשאר <code class="inline">IdentityUser</code> במקום <code class="inline">ApplicationUser</code>. אחרי שהחלפתי, השגיאה נעלמה. למדתי לקרוא את שם הסוג בהודעת השגיאה ולחפש אותו בכל הקבצים.</p>
+    <p><strong>מה הייתי משנה ומה אפשר להוסיף.</strong> הייתי מתכנן את הטבלאות לפני שהתחלתי לבנות, כי שיניתי את <code class="inline">Book</code> שלוש פעמים. אפשר להוסיף חיפוש לפי קטגוריה, תמונות לספרים ודירוג של לקוחות.</p>
+
+    <div class="exercise">
+        <h3>✏️ תרגיל</h3>
+        <ol>
+            <li>כתבו עכשיו את חמשת המשפטים של תיאור הפרויקט (סעיף 2), גם אם האתר עוד לא בנוי.</li>
+            <li>העתיקו את לוח הזמנים לפנקס או ללוח שנה, וכתבו ליד כל שבוע תאריך אמיתי.</li>
+        </ol>
+    </div>
+
+    <div class="summary">
+        <h3>📌 מה למדנו</h3>
+        <ul>
+            <li>כותבים את התיק לאורך העבודה, ולא בלילה האחרון.</li>
+            <li>התיק כולל תיאור, הסבר פתרון (מפת עמודים, טבלאות והרשאות), מדריך למשתמש, נספח קוד וסיכום אישי.</li>
+            <li>מסבירים רעיונות, ולא מקריאים שורות קוד.</li>
+            <li>בסיכום האישי כותבים על שגיאה אמיתית ועל הדרך לפתרון.</li>
+        </ul>
+    </div>
+</main>
+<script src="../assets/site.js?v=e8d6a7c8"></script>
+</body>
+</html>

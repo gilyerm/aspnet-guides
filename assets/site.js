@@ -122,6 +122,8 @@
         { num: '🛠️', slug: 'tool-errors', section: 'tools', title: 'קריאת שגיאות ושגיאות נפוצות', desc: 'איך מבינים מה השתבש, ואיך מתקנים', ready: true, keywords: 'Error שגיאה Exception Clean Rebuild' },
         { num: '🛠️', slug: 'tool-debug', section: 'tools', title: 'דיבאג עם Breakpoints', desc: 'עוצרים את הקוד ובודקים ערכים', ready: true, keywords: 'Breakpoint F10 F11 Watch' },
         { num: '🛠️', slug: 'tool-planning', section: 'tools', title: 'תכנון הפרויקט', desc: 'תבנית למילוי לפני שמתחילים לכתוב קוד', ready: true },
+        { num: '📝', slug: 'tool-portfolio', section: 'tools', title: 'איך כותבים את תיק הפרויקט', desc: 'מה לכתוב בכל חלק, לוח זמנים של 8 שבועות ותיק לדוגמה', ready: true,
+          keywords: 'תיק פרויקט בגרות מדריך למשתמש סיכום אישי נספח קוד תיאור הפרויקט לוח זמנים' },
         { num: '📚', slug: 'snippets', section: 'tools', title: 'ספריית קטעי קוד', desc: 'קטעים מוכנים להעתקה, עם הסבר מה לשנות', ready: true }
     ];
 
