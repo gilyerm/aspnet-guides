@@ -47,7 +47,6 @@ Update-Database</pre>
     <h2 id="json-action">2. Action שמחזיר JSON</h2>
     <p>ב-<code class="inline">ProductsController</code>, הוסיפו:</p>
 <pre class="code-block">[HttpPost]
-[ValidateAntiForgeryToken]
 public IActionResult Like(int id)
 {
     var product = _context.Products.Find(id);
@@ -66,16 +65,13 @@ public IActionResult Like(int id)
         <tr><td><code class="inline">product.Likes++</code></td><td>מעלה את המונה ב-1.</td></tr>
         <tr><td><code class="inline">return Json(...)</code></td><td>במקום View, מחזירים JSON. הדפדפן יקבל <code class="inline">{"likes":8}</code>.</td></tr>
         <tr><td><code class="inline">new { likes = ... }</code></td><td>אובייקט "על המקום", בלי מחלקה. נוח כשרק מחזירים כמה ערכים.</td></tr>
-        <tr><td><code class="inline">[HttpPost]</code> ו-<code class="inline">[ValidateAntiForgeryToken]</code></td><td>הפעולה משנה מידע, אז היא POST ומוגנת, כמו טופס (מדריך 11).</td></tr>
+        <tr><td><code class="inline">[HttpPost]</code></td><td>הפעולה משנה מידע, אז היא POST, כמו שליחת טופס (מדריך 11).</td></tr>
     </table>
 
     <!-- ===================== 3 ===================== -->
     <h2 id="like-button">3. הכפתור בעמוד</h2>
     <p>ב-<code class="inline">Views/Products/Index.cshtml</code>:</p>
     <ul class="step-list">
-        <li>בראש העמוד (אחרי ה-<code class="inline">&lt;h1&gt;</code>) הוסיפו את שדה ההגנה. ה-JavaScript ייקח ממנו את הקוד ויצרף אותו לבקשה:
-<pre class="code-block">@Html.AntiForgeryToken()</pre>
-        </li>
         <li>ליד כל מוצר (בתוך הלולאה, למשל בעמודה חדשה בטבלה) הוסיפו כפתור:
 <pre class="code-block">&lt;button type="button" class="btn btn-sm btn-outline-danger like-btn" data-id="@product.Id"&gt;
     ❤️ &lt;span class="count"&gt;@product.Likes&lt;/span&gt;
@@ -95,11 +91,9 @@ public IActionResult Like(int id)
 <pre class="code-block">document.querySelectorAll(".like-btn").forEach(function (btn) {
     btn.addEventListener("click", async function () {
         const id = btn.dataset.id;
-        const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
 
         const response = await fetch("/Products/Like/" + id, {
-            method: "POST",
-            headers: { "RequestVerificationToken": token }
+            method: "POST"
         });
 
         if (response.ok) {
@@ -112,13 +106,27 @@ public IActionResult Like(int id)
         <tr><th>שורה</th><th>הסבר</th></tr>
         <tr><td><code class="inline">querySelectorAll(".like-btn").forEach</code></td><td>עובר על כל כפתורי הלייק בעמוד, ומחבר לכל אחד פעולה בלחיצה.</td></tr>
         <tr><td><code class="inline">btn.dataset.id</code></td><td>קורא את ה-<code class="inline">data-id</code> מהכפתור.</td></tr>
-        <tr><td><code class="inline">token</code></td><td>הקוד משדה ההגנה (<code class="inline">@Html.AntiForgeryToken()</code>). שולחים אותו בכותרת בשם <code class="inline">RequestVerificationToken</code>, וכך <code class="inline">[ValidateAntiForgeryToken]</code> מוצא אותו.</td></tr>
         <tr><td><code class="inline">await fetch(...)</code></td><td>שולח בקשת POST ל-<code class="inline">/Products/Like/5</code>, ו<strong>מחכה</strong> לתשובה. <code class="inline">await</code> עובד רק בתוך פונקציה עם <code class="inline">async</code>.</td></tr>
         <tr><td><code class="inline">response.ok</code></td><td><code class="inline">true</code> אם השרת הצליח.</td></tr>
         <tr><td><code class="inline">await response.json()</code></td><td>הופך את ה-JSON שחזר לאובייקט: <code class="inline">data.likes</code>.</td></tr>
         <tr><td><code class="inline">.textContent = data.likes</code></td><td>מעדכן רק את המספר על הכפתור. שאר העמוד לא זז.</td></tr>
     </table>
     <div class="checkpoint">לחצו על ❤️ ליד מוצר. המספר עולה מיד, בלי שהעמוד נטען מחדש. רעננו את העמוד: המספר נשאר, כי הוא שמור במסד הנתונים.</div>
+
+    <div class="explanation">
+        <strong>🔒 לייק רק למחוברים? מוסיפים שדה הגנה.</strong> כשרק משתמש מחובר יכול לעשות לייק, אתר זר יכול לנסות לשלוח את הבקשה מהדפדפן שלו בלי שהוא יודע, ולנצל את ההתחברות שלו. שדה ההגנה (כמו בטפסים, <a href="11-forms.html">מדריך 11</a>) מונע את זה. שלושה שינויים:
+        <ul class="mb-0">
+            <li>מעל ה-Action, מתחת ל-<code class="inline">[HttpPost]</code>, הוסיפו <code class="inline">[Authorize]</code> ו-<code class="inline">[ValidateAntiForgeryToken]</code>.</li>
+            <li>ב-<code class="inline">Index.cshtml</code>, אחרי ה-<code class="inline">&lt;h1&gt;</code>, הוסיפו <code class="inline">@Html.AntiForgeryToken()</code>.</li>
+            <li>ב-<code class="inline">likes.js</code>, שלחו את הקוד שלו עם הבקשה:</li>
+        </ul>
+<pre class="code-block">const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+const response = await fetch("/Products/Like/" + id, {
+    method: "POST",
+    headers: { "RequestVerificationToken": token }
+});</pre>
+    </div>
 
     <!-- ===================== 5 ===================== -->
     <h2>5. רואים את הבקשה בעיניים</h2>
@@ -127,8 +135,8 @@ public IActionResult Like(int id)
     <div class="troubleshoot">
         <h3>🔧 אם זה לא עובד</h3>
         <ul>
-            <li><strong>לחיצה לא עושה כלום:</strong> F12 ← Console. "Cannot read properties of null (reading 'value')" אומר שחסר <code class="inline">@Html.AntiForgeryToken()</code> בעמוד.</li>
-            <li><strong>ב-Network רואים 400:</strong> שדה ההגנה לא נשלח, או שהשם של הכותרת לא בדיוק <code class="inline">RequestVerificationToken</code>.</li>
+            <li><strong>לחיצה לא עושה כלום:</strong> F12 ← Console, וחפשו הודעה באדום. בדקו שהכפתור כולל את המחלקה <code class="inline">like-btn</code>, ושקובץ <code class="inline">likes.js</code> נטען (בסוף העמוד, בתוך <code class="inline">@section Scripts</code>).</li>
+            <li><strong>ב-Network רואים 400:</strong> ה-Action עדיין מסומן ב-<code class="inline">[ValidateAntiForgeryToken]</code>, אבל ה-JavaScript לא שולח שדה הגנה. מחקו את השורה, או הוסיפו את שדה ההגנה כמו בתיבה שלמטה.</li>
             <li><strong>ב-Network רואים 404:</strong> הכתובת ב-fetch לא נכונה. בדקו את שם ה-Controller וה-Action.</li>
             <li><strong>המספר עולה, אבל אחרי רענון חוזר:</strong> חסר <code class="inline">_context.SaveChanges();</code>.</li>
         </ul>
@@ -139,7 +147,7 @@ public IActionResult Like(int id)
         <ol>
             <li>אחרי לחיצה, הפכו את הכפתור ל"מלא" (<code class="inline">btn-danger</code> במקום <code class="inline">btn-outline-danger</code>). רמז: <code class="inline">btn.classList.replace(...)</code>.</li>
             <li>מיינו את רשימת המוצרים לפי מספר הלייקים, מהגבוה לנמוך (מתקדם ב).</li>
-            <li>בונוס: אפשרו לייק רק למשתמשים מחוברים (<code class="inline">[Authorize]</code>, מדריך 17). מה מחזיר השרת למי שלא מחובר? בדקו ב-Network.</li>
+            <li>בונוס: אפשרו לייק רק למשתמשים מחוברים, לפי התיבה "לייק רק למחוברים" שלמעלה. מה מחזיר השרת למי שלא מחובר? בדקו ב-Network.</li>
         </ol>
     </div>
 
@@ -148,7 +156,7 @@ public IActionResult Like(int id)
         <ul>
             <li>Action יכול להחזיר JSON עם <code class="inline">return Json(...)</code>, במקום עמוד.</li>
             <li><code class="inline">fetch</code> שולח בקשה מתוך JavaScript, ו-<code class="inline">await response.json()</code> קורא את התשובה.</li>
-            <li>גם בקשות מ-JavaScript שמשנות מידע צריכות POST ושדה הגנה.</li>
+            <li>גם בקשות מ-JavaScript שמשנות מידע הן POST.</li>
             <li>F12 ← Network מראה כל בקשה ואת התשובה שלה.</li>
         </ul>
     </div>

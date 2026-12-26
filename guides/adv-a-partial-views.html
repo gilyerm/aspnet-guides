@@ -94,6 +94,23 @@
     <p>ובכל עמוד שרוצים:</p>
 <pre class="code-block">&lt;partial name="_ContactBox" /&gt;</pre>
 
+    <!-- ===================== 5 ===================== -->
+    <h2 id="login-partial">5. כבר יש לכם Partial: <span dir="ltr">_LoginPartial</span></h2>
+    <p>עוד לפני המדריך הזה, היה בפרויקט Partial View אחד: <code class="inline">Views/Shared/_LoginPartial.cshtml</code>. הוא החלק בתפריט שמציג Register ו-Login, או "Hello" ו-Logout למי שמחובר.</p>
+    <p>פתחו את <code class="inline">Views/Shared/_Layout.cshtml</code> וחפשו את השורה:</p>
+<pre class="code-block">&lt;partial name="_LoginPartial" /&gt;</pre>
+    <p>זו בדיוק אותה פקודה שכתבנו בסעיף 2. ה-Layout מכניס את <code class="inline">_LoginPartial</code> לתפריט, ולכן הוא מופיע בכל עמוד באתר. ובתוך <code class="inline">_LoginPartial.cshtml</code> יש תנאי פשוט:</p>
+<pre class="code-block">@if (SignInManager.IsSignedIn(User))
+{
+    // מחובר: "Hello ..." וכפתור Logout
+}
+else
+{
+    // לא מחובר: הקישורים Register ו-Login
+}</pre>
+    <div class="checkpoint">שנו ב-<code class="inline">_LoginPartial.cshtml</code> את הטקסט <code class="inline">Login</code> ל-<code class="inline">התחברות</code>, ושמרו. השינוי מופיע בתפריט של <strong>כל</strong> העמודים, כי כולם משתמשים באותו Partial.</div>
+    <p class="change-note">עוד על הקישורים בתפריט: <a href="06-layout.html">מדריך 6</a>. ועל תרגום עמודי ההתחברות עצמם: <a href="18-login.html#translate">מדריך 18</a>.</p>
+
     <div class="troubleshoot">
         <h3>🔧 אם זה לא עובד</h3>
         <ul>
@@ -117,6 +134,7 @@
             <li>Partial View הוא חלק של עמוד, בקובץ שמתחיל בקו תחתון, בדרך כלל ב-<code class="inline">Views/Shared</code>.</li>
             <li>מכניסים אותו עם <code class="inline">&lt;partial name="..." model="..." /&gt;</code>.</li>
             <li>משנים פעם אחת, וזה משתנה בכל מקום.</li>
+            <li><code class="inline">_LoginPartial.cshtml</code> הוא Partial שכבר היה בפרויקט: ה-Layout מכניס אותו לתפריט.</li>
         </ul>
     </div>
 </main>
