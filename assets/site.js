@@ -13,13 +13,13 @@
     ];
 
     // ---------- המסלול: שלב וסוג לכל מדריך ----------
-    // must = חובה לפרויקט, bagrut = לבגרות, bonus = בונוס
-    var TIERS = { must: 'חובה', bagrut: 'לבגרות', bonus: 'בונוס' };
+    // must = חובה לפרויקט, bagrut = לבגרות, bonus = הרחבה (לא לבגרות)
+    var TIERS = { must: 'חובה', bagrut: 'לבגרות', bonus: 'הרחבה – לא לבגרות' };
     var LEVELS = {
         '00-install-vs': [1, 'must'], '01-create-project': [1, 'must'], '02-visual-studio': [1, 'must'], '03-git-github': [1, 'must'], 'tool-planning': [1, 'must'],
         'web-intro': [2, 'must'], 'web-html': [2, 'must'], 'web-css': [2, 'must'],
         '04-how-mvc-works': [3, 'must'], '05-cshtml': [3, 'must'], '06-layout': [3, 'must'], '07-new-pages': [3, 'must'], '08-css-js': [3, 'must'], '09-bootstrap': [3, 'must'],
-        '10-models': [4, 'must'], '11-forms': [4, 'must'], '12-validation': [4, 'must'], 'web-js': [4, 'must'], 'web-js-forms': [4, 'must'], '02b-vs-tools': [4, 'must'], '13b-edit-delete': [4, 'must'], '13-database': [4, 'must'], '14-relationships': [4, 'must'], '15-scaffolding': [4, 'must'],
+        '10-models': [4, 'must'], '11-forms': [4, 'must'], '12-validation': [4, 'must'], 'web-js': [4, 'must'], 'web-js-forms': [4, 'must'], '02b-vs-tools': [4, 'must'], '13b-edit-delete': [4, 'must'], '13-database': [4, 'must'], '14-relationships': [4, 'bonus'], '15-scaffolding': [4, 'bonus'],
         '17-users': [5, 'bagrut'], '18-login': [5, 'bagrut'], '19-session': [5, 'bagrut'],
         'data-crud': [5, 'bagrut'], 'data-sql': [5, 'bagrut'], 'data-linq': [5, 'bagrut'], 'data-xml': [5, 'bagrut'],
         '09b-bootstrap-components': [0, 'bonus'], '16-images': [0, 'bonus'], 'web-design': [0, 'bonus'], 'web-css2': [0, 'bonus'], 'web-js2': [0, 'bonus'],
@@ -31,7 +31,7 @@
         { n: '3', title: 'האתר הראשון', slugs: ['04-how-mvc-works', '05-cshtml', '06-layout', '07-new-pages', '08-css-js', '09-bootstrap'], win: 'אתר עם תפריט, כמה עמודים ועיצוב נקי.' },
         { n: '4', title: 'נתונים', slugs: ['10-models', '11-forms', '12-validation', 'web-js', 'web-js-forms', '02b-vs-tools', '13-database', '13b-edit-delete', '14-relationships', '15-scaffolding'], win: 'אתר שמוסיף, עורך ומוחק, והנתונים נשארים אחרי שסוגרים אותו.' },
         { n: '5', title: 'משתמשים (לבגרות)', slugs: ['17-users', '18-login', '19-session', 'data-crud', 'data-sql', 'data-linq', 'data-xml'], win: 'אתר עם התחברות, עמוד למנהל בלבד ו"שלום, [שם]".' },
-        { n: '+', title: 'בונוס', slugs: ['09b-bootstrap-components', '16-images', 'adv-a-partial-views', 'adv-b-search', 'adv-c-identity', 'adv-d-fetch', 'adv-e-cart', 'web-design', 'web-css2', 'web-js2'], win: 'למי שסיים ורוצה להרחיב.' }
+        { n: '+', title: 'הרחבה – לא לבגרות', slugs: ['09b-bootstrap-components', '16-images', 'adv-a-partial-views', 'adv-b-search', 'adv-c-identity', 'adv-d-fetch', 'adv-e-cart', 'web-design', 'web-css2', 'web-js2'], win: 'למי שסיים ורוצה להרחיב.' }
     ];
 
     var GUIDES = [
@@ -174,7 +174,9 @@
         return SECTIONS.map(function (s) {
             var list = GUIDES.filter(function (g) { return g.section === s.id; });
             var items = list.map(function (g) {
-                var label = '<span class="m-num">' + g.num + '</span><span>' + g.title + '</span>';
+                var isExtra = LEVELS[g.slug] && LEVELS[g.slug][1] === 'bonus';
+                var label = '<span class="m-num">' + g.num + '</span><span>' + g.title +
+                    (isExtra ? ' <span class="m-extra" title="הרחבה – לא לבגרות">הרחבה</span>' : '') + '</span>';
                 if (!g.ready) return '<li><span class="soon">' + label + ' <small>(בקרוב)</small></span></li>';
                 var cls = g.slug === current ? ' class="current"' : '';
                 return '<li' + cls + '><a href="' + guideUrl(g) + '"' + (g.slug === current ? ' aria-current="page"' : '') + '>' + label +
@@ -238,6 +240,13 @@
             var anchor = main.querySelector('.subtitle');
             if (anchor) anchor.insertAdjacentElement('afterend', toc);
         }
+    }
+
+    // ---------- הודעת "הרחבה – לא לבגרות" בראש מדריכי ההרחבה ----------
+    if (main && LEVELS[current] && LEVELS[current][1] === 'bonus') {
+        var sub0 = main.querySelector('.subtitle') || main.querySelector('h1');
+        if (sub0) sub0.insertAdjacentElement('afterend', el('div', { 'class': 'extension-note', role: 'note' },
+            '<span class="tier tier-bonus">הרחבה – לא לבגרות</span> המדריך הזה לא נדרש לבגרות. הוא שימושי אם הפרויקט שלכם צריך את זה, או למי שסיים ורוצה להמשיך.'));
     }
 
     // ---------- חצים בנתיבי תפריט ("View ← Output") ----------
@@ -772,6 +781,7 @@
         function tierBadge(slug) {
             var l = LEVELS[slug];
             if (!l) return '';
+            if (l[1] === 'bonus') return ' <span class="tier tier-bonus" title="לא נדרש לבגרות">' + TIERS.bonus + '</span>';
             return ' <span class="tier tier-' + l[1] + '" title="' + (l[0] ? 'שלב ' + l[0] + ' במסלול' : 'מחוץ למסלול החובה') + '">' + TIERS[l[1]] + (l[0] ? ' · שלב ' + l[0] : '') + '</span>';
         }
         var guideBySlug = {};
@@ -785,7 +795,8 @@
                 var g = guideBySlug[slug];
                 if (!g) return '';
                 var label = /^\d+[א-ת]?$/.test(g.num) ? '<bdi>' + g.num + '.</bdi> ' + g.title : g.title;
-                return '<a href="' + guideUrl(g) + '">' + label + '</a>';
+                var extra = st.n !== '+' && LEVELS[slug] && LEVELS[slug][1] === 'bonus' ? ' <span class="tier tier-bonus">הרחבה</span>' : '';
+                return '<a href="' + guideUrl(g) + '">' + label + '</a>' + extra;
             }).filter(Boolean).join(' · ');
             var li = el('li', { 'class': 'path-step' + (st.n === '+' ? ' bonus' : '') });
             li.innerHTML = '<span class="path-n">' + st.n + '</span><div><strong>' + st.title + '</strong>' +
